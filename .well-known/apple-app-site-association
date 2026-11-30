@@ -1,0 +1,17 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "U4K5JMCCXV.online.matestudios.hobbyshelf"
+        ],
+        "components": [
+          {
+            "/": "/u/*",
+            "comment": "Profil bağlantıları"
+          }
+        ]
+      }
+    ]
+  }
+}
