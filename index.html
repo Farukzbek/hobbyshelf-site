@@ -448,6 +448,8 @@
     .odo-plus { position: absolute; right: -4px; top: -30px; padding: 4px 10px; border-radius: 999px; background: rgba(99, 212, 142, .14);
                 color: var(--done); font-family: var(--ui); font-size: 18px; font-weight: 800; white-space: nowrap; opacity: 0; pointer-events: none; }
     .odo-plus.go { animation: plusUp 2.2s cubic-bezier(.2, .9, .3, 1) both; }
+    @media (prefers-reduced-motion: reduce) { .odo-plus.go { animation: plusFade 2.2s linear both; } }
+    @keyframes plusFade { 0%, 100% { opacity: 0; } 10%, 80% { opacity: 1; } }
     @keyframes plusUp { 0% { opacity: 0; translate: 0 14px; scale: .8; } 15% { opacity: 1; translate: 0 0; scale: 1; } 75% { opacity: 1; } 100% { opacity: 0; translate: 0 -18px; } }
     .counter p { margin-top: 12px; color: var(--muted); font-family: var(--ui); font-size: 16px; text-align: center; text-wrap: balance; }
     .counter p .live { display: inline-block; vertical-align: middle; margin: -2px 8px 0 0; }
@@ -1097,7 +1099,7 @@
       counter.classList.add('ready');
       if (!shown) return;
       renderOdo(n);
-      if (diff > 0 && !reduced) {
+      if (diff > 0) {
         plus.textContent = `+${diff.toLocaleString('tr-TR')}`;
         plus.classList.remove('go'); void plus.offsetWidth; plus.classList.add('go');
       }
