@@ -444,6 +444,11 @@
     .odo .d > span { display: flex; flex-direction: column; transition: translate 1.6s cubic-bezier(.2, .9, .25, 1); }
     .odo .d > span > i { font-style: normal; height: 1em; }
     .odo .sep { width: .3em; }
+    .odo-wrap { position: relative; }
+    .odo-plus { position: absolute; right: -4px; top: -30px; padding: 4px 10px; border-radius: 999px; background: rgba(99, 212, 142, .14);
+                color: var(--done); font-family: var(--ui); font-size: 18px; font-weight: 800; white-space: nowrap; opacity: 0; pointer-events: none; }
+    .odo-plus.go { animation: plusUp 2.2s cubic-bezier(.2, .9, .3, 1) both; }
+    @keyframes plusUp { 0% { opacity: 0; translate: 0 14px; scale: .8; } 15% { opacity: 1; translate: 0 0; scale: 1; } 75% { opacity: 1; } 100% { opacity: 0; translate: 0 -18px; } }
     .counter p { margin-top: 12px; color: var(--muted); font-family: var(--ui); font-size: 16px; text-align: center; text-wrap: balance; }
     .counter p .live { display: inline-block; vertical-align: middle; margin: -2px 8px 0 0; }
     .live { width: 8px; height: 8px; border-radius: 50%; background: var(--done); box-shadow: 0 0 0 0 rgba(99, 212, 142, .6); animation: live 1.8s infinite; }
@@ -836,7 +841,7 @@
       <div class="wrap">
         <div class="ico-wrap"><div class="orbit" aria-hidden="true"><i style="--a:0deg;background:var(--green)"></i><i style="--a:120deg;background:var(--orange)"></i><i style="--a:240deg;background:var(--yellow)"></i></div><img class="app-ico" src="img/icon-180.png" alt="" /></div>
         <div class="counter" id="counter" aria-live="polite">
-          <div class="odo" id="odo"></div>
+          <div class="odo-wrap"><div class="odo" id="odo"></div><span class="odo-plus" id="odo-plus" aria-hidden="true"></span></div>
           <p><i class="live"></i><span>kayıt eklendi, sayılmaya devam ediyor</span></p>
         </div>
         <h2 class="split-words">Rafını kurmaya başla.</h2>
@@ -1078,19 +1083,31 @@
         return isLocal ? null : -1;
       }
     };
+    const plus = document.getElementById('odo-plus');
+    let busy = false;
     const tickCounter = async () => {
+      if (busy) return;
+      busy = true;
       let n = await load();
+      busy = false;
       if (n === -1) return;
-      if (n === null) n = (lastTotal || 12480) + (lastTotal ? Math.floor(Math.random() * 3) : 0);
+      if (n === null) n = lastTotal || 12480;
+      const diff = lastTotal ? n - lastTotal : 0;
       lastTotal = n;
       counter.classList.add('ready');
-      if (shown) renderOdo(n);
+      if (!shown) return;
+      renderOdo(n);
+      if (diff > 0 && !reduced) {
+        plus.textContent = `+${diff.toLocaleString('tr-TR')}`;
+        plus.classList.remove('go'); void plus.offsetWidth; plus.classList.add('go');
+      }
     };
     const counterIO = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting || shown) return;
       shown = true; renderOdo(0); setTimeout(() => renderOdo(lastTotal), 80);
     }), { threshold: .5 });
-    tickCounter().then(() => { counterIO.observe(counter); setInterval(() => { if (!document.hidden) tickCounter(); }, 20000); });
+    tickCounter().then(() => { counterIO.observe(counter); setInterval(() => { if (!document.hidden) tickCounter(); }, 5000); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) tickCounter(); });
 
     /* Profil ekranı: sekmeler ve takip */
     const tabs = [...document.querySelectorAll('.tabs [role="tab"]')];
