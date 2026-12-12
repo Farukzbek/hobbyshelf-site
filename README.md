@@ -1,6 +1,12 @@
 # hobbyshelf-site
 
-Profil paylaşma bağlantıları için statik site (`https://hobbyshelf.online/u/kullanici_adi`).
+Hobby Shelf web sitesi (`https://hobbyshelf.online`).
+
+- `/` tanıtım sayfası.
+- `/indir` App Store'a yönlendirir; sitedeki indirme bağlantıları buraya gider.
+- `/u/kullanici_adi` profil paylaşma bağlantısı (`404.html`).
+
+Profil sayfası
 Yalnızca `@kullanici_adi` gösterir, profil verisi içermez. Apple evrensel bağlantı kimliği `.well-known/apple-app-site-association` içindedir .
 
 ## Yasal sayfalar

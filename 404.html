@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Profil bağlantısı</title>
   <meta name="robots" content="noindex" />
+  <script>if (!/^\/u\//i.test(location.pathname)) location.replace('/');</script>
   <style>
     :root { --bg:#0e0f14; --card:#181a22; --border:#282c3a; --text:#f2f3f7; --muted:#8e93a5; --button:#d4dcff; --button-text:#14183a; --warn:#f6c945; }
     @media (prefers-color-scheme: light) {
@@ -39,7 +40,7 @@
   </main>
   <script>
     // App Store adresi (uygulama yayında). Boşsa "yakında" mesajı gösterilir ve yönlendirme yapılmaz.
-    const DOWNLOAD_URL = 'https://apps.apple.com/app/id6813861303';
+    const DOWNLOAD_URL = '/indir';
     const REDIRECT_AFTER_SECONDS = 4;
 
     // Yol: /u/<kullanici_adi>. Yalnızca kullanıcı adı gösterilir; profil verisi herkese açık sunulmaz.
