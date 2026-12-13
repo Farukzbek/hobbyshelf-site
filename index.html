@@ -362,7 +362,8 @@
                  font-family: var(--ui); font-size: 14px; font-weight: 700; color: var(--muted); }
     .step .tag svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     .tour-phone { position: relative; }
-    .tphone { position: sticky; top: 90px; margin: 10vh 0; }
+    .tphone { position: sticky; top: 90px; margin: 10vh 0; will-change: transform; }
+    .tphone .tscreen { transform-origin: 0 0; }
     .tscreen .views { position: relative; flex: 1; min-height: 0; }
     .tview { position: absolute; inset: 0; display: flex; flex-direction: column; opacity: 0; translate: 40px 0; visibility: hidden;
              transition: opacity .5s ease, translate .6s cubic-bezier(.2, .9, .3, 1), visibility 0s .6s; }
@@ -508,7 +509,8 @@
       .tour-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
       .tour-phone { order: -1; position: sticky; top: 74px; z-index: 5; display: flex; justify-content: center; padding: 8px 0 14px;
                     background: linear-gradient(#000 88%, transparent); }
-      .tphone { position: static; margin: 0; }
+      .tphone { position: static; margin: 0; will-change: auto; }
+      .tour-phone { will-change: transform; }
       .step { min-height: 62vh; justify-content: flex-start; padding-top: 4vh; }
       .reviews { grid-template-columns: minmax(0, 1fr); }
       .hero { grid-template-columns: minmax(0, 1fr); gap: 56px; padding-bottom: 88px; }
@@ -1196,10 +1198,16 @@
     };
     watchSteps(); narrow.addEventListener('change', watchSteps);
     const tphone = document.getElementById('tphone');
+    const tscreen = tphone.querySelector('.tscreen');
+    let fitW = 0, fitH = 0;
     const fitTour = () => {
       const h = innerHeight, w = document.documentElement.clientWidth;
-      const z = narrow.matches ? Math.min((h * 0.5) / 874, (w - 40) / 426) : Math.min(1, (h - 120) / 874);
-      tphone.style.zoom = String(Math.max(.3, z));
+      /* Telefonda adres çubuğu açılıp kapanınca boyut değişmesin */
+      if (w === fitW && Math.abs(h - fitH) < 160) return;
+      fitW = w; fitH = h;
+      const z = Math.max(.3, narrow.matches ? Math.min((h * 0.5) / 874, (w - 40) / 426) : Math.min(1, (h - 120) / 874));
+      tphone.style.width = `${402 * z}px`; tphone.style.height = `${874 * z}px`;
+      tscreen.style.transform = `scale(${z})`;
     };
     addEventListener('resize', fitTour); fitTour();
     document.querySelectorAll('.mlike').forEach((b) => b.addEventListener('click', () => {
