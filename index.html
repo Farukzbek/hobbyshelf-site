@@ -533,6 +533,25 @@
       .lane .cover { width: 96px; height: 138px; } .lane.sq .cover { height: 96px; }
     }
 
+    /* Hakkında */
+    .manifesto { margin-top: 44px; max-width: 22em; font-size: clamp(28px, 3.6vw, 46px); font-weight: 800; line-height: 1.22; letter-spacing: -.02em; text-wrap: pretty; }
+    .js .manifesto.lit span { color: #34343a; transition: color .35s; }
+    .js .manifesto.lit span.on { color: var(--text); }
+    .vision { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; margin-top: clamp(64px, 8vw, 104px); padding-top: 28px; border-top: 1px solid #1d1d21; }
+    .vision h3 { font-size: 22px; font-weight: 800; letter-spacing: -.01em; line-height: 1.3; }
+    .vision p { max-width: 36em; color: var(--muted); font-size: 20px; line-height: 1.6; }
+    .vision p + p { margin-top: 16px; }
+    .pillars { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 64px; font-family: var(--ui); }
+    .pillars li { padding-top: 18px; border-top: 3px solid var(--c); }
+    .pillars b { display: block; font-size: 19px; font-weight: 700; }
+    .pillars span { display: block; margin-top: 8px; color: var(--muted); font-size: 16px; line-height: 1.55; }
+    .believe { margin-top: clamp(64px, 8vw, 104px); max-width: 18em; font-size: clamp(30px, 4vw, 52px); font-weight: 900; line-height: 1.1; letter-spacing: -.03em; text-wrap: balance; }
+    @media (max-width: 900px) {
+      .vision { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+      .vision p { font-size: 18px; }
+      .pillars { grid-template-columns: minmax(0, 1fr); gap: 26px; margin-top: 48px; }
+    }
+
     /* Dil seçimi */
     .top .right { display: flex; align-items: center; gap: 10px; }
     .top .lang { font-family: var(--ui); font-weight: 700; font-size: 14px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); text-decoration: none; }
@@ -962,6 +981,26 @@
       </div>
     </section>
 
+    <section class="band about" id="hakkinda">
+      <div class="wrap">
+        <h2 class="split-words">Hobby Shelf hakkında</h2>
+        <p class="manifesto" id="manifesto">Herkesin bir rafı var. İzlediğin diziler, bir gecede bitirdiğin kitaplar, saatlerini verdiğin oyunlar, tekrar tekrar dinlediğin albümler. Hepsi seni anlatıyor ama bugüne kadar hep dağınıktı. Hobby Shelf hepsini tek bir rafta topluyor.</p>
+        <div class="vision">
+          <h3>Vizyonumuz</h3>
+          <div>
+            <p>Zevklerin insanları bir araya getirdiği yer olmak. Bir profile baktığında o kişiyi tanıyabildiğin, sıradaki favorini bir arkadaşının rafında bulduğun bir yer.</p>
+            <p>Bunu küçük bir uygulama olarak görmüyoruz. Her gün milyonlarca kişi bir şey izliyor, okuyor, oynuyor, dinliyor. Biz bunların hepsinin aynı rafta buluştuğu yeri kuruyoruz.</p>
+          </div>
+        </div>
+        <ul class="pillars">
+          <li style="--c: var(--green)"><b>Her hobi aynı rafta</b><span>Film, dizi, anime, manga, kitap, oyun, müzik ve gezdiğin yerler. Ayrı ayrı uygulamalara gerek yok.</span></li>
+          <li style="--c: var(--orange)"><b>Rafın senin</b><span>Puanların, notların, vitrinlerin. Kimin göreceğine sen karar verirsin.</span></li>
+          <li style="--c: var(--yellow)"><b>Her güncellemede büyüyor</b><span>Kullananlardan gelen fikirlerle Hobby Shelf her sürümde biraz daha gelişiyor.</span></li>
+        </ul>
+        <p class="believe reveal">Bu daha başlangıç. Raflar doldukça Hobby Shelf büyüyecek; hobilerin konuşulduğu yer burası olacak.</p>
+      </div>
+    </section>
+
     <section class="band" id="qr-section">
       <div class="wrap split">
         <div>
@@ -1189,6 +1228,27 @@
       if (key === 'bildirim') newNote();
     };
     show('akis');
+    const manifesto = document.getElementById('manifesto');
+    if (manifesto && !reduced) {
+      const words = manifesto.textContent.trim().split(/\s+/);
+      manifesto.textContent = '';
+      words.forEach((w, i) => { const sp = document.createElement('span'); sp.textContent = w; manifesto.append(sp, i < words.length - 1 ? ' ' : ''); });
+      manifesto.classList.add('lit');
+      const mwords = [...manifesto.querySelectorAll('span')];
+      let litN = -1, mTick = false;
+      const lightWords = () => {
+        mTick = false;
+        const r = manifesto.getBoundingClientRect(), vh = innerHeight;
+        const p = (vh * 0.82 - r.top) / (r.height + vh * 0.3);
+        const n = Math.round(Math.max(0, Math.min(1, p)) * mwords.length);
+        if (n === litN) return;
+        litN = n;
+        mwords.forEach((sp, i) => sp.classList.toggle('on', i < n));
+      };
+      addEventListener('scroll', () => { if (!mTick) { mTick = true; requestAnimationFrame(lightWords); } }, { passive: true });
+      lightWords();
+    }
+
     const narrow = matchMedia('(max-width: 900px)');
     let stepIO;
     const watchSteps = () => {
