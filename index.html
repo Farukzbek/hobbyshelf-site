@@ -35,7 +35,7 @@
     /* Uygulamanın "Siyah" teması ve klasik vurgu rengi (src/theme.ts) */
     :root {
       --bg: #000; --card: #121214; --card-alt: #1c1c1f; --border: #29292d; --text: #f2f3f7; --muted: #8f8f96;
-      --accent: #d4dcff; --accent-ink: #14183a; --star: #f5b93e; --done: #63d48e; --doing: #f4bd6a;
+      --accent: #d4dcff; --accent-ink: #14183a; --star: #f5b93e; --done: #63d48e; --doing: #f4bd6a; --st-done: #5fd08a; --st-doing: #f6c945; --st-drop: #f28b82; --st-want: #a9b8f5; --st-ink: #1a1d3a;
       --green: #7f936e; --orange: #dd7a50; --yellow: #f4bd6a;
       --ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       --display: "Avenir Next", Avenir, "Nunito Sans", var(--ui);
@@ -171,8 +171,10 @@
     .chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 9px; font-size: 13px; font-weight: 700; white-space: nowrap;
             background: var(--card-alt); border: 1px solid var(--border); }
     .chip svg { width: 14px; height: 14px; }
-    .chip.done { background: var(--done); border-color: var(--done); color: #0d2316; }
-    .chip.doing { background: var(--doing); border-color: var(--doing); color: #2b1d05; }
+    .chip.done { background: var(--st-done); border-color: var(--st-done); color: var(--st-ink); }
+    .chip.doing { background: var(--st-doing); border-color: var(--st-doing); color: var(--st-ink); }
+    .chip.drop { background: var(--st-drop); border-color: var(--st-drop); color: var(--st-ink); }
+    .chip.want { background: var(--st-want); border-color: var(--st-want); color: var(--st-ink); }
     .quote { margin-top: 10px; font-size: 14px; font-style: italic; line-height: 1.4; }
     .row { display: flex; gap: 12px; }
     .row .cover { width: 108px; height: 154px; }
@@ -215,10 +217,12 @@
     .actions svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; transition: fill .2s, stroke .2s, scale .2s; }
     .actions [aria-pressed="true"] svg { fill: #ff6b81; stroke: #ff6b81; scale: 1.12; }
     .actions [aria-pressed="true"].save svg { fill: var(--text); stroke: var(--text); }
-    .status { display: flex; gap: 8px; margin-top: 28px; flex-wrap: wrap; font-family: var(--ui); }
-    .status button { padding: 9px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); font-weight: 700; font-size: 15px; color: var(--muted); }
-    .status [aria-pressed="true"] { background: var(--done); border-color: var(--done); color: #0d2316; }
-    .status [aria-pressed="true"].doing { background: var(--doing); border-color: var(--doing); color: #2b1d05; }
+    .status { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; max-width: 460px; margin-top: 28px; padding: 5px; border-radius: 18px; border: 1px solid var(--border); font-family: var(--ui); }
+    .status button { position: relative; padding: 12px 4px 18px; border-radius: 13px; font-weight: 800; font-size: 15px; color: var(--text); transition: background .25s, color .25s; }
+    .status button::after { content: ""; position: absolute; left: 50%; bottom: 8px; width: 34px; height: 5px; margin-left: -17px; border-radius: 3px; background: var(--c); transition: opacity .2s; }
+    .status [aria-pressed="true"] { background: var(--c); color: var(--st-ink); }
+    .status [aria-pressed="true"]::after { opacity: 0; }
+    .status .s-done { --c: var(--st-done); } .status .s-doing { --c: var(--st-doing); } .status .s-drop { --c: var(--st-drop); } .status .s-want { --c: var(--st-want); }
 
     /* Vitrinler */
     .vitrins { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 820px; gap: 28px; align-items: stretch; margin-top: 56px; font-family: var(--ui); }
@@ -858,9 +862,10 @@
           <h2 class="split-words">Bitirdiğin her şey bir kayıt olur.</h2>
           <p class="lead">Puanla, ne düşündüğünü yaz. Sonunu anlattıysan spoiler olarak işaretle; okumak isteyen dokunup açar.</p>
           <div class="status" aria-label="Durum">
-            <button type="button" aria-pressed="true" data-chip="Oynadı">Oynadım</button>
-            <button type="button" class="doing" aria-pressed="false" data-chip="Oynuyor">Oynuyorum</button>
-            <button type="button" class="doing" aria-pressed="false" data-chip="Oynayacak">Oynayacağım</button>
+            <button type="button" class="s-done" aria-pressed="true" data-s="done">Oynadı</button>
+            <button type="button" class="s-doing" aria-pressed="false" data-s="doing">Oynuyor</button>
+            <button type="button" class="s-drop" aria-pressed="false" data-s="drop">Bıraktı</button>
+            <button type="button" class="s-want" aria-pressed="false" data-s="want">İstiyor</button>
           </div>
         </div>
         <article class="feed reveal">
@@ -1546,9 +1551,8 @@
     const chip = document.getElementById('entry-chip');
     document.querySelectorAll('.status button').forEach((b) => b.addEventListener('click', () => {
       document.querySelectorAll('.status button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      chip.textContent = b.dataset.chip;
-      chip.classList.toggle('doing', b.classList.contains('doing'));
-      chip.classList.toggle('done', !b.classList.contains('doing'));
+      chip.textContent = b.textContent;
+      chip.className = `chip ${b.dataset.s}`;
     }));
     const review = document.getElementById('review');
     review.addEventListener('click', () => {
