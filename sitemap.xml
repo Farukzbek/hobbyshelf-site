@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://hobbyshelf.online/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hobbyshelf.online/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hobbyshelf.online/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hobbyshelf.online/" />
+  </url>
+  <url>
+    <loc>https://hobbyshelf.online/en/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://hobbyshelf.online/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://hobbyshelf.online/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hobbyshelf.online/" />
+  </url>
+  <url>
+    <loc>https://hobbyshelf.online/gizlilik/</loc>
+  </url>
+  <url>
+    <loc>https://hobbyshelf.online/kvkk/</loc>
+  </url>
+  <url>
+    <loc>https://hobbyshelf.online/kosullar/</loc>
+  </url>
+  <url>
+    <loc>https://hobbyshelf.online/destek/</loc>
+  </url>
+</urlset>

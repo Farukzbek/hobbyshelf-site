@@ -3,20 +3,33 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Hobby Shelf: Tüm hobilerin tek rafta</title>
-  <meta name="description" content="Film, dizi, anime, kitap, oyun, müzik ve gittiğin yerleri puanla, profilini vitrinlerle süsle, arkadaşlarınla paylaş." />
+  <title>Hobby Shelf: Film, dizi, anime, kitap ve oyun takip uygulaması</title>
+  <meta name="description" content="Hobby Shelf ile izlediğin film ve dizileri, okuduğun kitapları, oynadığın oyunları, dinlediğin müzikleri ve gezdiğin yerleri kaydet, puanla, profilinde sergile. iPhone için ücretsiz." />
+  <link rel="canonical" href="https://hobbyshelf.online/" />
+  <link rel="alternate" hreflang="tr" href="https://hobbyshelf.online/" />
+  <link rel="alternate" hreflang="en" href="https://hobbyshelf.online/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://hobbyshelf.online/" />
   <meta name="apple-itunes-app" content="app-id=6813861303" />
   <meta name="theme-color" content="#000000" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Hobby Shelf" />
+  <meta property="og:locale" content="tr_TR" />
   <meta property="og:url" content="https://hobbyshelf.online/" />
-  <meta property="og:title" content="Hobby Shelf" />
-  <meta property="og:description" content="Tüm hobilerin tek rafta." />
+  <meta property="og:title" content="Hobby Shelf: Tüm hobilerin tek rafta" />
+  <meta property="og:description" content="İzlediğin, okuduğun, oynadığın, dinlediğin ve gezdiğin her şey tek profilde." />
   <meta property="og:image" content="https://hobbyshelf.online/img/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Hobby Shelf: Tüm hobilerin tek rafta" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
-  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png" />
-  <link rel="icon" type="image/png" sizes="64x64" href="img/favicon-64.png" />
-  <link rel="apple-touch-icon" href="img/icon-180.png" />
+  <meta name="twitter:title" content="Hobby Shelf: Tüm hobilerin tek rafta" />
+  <meta name="twitter:description" content="İzlediğin, okuduğun, oynadığın, dinlediğin ve gezdiğin her şey tek profilde." />
+  <meta name="twitter:image" content="https://hobbyshelf.online/img/og.jpg" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "MobileApplication", "name": "Hobby Shelf", "operatingSystem": "iOS", "applicationCategory": "EntertainmentApplication", "description": "Hobby Shelf ile izlediğin film ve dizileri, okuduğun kitapları, oynadığın oyunları, dinlediğin müzikleri ve gezdiğin yerleri kaydet, puanla, profilinde sergile. iPhone için ücretsiz.", "url": "https://hobbyshelf.online/", "downloadUrl": "https://apps.apple.com/app/id6813861303", "installUrl": "https://apps.apple.com/app/id6813861303", "image": "https://hobbyshelf.online/img/icon-180.png", "inLanguage": "tr", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}, "publisher": {"@type": "Organization", "name": "Mate Studios"}}, {"@type": "WebSite", "name": "Hobby Shelf", "url": "https://hobbyshelf.online/", "inLanguage": "tr"}, {"@type": "FAQPage", "inLanguage": "tr", "mainEntity": [{"@type": "Question", "name": "Hobby Shelf ücretsiz mi?", "acceptedAnswer": {"@type": "Answer", "text": "Evet, indirmek ve kullanmak ücretsiz. Bazı ek özellikler Premium’a özel."}}, {"@type": "Question", "name": "Neleri kaydedebilirim?", "acceptedAnswer": {"@type": "Answer", "text": "Film, dizi, anime, manga, kitap, oyun, şarkı, albüm ve gittiğin yerler. Her birine puan verip not yazabilirsin."}}, {"@type": "Question", "name": "Android’de var mı?", "acceptedAnswer": {"@type": "Answer", "text": "Şimdilik yalnızca iPhone’da."}}, {"@type": "Question", "name": "Profilimi gizleyebilir miyim?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Gizli hesapta kayıtlarını, listelerini ve vitrinlerini yalnızca takip isteğini kabul ettiğin kişiler görür."}}, {"@type": "Question", "name": "Hesabımı silebilir miyim?", "acceptedAnswer": {"@type": "Answer", "text": "Evet, Ayarlar’daki “Hesabımı sil” ile. Hesabın ve tüm kayıtların kalıcı olarak silinir."}}, {"@type": "Question", "name": "Verilerim nasıl kullanılıyor?", "acceptedAnswer": {"@type": "Answer", "text": "Ayrıntılar Gizlilik ve KVKK sayfalarında."}}]}]}</script>
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/img/favicon-64.png" />
+  <link rel="apple-touch-icon" href="/img/icon-180.png" />
   <style>
     /* Uygulamanın "Siyah" teması ve klasik vurgu rengi (src/theme.ts) */
     :root {
@@ -61,6 +74,7 @@
     /* Açılış */
     .hero { display: grid; grid-template-columns: minmax(0, 1fr) 402px; gap: 64px; align-items: center; padding: 40px 0 120px; }
     .hero h1 { font-size: clamp(46px, 6.2vw, 90px); }
+    html[lang="en"] .hero h1 { font-size: clamp(42px, 5.4vw, 78px); }
     .hero .lead { font-size: 21px; }
     .hero .store { margin-top: 36px; }
 
@@ -514,6 +528,101 @@
       .float { display: none; }
       .lane .cover { width: 96px; height: 138px; } .lane.sq .cover { height: 96px; }
     }
+
+    /* Dil seçimi */
+    .top .right { display: flex; align-items: center; gap: 10px; }
+    .top .lang { font-family: var(--ui); font-weight: 700; font-size: 14px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); text-decoration: none; }
+    .top .lang:hover { color: var(--text); border-color: #3a3a40; }
+
+    /* Rafını dene */
+    .try { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 28px; margin-top: 44px; align-items: start; font-family: var(--ui); }
+    .picks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .pick { border: 1px solid var(--border); border-radius: 18px; padding: 10px 10px 12px; transition: border-color .3s, translate .3s cubic-bezier(.2, .8, .3, 1); }
+    .pick:hover { translate: 0 -4px; }
+    .pick.rated { border-color: rgba(245, 185, 62, .55); }
+    .pick .cover { position: relative; aspect-ratio: 2 / 3; border-radius: 11px; overflow: hidden; }
+    .pick .cover img { width: 100%; height: 100%; object-fit: cover; }
+    .pick .ok { position: absolute; right: 6px; top: 6px; width: 26px; height: 26px; opacity: 0; scale: .4; transition: opacity .25s, scale .35s cubic-bezier(.3, 1.6, .5, 1); }
+    .pick .ok svg { width: 100%; height: 100%; }
+    .pick.rated .ok { opacity: 1; scale: 1; }
+    .pick > b { display: block; margin-top: 10px; font-size: 14px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pick > small { color: var(--muted); font-size: 12px; }
+    .pstars { display: flex; margin: 6px -3px 0; }
+    .pstars button { flex: 1; max-width: 30px; height: 30px; font-size: 21px; line-height: 1; color: #36363c; transition: color .15s, scale .2s cubic-bezier(.3, 1.6, .5, 1); }
+    .pstars button.on, .pstars button.hov { color: var(--star); }
+    .pstars button:active { scale: .8; }
+    .myshelf { position: sticky; top: 96px; border: 1px solid var(--border); border-radius: 24px; padding: 20px; }
+    .ms-head { display: flex; align-items: center; gap: 12px; }
+    .ms-head .av { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: 18px; }
+    .ms-head b { display: block; font-size: 17px; line-height: 1.2; } .ms-head small { color: var(--muted); font-size: 13px; }
+    .ms-counts { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 16px; text-align: center; }
+    .ms-counts b { display: block; font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .ms-counts b.bump { animation: bump .45s cubic-bezier(.3, 1.6, .5, 1); }
+    @keyframes bump { 40% { scale: 1.3; color: var(--star); } }
+    .ms-counts small { color: var(--muted); font-size: 12px; }
+    .myshelf .vt { margin: 18px 0 10px; } .myshelf .vt b { font-size: 16px; }
+    .slot { aspect-ratio: 2 / 3; border-radius: 10px; border: 1.5px dashed #303036; overflow: hidden; }
+    .slot.filled { border-color: transparent; }
+    .slot img { width: 100%; height: 100%; object-fit: cover; }
+    .ms-obs { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; align-items: center; }
+    .ms-obs h4 { font-size: 15px; line-height: 1.3; }
+    .ms-obs .st { margin-top: 4px; color: var(--star); font-size: 15px; letter-spacing: 2px; }
+    .ms-favs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .ms-cta { margin-top: 20px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 16px; border-radius: 14px; border: 1px solid var(--border);
+              color: var(--muted); font-weight: 700; font-size: 15px; text-decoration: none; transition: background .3s, color .3s, border-color .3s; }
+    .ms-cta svg { width: 18px; height: 18px; fill: currentColor; }
+    .ms-cta.ready { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); animation: ctaGlow 2.4s ease-in-out infinite; }
+    @keyframes ctaGlow { 50% { box-shadow: 0 0 0 6px rgba(212, 220, 255, .14), 0 12px 34px rgba(212, 220, 255, .22); } }
+    .flyer { position: fixed; z-index: 60; margin: 0; object-fit: cover; border-radius: 10px; transform-origin: 0 0; pointer-events: none; box-shadow: 0 18px 40px rgba(0, 0, 0, .6); }
+
+    /* Canlı hareket */
+    .activity { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 22px; }
+    .activity[hidden] { display: none; }
+    .ticker { position: relative; height: 30px; width: min(100%, 460px); overflow: hidden; }
+    .ticker > span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; font-family: var(--ui); font-size: 15px;
+                     transition: translate .55s cubic-bezier(.2, .9, .3, 1), opacity .45s; }
+    .ticker > span.enter { translate: 0 100%; opacity: 0; } .ticker > span.leave { translate: 0 -100%; opacity: 0; }
+    .ticker > span.fresh b { color: var(--done); }
+    .ticker b { font-weight: 700; }
+    .ticker svg, .dchip svg { width: 17px; height: 17px; flex: none; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .daychips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 640px; font-family: var(--ui); }
+    .daychips .lbl { width: 100%; color: var(--muted); font-size: 13px; }
+    .dchip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px; border: 1px solid var(--border); border-radius: 999px; font-size: 14px; }
+    .dchip b { font-variant-numeric: tabular-nums; }
+
+    /* SSS */
+    .faq { margin-top: 40px; max-width: 820px; border-top: 1px solid var(--border); }
+    .qa { border-bottom: 1px solid var(--border); }
+    .qa h3 { font-size: inherit; }
+    .qa button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 22px 0; text-align: left;
+                 font-size: clamp(18px, 2vw, 22px); font-weight: 800; letter-spacing: -.01em; }
+    .qa button i { position: relative; width: 28px; height: 28px; flex: none; border-radius: 50%; border: 1px solid var(--border); transition: background .3s, border-color .3s; }
+    .qa button i::before, .qa button i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; border-radius: 2px; background: var(--text);
+                 translate: -50% -50%; transition: rotate .35s cubic-bezier(.2, .9, .3, 1); }
+    .qa button i::after { rotate: 90deg; }
+    .qa.open button i { background: var(--accent); border-color: var(--accent); }
+    .qa.open button i::before, .qa.open button i::after { background: var(--accent-ink); }
+    .qa.open button i::after { rotate: 0deg; }
+    .qa .ans { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s cubic-bezier(.2, .8, .2, 1); }
+    .qa.open .ans { grid-template-rows: 1fr; }
+    .qa .ans > div { overflow: hidden; }
+    .qa .ans p { padding: 0 0 24px; max-width: 62ch; color: var(--muted); font-family: var(--ui); font-size: 17px; line-height: 1.6; }
+    .qa .ans a { color: var(--accent); }
+    html:not(.js) .qa .ans { grid-template-rows: 1fr; }
+
+    @media (max-width: 900px) {
+      .try { grid-template-columns: minmax(0, 1fr); }
+      .picks { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -24px; padding: 4px 24px 8px; scrollbar-width: none; }
+      .picks::-webkit-scrollbar { display: none; }
+      .pick { flex: none; width: 122px; padding: 8px 8px 10px; scroll-snap-align: start; }
+      .pick > b { font-size: 13px; }
+      .pstars button { height: 26px; font-size: 18px; }
+      .try { margin-top: 28px; gap: 18px; }
+      .myshelf { position: static; }
+    }
+    @media (max-width: 480px) {
+      .top .lang { padding: 7px 10px; }
+    }
   </style>
 </head>
 <body>
@@ -521,14 +630,14 @@
   <header class="wrap top">
     <a class="brand" href="/">
       <span class="mark" aria-hidden="true">
-        <img class="h" src="img/h.png" alt="" />
-        <img class="p-green" src="img/pill-green.png" alt="" />
-        <img class="p-orange" src="img/pill-orange.png" alt="" />
-        <img class="p-yellow" src="img/pill-yellow.png" alt="" />
+        <img class="h" src="/img/h.png" alt="" />
+        <img class="p-green" src="/img/pill-green.png" alt="" />
+        <img class="p-orange" src="/img/pill-orange.png" alt="" />
+        <img class="p-yellow" src="/img/pill-yellow.png" alt="" />
       </span>
       Hobby Shelf
     </a>
-    <a class="get" href="/indir">İndir</a>
+    <nav class="right"><a class="lang" href="/en/" hreflang="en" lang="en" aria-label="English">EN</a><a class="get" href="/indir">İndir</a></nav>
   </header>
   </div>
 
@@ -545,9 +654,9 @@
 
       <div class="stage" id="stage">
       <div class="glow" aria-hidden="true"></div>
-      <div class="float f1" aria-hidden="true" data-depth="28"><div><img src="img/aot.jpg" alt="" /></div></div>
-      <div class="float f2" aria-hidden="true" data-depth="-22"><div><img src="img/squid-game.jpg" alt="" /></div></div>
-      <div class="float f3" aria-hidden="true" data-depth="18"><div><img src="img/chainsaw.jpg" alt="" /></div></div>
+      <div class="float f1" aria-hidden="true" data-depth="28"><div><img src="/img/aot.webp" alt="" /></div></div>
+      <div class="float f2" aria-hidden="true" data-depth="-22"><div><img src="/img/squid-game.webp" alt="" /></div></div>
+      <div class="float f3" aria-hidden="true" data-depth="18"><div><img src="/img/chainsaw.webp" alt="" /></div></div>
       <div class="toasts" id="toasts" aria-hidden="true"></div>
       <div class="screen" aria-label="Örnek Hobby Shelf profili">
         <div class="sbar" aria-hidden="true"><b>09:41</b><i class="di"></i><span>
@@ -560,9 +669,9 @@
           <svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v9h14v-9h-1"/></svg>
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.5M12 19v2.5M4.300 6.300l1.800 1.800M17.900 15.900l1.800 1.800M2.500 12H5M19 12h2.500M4.300 17.700l1.800-1.800M17.900 8.100l1.800-1.800"/></svg>
         </span></div>
-        <div class="banner"><img src="img/banner.jpg" alt="" /></div>
+        <div class="banner"><img src="/img/banner.webp" alt="" fetchpriority="high" /></div>
         <div class="who">
-          <div class="pp"><img src="img/icon-180.png" alt="" /></div>
+          <div class="pp"><img src="/img/icon-180.png" alt="" /></div>
           <div><b>Hobby Shelf</b><small>@hobbyshelf</small></div>
         </div>
         <p class="bio">Bitirdiğim her şey burada.</p>
@@ -591,7 +700,7 @@
         <div class="pane" id="p-vitrin" role="tabpanel">
         <div class="vt"><b>Şu Anki Takıntım</b></div>
         <div class="obs">
-          <div><div class="cover"><img src="img/silksong.jpg" alt="" /></div><div class="starpill">★★★★★</div></div>
+          <div><div class="cover"><img src="/img/silksong.webp" alt="" /></div><div class="starpill">★★★★★</div></div>
           <div>
             <h4>Hollow Knight: Silksong</h4>
             <div class="chips">
@@ -604,11 +713,11 @@
 
         <div class="vt"><b>Favorilerim</b><span class="see">Tümünü Gör</span></div>
         <div class="row">
-          <div><div class="cover"><img src="img/village.jpg" alt="" /></div><div class="starpill">★★★★★</div></div>
-          <div><div class="cover"><img src="img/war.jpg" alt="" /></div><div class="starpill">★★★★★</div></div>
-          <div><div class="cover"><img src="img/re-zero.jpg" alt="" /></div><div class="starpill">★★★★★</div></div>
-          <div><div class="cover"><img src="img/the-boys.jpg" alt="" /></div><div class="starpill">★★★★★</div></div>
-          <div><div class="cover"><img src="img/demon-slayer.jpg" alt="" /></div><div class="starpill">★★★★★</div></div>
+          <div><div class="cover"><img src="/img/village.webp" alt="" /></div><div class="starpill">★★★★★</div></div>
+          <div><div class="cover"><img src="/img/war.webp" alt="" /></div><div class="starpill">★★★★★</div></div>
+          <div><div class="cover"><img src="/img/re-zero.webp" alt="" /></div><div class="starpill">★★★★★</div></div>
+          <div><div class="cover"><img src="/img/the-boys.webp" alt="" /></div><div class="starpill">★★★★★</div></div>
+          <div><div class="cover"><img src="/img/demon-slayer.webp" alt="" /></div><div class="starpill">★★★★★</div></div>
         </div>
         </div>
 
@@ -618,21 +727,21 @@
             <span><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2Z"/></svg>İstek Listesi<small>9</small></span>
           </div>
           <div class="ctiles">
-            <div class="ctile"><img src="img/jjk.jpg" alt="" /><span><b>Filmler</b><small>112 içerik</small></span></div>
-            <div class="ctile"><img src="img/the-boys.jpg" alt="" /><span><b>Diziler</b><small>84 içerik</small></span></div>
-            <div class="ctile"><img src="img/minecraft.jpg" alt="" /><span><b>Oyunlar</b><small>47 içerik</small></span></div>
-            <div class="ctile"><img src="img/new-rules.jpg" alt="" /><span><b>Kitaplar</b><small>31 içerik</small></span></div>
-            <div class="ctile"><img src="img/jungle-album.jpg" alt="" /><span><b>Müzik</b><small>214 içerik</small></span></div>
-            <div class="ctile"><img src="img/map-vitrin.jpg" alt="" /><span><b>Konum</b><small>43 içerik</small></span></div>
+            <div class="ctile"><img src="/img/jjk.webp" alt="" /><span><b>Filmler</b><small>112 içerik</small></span></div>
+            <div class="ctile"><img src="/img/the-boys.webp" alt="" /><span><b>Diziler</b><small>84 içerik</small></span></div>
+            <div class="ctile"><img src="/img/minecraft.webp" alt="" /><span><b>Oyunlar</b><small>47 içerik</small></span></div>
+            <div class="ctile"><img src="/img/new-rules.webp" alt="" /><span><b>Kitaplar</b><small>31 içerik</small></span></div>
+            <div class="ctile"><img src="/img/jungle-album.webp" alt="" /><span><b>Müzik</b><small>214 içerik</small></span></div>
+            <div class="ctile"><img src="/img/map-vitrin.webp" alt="" /><span><b>Konum</b><small>43 içerik</small></span></div>
           </div>
         </div>
 
         <div class="pane" id="p-liste" role="tabpanel" hidden>
           <div class="ltiles">
-            <div class="ltile"><div class="cover"><img src="img/evil-within.jpg" alt="" /></div><b>Korku gecesi</b><small>14 içerik</small></div>
-            <div class="ltile"><div class="cover"><img src="img/silksong.jpg" alt="" /></div><b>Bitmeyen yolculuklar</b><small>8 içerik</small></div>
-            <div class="ltile"><div class="cover"><img src="img/solo-leveling.jpg" alt="" /></div><b>Manga yığını</b><small>22 içerik</small></div>
-            <div class="ltile"><div class="cover"><img src="img/riverdale.jpg" alt="" /></div><b>Hafta sonu dizileri</b><small>17 içerik</small></div>
+            <div class="ltile"><div class="cover"><img src="/img/evil-within.webp" alt="" /></div><b>Korku gecesi</b><small>14 içerik</small></div>
+            <div class="ltile"><div class="cover"><img src="/img/silksong.webp" alt="" /></div><b>Bitmeyen yolculuklar</b><small>8 içerik</small></div>
+            <div class="ltile"><div class="cover"><img src="/img/solo-leveling.webp" alt="" /></div><b>Manga yığını</b><small>22 içerik</small></div>
+            <div class="ltile"><div class="cover"><img src="/img/riverdale.webp" alt="" /></div><b>Hafta sonu dizileri</b><small>17 içerik</small></div>
           </div>
         </div>
         </div>
@@ -641,14 +750,14 @@
           <span><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>Keşfet</span>
           <span><i class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i></span>
           <span><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15ZM10 20.5a2 2 0 0 0 4 0"/></svg>Bildirimler</span>
-          <span class="me"><img src="img/icon-180.png" alt="" />Profil</span>
+          <span class="me"><img src="/img/icon-180.png" alt="" />Profil</span>
         </nav>
       </div>
       </div>
     </section>
 
     <div class="marquee" aria-hidden="true">
-      <div class="lane"><div class="cover"><img src="img/silksong.jpg" alt="" loading="lazy" /></div><div class="cover"><img src="img/aot.jpg" alt="" loading="lazy" /></div><div class="cover"><img src="img/war.jpg" alt="" loading="lazy" /></div><div class="cover"><img src="img/the-boys.jpg" alt="" loading="lazy" /></div><div class="cover"><img src="img/village.jpg" alt="" loading="lazy" /></div><div class="cover"><img src="img/chainsaw.jpg" alt="" loading="lazy" /></div><div class="cover"><img src="img/re-zero.jpg" alt="" loading="lazy" /></div><div class="cover"><img src="img/squid-game.jpg" alt="" loading="lazy" /></div><div class="cover"><img src="img/demon-slayer.jpg" alt="" loading="lazy" /></div><div class="cover"><img src="img/evil-within.jpg" alt="" loading="lazy" /></div><div class="cover"><img src="img/riverdale.jpg" alt="" loading="lazy" /></div><div class="cover"><img src="img/jjk.jpg" alt="" loading="lazy" /></div><div class="cover"><img src="img/solo-leveling.jpg" alt="" loading="lazy" /></div><div class="cover"><img src="img/new-rules.jpg" alt="" loading="lazy" /></div><div class="cover"><img src="img/jjk-manga.jpg" alt="" loading="lazy" /></div><div class="cover"><img src="img/silksong.jpg" alt="" loading="lazy" /></div><div class="cover"><img src="img/aot.jpg" alt="" loading="lazy" /></div><div class="cover"><img src="img/war.jpg" alt="" loading="lazy" /></div><div class="cover"><img src="img/the-boys.jpg" alt="" loading="lazy" /></div><div class="cover"><img src="img/village.jpg" alt="" loading="lazy" /></div><div class="cover"><img src="img/chainsaw.jpg" alt="" loading="lazy" /></div><div class="cover"><img src="img/re-zero.jpg" alt="" loading="lazy" /></div><div class="cover"><img src="img/squid-game.jpg" alt="" loading="lazy" /></div><div class="cover"><img src="img/demon-slayer.jpg" alt="" loading="lazy" /></div><div class="cover"><img src="img/evil-within.jpg" alt="" loading="lazy" /></div><div class="cover"><img src="img/riverdale.jpg" alt="" loading="lazy" /></div><div class="cover"><img src="img/jjk.jpg" alt="" loading="lazy" /></div><div class="cover"><img src="img/solo-leveling.jpg" alt="" loading="lazy" /></div><div class="cover"><img src="img/new-rules.jpg" alt="" loading="lazy" /></div><div class="cover"><img src="img/jjk-manga.jpg" alt="" loading="lazy" /></div></div>
+      <div class="lane"><div class="cover"><img src="/img/silksong.webp" alt="" loading="lazy" /></div><div class="cover"><img src="/img/aot.webp" alt="" loading="lazy" /></div><div class="cover"><img src="/img/war.webp" alt="" loading="lazy" /></div><div class="cover"><img src="/img/the-boys.webp" alt="" loading="lazy" /></div><div class="cover"><img src="/img/village.webp" alt="" loading="lazy" /></div><div class="cover"><img src="/img/chainsaw.webp" alt="" loading="lazy" /></div><div class="cover"><img src="/img/re-zero.webp" alt="" loading="lazy" /></div><div class="cover"><img src="/img/squid-game.webp" alt="" loading="lazy" /></div><div class="cover"><img src="/img/demon-slayer.webp" alt="" loading="lazy" /></div><div class="cover"><img src="/img/evil-within.webp" alt="" loading="lazy" /></div><div class="cover"><img src="/img/riverdale.webp" alt="" loading="lazy" /></div><div class="cover"><img src="/img/jjk.webp" alt="" loading="lazy" /></div><div class="cover"><img src="/img/solo-leveling.webp" alt="" loading="lazy" /></div><div class="cover"><img src="/img/new-rules.webp" alt="" loading="lazy" /></div><div class="cover"><img src="/img/jjk-manga.webp" alt="" loading="lazy" /></div><div class="cover"><img src="/img/silksong.webp" alt="" loading="lazy" /></div><div class="cover"><img src="/img/aot.webp" alt="" loading="lazy" /></div><div class="cover"><img src="/img/war.webp" alt="" loading="lazy" /></div><div class="cover"><img src="/img/the-boys.webp" alt="" loading="lazy" /></div><div class="cover"><img src="/img/village.webp" alt="" loading="lazy" /></div><div class="cover"><img src="/img/chainsaw.webp" alt="" loading="lazy" /></div><div class="cover"><img src="/img/re-zero.webp" alt="" loading="lazy" /></div><div class="cover"><img src="/img/squid-game.webp" alt="" loading="lazy" /></div><div class="cover"><img src="/img/demon-slayer.webp" alt="" loading="lazy" /></div><div class="cover"><img src="/img/evil-within.webp" alt="" loading="lazy" /></div><div class="cover"><img src="/img/riverdale.webp" alt="" loading="lazy" /></div><div class="cover"><img src="/img/jjk.webp" alt="" loading="lazy" /></div><div class="cover"><img src="/img/solo-leveling.webp" alt="" loading="lazy" /></div><div class="cover"><img src="/img/new-rules.webp" alt="" loading="lazy" /></div><div class="cover"><img src="/img/jjk-manga.webp" alt="" loading="lazy" /></div></div>
     </div>
 
     <section class="tour" id="tour">
@@ -683,13 +792,13 @@
                   <div class="thead"><b>Akış</b><span class="tfilter"><svg viewBox="0 0 24 24"><path d="M5 8h14M7.5 12h9M10 16h4"/></svg></span></div>
                   <div class="ftabs"><span class="on">Tümü</span><span>Arkadaşlar</span><span>Takip Ettiklerim</span><span>Akışım</span></div>
                   <div class="mfeed"><div class="head"><span class="av" style="background:#f4bd6a">M</span><div><b>Mert</b><small>@mert · 12 dk önce</small></div></div>
-              <div class="body"><div class="cover"><img src="img/aot.jpg" alt="" /></div><div><h5>Attack on Titan</h5><span class="m">Anime · 2013</span>
+              <div class="body"><div class="cover"><img loading="lazy" decoding="async" src="/img/aot.webp" alt="" /></div><div><h5>Attack on Titan</h5><span class="m">Anime · 2013</span>
               <div class="r"><i>★★★★★</i>5<span class="chip done">İzledi</span></div><p>Son sezonu bitirdim, hâlâ kendime gelemedim.</p></div></div>
               <div class="acts"><button type="button" class="mlike" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5S3 15 3 8.8A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 9 2.1C21 15 12 20.5 12 20.5Z"/></svg><span>31</span></button><button type="button"><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2Z"/></svg></button><button type="button"><svg viewBox="0 0 24 24"><path d="M12 4c4.7 0 8.5 3.2 8.5 7.2s-3.8 7.2-8.5 7.2c-1 0-2-.1-2.9-.4L4.5 20l1.3-3.7C4.4 15 3.5 13.2 3.5 11.2 3.5 7.2 7.3 4 12 4Z"/></svg>8</button></div></div><div class="mfeed"><div class="head"><span class="av" style="background:#a8d5a2">S</span><div><b>Selin</b><small>@selin · 1 saat önce</small></div></div>
-              <div class="body"><div class="cover"><img src="img/chainsaw.jpg" alt="" /></div><div><h5>Chainsaw Man</h5><span class="m">Manga · 2018</span>
+              <div class="body"><div class="cover"><img loading="lazy" decoding="async" src="/img/chainsaw.webp" alt="" /></div><div><h5>Chainsaw Man</h5><span class="m">Manga · 2018</span>
               <div class="r"><i>★★★★☆</i>4<span class="chip done">Okudu</span></div><p>Çizimler çılgın, hikâye bir anda başka yere gidiyor.</p></div></div>
               <div class="acts"><button type="button" class="mlike" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5S3 15 3 8.8A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 9 2.1C21 15 12 20.5 12 20.5Z"/></svg><span>14</span></button><button type="button"><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2Z"/></svg></button><button type="button"><svg viewBox="0 0 24 24"><path d="M12 4c4.7 0 8.5 3.2 8.5 7.2s-3.8 7.2-8.5 7.2c-1 0-2-.1-2.9-.4L4.5 20l1.3-3.7C4.4 15 3.5 13.2 3.5 11.2 3.5 7.2 7.3 4 12 4Z"/></svg>3</button></div></div><div class="mfeed"><div class="head"><span class="av" style="background:#f2a07b">K</span><div><b>Kaan</b><small>@kaan · 3 saat önce</small></div></div>
-              <div class="body"><div class="cover"><img src="img/the-boys.jpg" alt="" /></div><div><h5>The Boys</h5><span class="m">Dizi · 2019</span>
+              <div class="body"><div class="cover"><img loading="lazy" decoding="async" src="/img/the-boys.webp" alt="" /></div><div><h5>The Boys</h5><span class="m">Dizi · 2019</span>
               <div class="r"><i>★★★★½</i>4,5<span class="chip doing">İzliyor</span></div><p>Dördüncü sezondayım, her bölüm daha karanlık.</p></div></div>
               <div class="acts"><button type="button" class="mlike" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5S3 15 3 8.8A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 9 2.1C21 15 12 20.5 12 20.5Z"/></svg><span>22</span></button><button type="button"><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2Z"/></svg></button><button type="button"><svg viewBox="0 0 24 24"><path d="M12 4c4.7 0 8.5 3.2 8.5 7.2s-3.8 7.2-8.5 7.2c-1 0-2-.1-2.9-.4L4.5 20l1.3-3.7C4.4 15 3.5 13.2 3.5 11.2 3.5 7.2 7.3 4 12 4Z"/></svg>5</button></div></div>
                 </div></div>
@@ -697,15 +806,15 @@
                   <div class="thead"><b>Keşfet</b></div>
                   <div class="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><i class="caret"></i><span id="typer">Film, dizi, kitap, oyun, müzik…</span></div>
                   <div class="vt"><b>Haftalık Özetim</b></div>
-                  <div class="summary"><img src="img/icon-180.png" alt="" /></div>
+                  <div class="summary"><img loading="lazy" decoding="async" src="/img/icon-180.png" alt="" /></div>
                   <div class="vt"><b>Sana Özel</b><span class="see">Tümünü Gör</span></div>
-                  <div class="srow"><div class="cover"><img src="img/solo-leveling.jpg" alt="" /></div><div class="cover"><img src="img/re-zero.jpg" alt="" /></div><div class="cover"><img src="img/squid-game.jpg" alt="" /></div><div class="cover"><img src="img/jjk-manga.jpg" alt="" /></div></div>
+                  <div class="srow"><div class="cover"><img loading="lazy" decoding="async" src="/img/solo-leveling.webp" alt="" /></div><div class="cover"><img loading="lazy" decoding="async" src="/img/re-zero.webp" alt="" /></div><div class="cover"><img loading="lazy" decoding="async" src="/img/squid-game.webp" alt="" /></div><div class="cover"><img loading="lazy" decoding="async" src="/img/jjk-manga.webp" alt="" /></div></div>
                   <div class="vt"><b>Kategorilere Göre Keşfet</b></div>
-                  <div class="ktiles"><div class="ktile"><img src="img/war.jpg" alt="" /><span><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M7.5 5v14M16.5 5v14M3.5 9.5h4M3.5 14.5h4M16.5 9.5h4M16.5 14.5h4"/></svg>Filmler</span></div><div class="ktile"><img src="img/riverdale.jpg" alt="" /><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 20h8"/></svg>Diziler</span></div><div class="ktile"><img src="img/new-rules.jpg" alt="" /><span><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5ZM12 6.5v13"/></svg>Kitaplar</span></div><div class="ktile"><img src="img/demon-slayer.jpg" alt="" /><span><svg viewBox="0 0 24 24"><path d="M12 3.5 13.8 9l5.7 1.5-5.7 1.6L12 17.5l-1.8-5.4L4.5 10.5 10.2 9ZM18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8Z"/></svg>Anime & Manga</span></div><div class="ktile"><img src="img/village.jpg" alt="" /><span><svg viewBox="0 0 24 24"><path d="M7 7h10a4.5 4.5 0 0 1 4.4 5.4l-.7 3.6a2 2 0 0 1-3.5.9L15.5 15h-7l-1.7 1.9a2 2 0 0 1-3.5-.9l-.7-3.6A4.5 4.5 0 0 1 7 7ZM8 10v3M6.5 11.5h3"/></svg>Oyunlar</span></div><div class="ktile"><img src="img/jungle-album.jpg" alt="" /><span><svg viewBox="0 0 24 24"><path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>Müzik</span></div></div>
+                  <div class="ktiles"><div class="ktile"><img loading="lazy" decoding="async" src="/img/war.webp" alt="" /><span><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M7.5 5v14M16.5 5v14M3.5 9.5h4M3.5 14.5h4M16.5 9.5h4M16.5 14.5h4"/></svg>Filmler</span></div><div class="ktile"><img loading="lazy" decoding="async" src="/img/riverdale.webp" alt="" /><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 20h8"/></svg>Diziler</span></div><div class="ktile"><img loading="lazy" decoding="async" src="/img/new-rules.webp" alt="" /><span><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5ZM12 6.5v13"/></svg>Kitaplar</span></div><div class="ktile"><img loading="lazy" decoding="async" src="/img/demon-slayer.webp" alt="" /><span><svg viewBox="0 0 24 24"><path d="M12 3.5 13.8 9l5.7 1.5-5.7 1.6L12 17.5l-1.8-5.4L4.5 10.5 10.2 9ZM18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8Z"/></svg>Anime & Manga</span></div><div class="ktile"><img loading="lazy" decoding="async" src="/img/village.webp" alt="" /><span><svg viewBox="0 0 24 24"><path d="M7 7h10a4.5 4.5 0 0 1 4.4 5.4l-.7 3.6a2 2 0 0 1-3.5.9L15.5 15h-7l-1.7 1.9a2 2 0 0 1-3.5-.9l-.7-3.6A4.5 4.5 0 0 1 7 7ZM8 10v3M6.5 11.5h3"/></svg>Oyunlar</span></div><div class="ktile"><img loading="lazy" decoding="async" src="/img/jungle-album.webp" alt="" /><span><svg viewBox="0 0 24 24"><path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>Müzik</span></div></div>
                 </div></div>
                 <div class="tview" data-view="bildirim"><div class="scroller">
                   <div class="thead"><b>Bildirimler</b></div>
-                  <div id="nlist"><div class="nrow"><i class="dot"></i><span class="av" style="background:var(--accent)">E</span><div class="tx"><b>Ece</b> seni takip etmeye başladı<small>2 dk</small></div><button type="button" class="back" aria-pressed="false">Geri takip et</button></div><div class="nrow"><i class="dot"></i><span class="av" style="background:#f4bd6a">M</span><div class="tx"><b>Mert</b> “Silksong” kaydını beğendi<small>8 dk</small></div><img class="th" src="img/silksong.jpg" alt="" /></div><div class="nrow"><span class="av" style="background:#f2a07b">K</span><div class="tx"><b>Kaan</b> “The Boys” kaydına yorum yaptı<q>Sonraki sezona kadar nasıl bekleyeceğiz?</q><small>25 dk</small></div><img class="th" src="img/the-boys.jpg" alt="" /></div><div class="nrow"><span class="av" style="background:#a8d5a2">S</span><div class="tx"><b>Selin</b> profilini beğendi<small>1 sa</small></div></div><div class="nrow"><span class="av" style="background:#c9b8ff">A</span><div class="tx"><b>Ayşe</b> yorumunu beğendi<small>3 sa</small></div><img class="th" src="img/aot.jpg" alt="" /></div><div class="nrow"><span class="av" style="background:#9fd3e6">C</span><div class="tx"><b>Can</b> takip isteğini kabul etti<small>dün</small></div></div></div>
+                  <div id="nlist"><div class="nrow"><i class="dot"></i><span class="av" style="background:var(--accent)">E</span><div class="tx"><b>Ece</b> seni takip etmeye başladı<small>2 dk</small></div><button type="button" class="back" aria-pressed="false">Geri takip et</button></div><div class="nrow"><i class="dot"></i><span class="av" style="background:#f4bd6a">M</span><div class="tx"><b>Mert</b> “Silksong” kaydını beğendi<small>8 dk</small></div><img loading="lazy" decoding="async" class="th" src="/img/silksong.webp" alt="" /></div><div class="nrow"><span class="av" style="background:#f2a07b">K</span><div class="tx"><b>Kaan</b> “The Boys” kaydına yorum yaptı<q>Sonraki sezona kadar nasıl bekleyeceğiz?</q><small>25 dk</small></div><img loading="lazy" decoding="async" class="th" src="/img/the-boys.webp" alt="" /></div><div class="nrow"><span class="av" style="background:#a8d5a2">S</span><div class="tx"><b>Selin</b> profilini beğendi<small>1 sa</small></div></div><div class="nrow"><span class="av" style="background:#c9b8ff">A</span><div class="tx"><b>Ayşe</b> yorumunu beğendi<small>3 sa</small></div><img loading="lazy" decoding="async" class="th" src="/img/aot.webp" alt="" /></div><div class="nrow"><span class="av" style="background:#9fd3e6">C</span><div class="tx"><b>Can</b> takip isteğini kabul etti<small>dün</small></div></div></div>
                 </div></div>
               </div>
               <nav class="tabbar" aria-hidden="true">
@@ -713,7 +822,7 @@
                 <span data-tab="kesfet"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>Keşfet</span>
                 <span><i class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i></span>
                 <span data-tab="bildirim"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15ZM10 20.5a2 2 0 0 0 4 0"/></svg>Bildirimler</span>
-                <span class="me"><img src="img/icon-180.png" alt="" />Profil</span>
+                <span class="me"><img loading="lazy" decoding="async" src="/img/icon-180.png" alt="" />Profil</span>
               </nav>
             </div>
           </div>
@@ -739,7 +848,7 @@
             <svg class="ico flag" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>
           </div>
           <div class="body">
-            <div class="cover" id="feed-cover"><img src="img/evil-within.jpg" alt="The Evil Within 2 kapağı" /></div>
+            <div class="cover" id="feed-cover"><img loading="lazy" decoding="async" src="/img/evil-within.webp" alt="The Evil Within 2 kapağı" /></div>
             <div>
               <h3>The Evil Within 2</h3>
               <p class="m">Oyun · 2017</p>
@@ -775,30 +884,30 @@
           <div class="vitrin reveal">
             <div class="vt"><b>İstatistiklerim</b><small>531 kayıt</small></div>
             <div class="stats">
-              <div class="stat"><div class="tile"><img src="img/riverdale.jpg" alt="" /><b data-count="84">84</b></div><span>Dizi</span><small>★ 4.4</small></div>
-              <div class="stat"><div class="tile"><img src="img/minecraft.jpg" alt="" /><b data-count="47">47</b></div><span>Oyun</span><small>★ 4.5</small></div>
-              <div class="stat"><div class="tile"><img src="img/new-rules.jpg" alt="" /><b data-count="31">31</b></div><span>Kitap</span><small>★ 4.1</small></div>
+              <div class="stat"><div class="tile"><img loading="lazy" decoding="async" src="/img/riverdale.webp" alt="" /><b data-count="84">84</b></div><span>Dizi</span><small>★ 4.4</small></div>
+              <div class="stat"><div class="tile"><img loading="lazy" decoding="async" src="/img/minecraft.webp" alt="" /><b data-count="47">47</b></div><span>Oyun</span><small>★ 4.5</small></div>
+              <div class="stat"><div class="tile"><img loading="lazy" decoding="async" src="/img/new-rules.webp" alt="" /><b data-count="31">31</b></div><span>Kitap</span><small>★ 4.1</small></div>
             </div>
           </div>
           <div class="vitrin reveal">
             <div class="vt"><b>Birlikte</b></div>
             <div class="pair">
-              <div class="avs"><span><img src="img/icon-180.png" alt="" /></span><span style="background:var(--accent)">E</span></div>
+              <div class="avs"><span><img loading="lazy" decoding="async" src="/img/icon-180.png" alt="" /></span><span style="background:var(--accent)">E</span></div>
               <b>hobbyshelf &amp; Ece</b>
               <div class="n"><b>23</b><small>içerik</small></div>
               <svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
             </div>
             <div class="mini">
-              <div class="cover"><img src="img/jjk.jpg" alt="" /></div>
-              <div class="cover"><img src="img/map.jpg" alt="" /></div>
-              <div class="cover"><img src="img/jungle-album.jpg" alt="" /></div>
-              <div class="cover"><img src="img/demon-slayer.jpg" alt="" /></div>
+              <div class="cover"><img loading="lazy" decoding="async" src="/img/jjk.webp" alt="" /></div>
+              <div class="cover"><img loading="lazy" decoding="async" src="/img/map.webp" alt="" /></div>
+              <div class="cover"><img loading="lazy" decoding="async" src="/img/jungle-album.webp" alt="" /></div>
+              <div class="cover"><img loading="lazy" decoding="async" src="/img/demon-slayer.webp" alt="" /></div>
             </div>
           </div>
           <div class="vitrin reveal">
             <div class="vt"><b>Benim Haritam</b><span class="see">Tümünü Gör</span></div>
             <div class="mapbox">
-              <div class="mapimg"><img src="img/map-vitrin.jpg" alt="Gidilen yerlerin işaretlendiği harita" /><span class="ping" style="left:39.1%;top:17.5%"></span></div>
+              <div class="mapimg"><img loading="lazy" decoding="async" src="/img/map-vitrin.webp" alt="Gidilen yerlerin işaretlendiği harita" /><span class="ping" style="left:39.1%;top:17.5%"></span></div>
               <div class="mapstats">
                 <div><b data-count="4">4</b><small>Ülke</small></div>
                 <div><b data-count="23">23</b><small>Şehir</small></div>
@@ -810,11 +919,34 @@
           <div class="vitrin reveal">
             <div class="vt"><b>Listelerim</b></div>
             <div class="lrow">
-              <div><div class="cover"><img src="img/evil-within.jpg" alt="" /></div><b>Korku gecesi</b><small>14 içerik</small></div>
-              <div><div class="cover"><img src="img/solo-leveling.jpg" alt="" /></div><b>Manga yığını</b><small>22 içerik</small></div>
-              <div><div class="cover"><img src="img/squid-game.jpg" alt="" /></div><b>Hafta sonu dizileri</b><small>17 içerik</small></div>
+              <div><div class="cover"><img loading="lazy" decoding="async" src="/img/evil-within.webp" alt="" /></div><b>Korku gecesi</b><small>14 içerik</small></div>
+              <div><div class="cover"><img loading="lazy" decoding="async" src="/img/solo-leveling.webp" alt="" /></div><b>Manga yığını</b><small>22 içerik</small></div>
+              <div><div class="cover"><img loading="lazy" decoding="async" src="/img/squid-game.webp" alt="" /></div><b>Hafta sonu dizileri</b><small>17 içerik</small></div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="try">
+      <div class="wrap">
+        <h2 class="split-words">Rafını şimdi dene.</h2>
+        <p class="lead">Birkaçına puan ver, profilin anında dolsun.</p>
+        <div class="try">
+          <div class="picks" id="picks"></div>
+          <aside class="myshelf reveal" id="myshelf">
+            <div class="ms-head"><span class="av">S</span><div><b>Senin rafın</b><small>@sen</small></div></div>
+            <div class="ms-counts">
+              <div><b id="ms-n">0</b><small>Kayıt</small></div>
+              <div><b id="ms-avg">-</b><small>Ortalama</small></div>
+              <div><b id="ms-cat">0</b><small>Kategori</small></div>
+            </div>
+            <div class="vt"><b>Şu Anki Takıntım</b></div>
+            <div class="ms-obs"><div class="slot" id="ms-obs"></div><div><h4 id="ms-obs-t"></h4><div class="st" id="ms-obs-s"></div></div></div>
+            <div class="vt"><b>Favorilerim</b></div>
+            <div class="ms-favs" id="ms-favs"><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div></div>
+            <a class="ms-cta" id="ms-cta" href="/indir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.3 0 1.7-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.6-1-2.6-4ZM13.9 5c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4Z"/></svg><span>Gerçeğini uygulamada kur</span></a>
+          </aside>
         </div>
       </div>
     </section>
@@ -822,7 +954,7 @@
     <section class="band">
       <div class="wrap">
         <h2 class="split-words">İndirenler ne diyor?</h2>
-        <div class="reviews"><figure class="rev reveal"><div class="st" aria-label="5 yıldız">★★★★★</div><h4>HA Rİ KA</h4><p>tüm film dizi kitap vs izlediğim okuduğum her şeyi bir arada topluyorum bayıldım</p><small>Bensu Selin Akman · App Store</small></figure><figure class="rev reveal"><div class="st" aria-label="5 yıldız">★★★★★</div><h4>Çeşitlilik</h4><p>Dizi ve film tercihlerinde kalmayıp şarkı, HATTA oyun tercihlerime bile mikrofon uzatan bu uygulamaya helal olsun.</p><small>an animation maker · App Store</small></figure><figure class="rev reveal"><div class="st" aria-label="5 yıldız">★★★★★</div><h4>MUHTESEM</h4><p>an itibariyle hicbir sosyal medya platformuna ihtiyacim kalmadi</p><small>faetchro · App Store</small></figure><figure class="rev reveal"><div class="st" aria-label="5 yıldız">★★★★★</div><h4>EF SA NE</h4><p>müthiş olmuş bir sürü içerik loglamak istiyorum</p><small>LogaritmikFonksiyon · App Store</small></figure></div>
+        <div class="reviews"><figure class="rev reveal"><div class="st" aria-label="5 yıldız">★★★★★</div><h4>HA Rİ KA</h4><p>tüm film dizi kitap vs izlediğim okuduğum her şeyi bir arada topluyorum bayıldım</p><small>App Store</small></figure><figure class="rev reveal"><div class="st" aria-label="5 yıldız">★★★★★</div><h4>Çeşitlilik</h4><p>Dizi ve film tercihlerinde kalmayıp şarkı, HATTA oyun tercihlerime bile mikrofon uzatan bu uygulamaya helal olsun.</p><small>App Store</small></figure><figure class="rev reveal"><div class="st" aria-label="5 yıldız">★★★★★</div><h4>MUHTESEM</h4><p>an itibariyle hicbir sosyal medya platformuna ihtiyacim kalmadi</p><small>App Store</small></figure><figure class="rev reveal"><div class="st" aria-label="5 yıldız">★★★★★</div><h4>EF SA NE</h4><p>müthiş olmuş bir sürü içerik loglamak istiyorum</p><small>App Store</small></figure></div>
       </div>
     </section>
 
@@ -839,12 +971,23 @@
       </div>
     </section>
 
+    <section class="band" id="sss">
+      <div class="wrap">
+        <h2 class="split-words">Merak edilenler</h2>
+        <div class="faq"><div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="qa0" id="qb0">Hobby Shelf ücretsiz mi?<i aria-hidden="true"></i></button></h3><div class="ans" id="qa0" role="region" aria-labelledby="qb0"><div><p>Evet, indirmek ve kullanmak ücretsiz. Bazı ek özellikler Premium’a özel.</p></div></div></div><div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="qa1" id="qb1">Neleri kaydedebilirim?<i aria-hidden="true"></i></button></h3><div class="ans" id="qa1" role="region" aria-labelledby="qb1"><div><p>Film, dizi, anime, manga, kitap, oyun, şarkı, albüm ve gittiğin yerler. Her birine puan verip not yazabilirsin.</p></div></div></div><div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="qa2" id="qb2">Android’de var mı?<i aria-hidden="true"></i></button></h3><div class="ans" id="qa2" role="region" aria-labelledby="qb2"><div><p>Şimdilik yalnızca iPhone’da.</p></div></div></div><div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="qa3" id="qb3">Profilimi gizleyebilir miyim?<i aria-hidden="true"></i></button></h3><div class="ans" id="qa3" role="region" aria-labelledby="qb3"><div><p>Evet. Gizli hesapta kayıtlarını, listelerini ve vitrinlerini yalnızca takip isteğini kabul ettiğin kişiler görür.</p></div></div></div><div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="qa4" id="qb4">Hesabımı silebilir miyim?<i aria-hidden="true"></i></button></h3><div class="ans" id="qa4" role="region" aria-labelledby="qb4"><div><p>Evet, Ayarlar’daki “Hesabımı sil” ile. Hesabın ve tüm kayıtların kalıcı olarak silinir.</p></div></div></div><div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="qa5" id="qb5">Verilerim nasıl kullanılıyor?<i aria-hidden="true"></i></button></h3><div class="ans" id="qa5" role="region" aria-labelledby="qb5"><div><p>Ayrıntılar <a href="/gizlilik/">Gizlilik</a> ve <a href="/kvkk/">KVKK</a> sayfalarında.</p></div></div></div></div>
+      </div>
+    </section>
+
     <section class="band final">
       <div class="wrap">
-        <div class="ico-wrap"><div class="orbit" aria-hidden="true"><i style="--a:0deg;background:var(--green)"></i><i style="--a:120deg;background:var(--orange)"></i><i style="--a:240deg;background:var(--yellow)"></i></div><img class="app-ico" src="img/icon-180.png" alt="" /></div>
+        <div class="ico-wrap"><div class="orbit" aria-hidden="true"><i style="--a:0deg;background:var(--green)"></i><i style="--a:120deg;background:var(--orange)"></i><i style="--a:240deg;background:var(--yellow)"></i></div><img loading="lazy" decoding="async" class="app-ico" src="/img/icon-180.png" alt="" /></div>
         <div class="counter" id="counter" aria-live="polite">
           <div class="odo-wrap"><div class="odo" id="odo"></div><span class="odo-plus" id="odo-plus" aria-hidden="true"></span></div>
           <p><i class="live"></i><span>kayıt eklendi, sayılmaya devam ediyor</span></p>
+          <div class="activity" id="activity" hidden>
+            <div class="ticker" id="ticker" aria-live="polite"></div>
+            <div class="daychips" id="daychips"></div>
+          </div>
         </div>
         <h2 class="split-words">Rafını kurmaya başla.</h2>
         <div class="cta"><a class="store" href="/indir">
@@ -871,6 +1014,21 @@
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     document.documentElement.classList.add('js');
+
+    /*TX*/
+    const TX = {
+      loc: 'tr-TR',
+      cat: { movie: 'Film', series: 'Dizi', game: 'Oyun', book: 'Kitap', anime: 'Anime', manga: 'Manga', song: 'Şarkı', album: 'Albüm', place: 'Konum' },
+      catw: { movie: 'film', series: 'dizi', game: 'oyun', book: 'kitap', anime: 'anime', manga: 'manga', song: 'şarkı', album: 'albüm', place: 'konum' },
+      when: (m) => (m < 1 ? 'Az önce' : m < 60 ? `${m} dk önce` : m < 1440 ? `${Math.floor(m / 60)} sa önce` : `${Math.floor(m / 1440)} gün önce`),
+      did: (w, c) => `${w} biri bir <b>${TX.catw[c] || 'içerik'}</b> kaydetti`,
+      chip: (n, c) => `<b>${n}</b> ${TX.catw[c] || 'içerik'}`,
+      day: 'Son 24 saatte',
+      rec: 'kayıt',
+      star: (k) => `${k} yıldız`,
+      rateOf: (t) => `${t} için puan`,
+    };
+    /*/TX*/
 
     /* Kalp patlaması */
     const HEART = '<svg viewBox="0 0 24 24"><path d="M12 21s-8.5-5.3-8.5-11.6A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 8.5 2.8C20.5 15.7 12 21 12 21Z"/></svg>';
@@ -937,7 +1095,7 @@
       const n = NOTES[ni++ % NOTES.length];
       const el = document.createElement('div');
       el.className = 'toast';
-      el.innerHTML = `<span class="av" style="background:${n.bg}">${n.av}</span><span>${n.html}<small>${n.t}</small></span>` + (n.img ? `<img class="th" src="img/${n.img}.jpg" alt="" />` : '');
+      el.innerHTML = `<span class="av" style="background:${n.bg}">${n.av}</span><span>${n.html}<small>${n.t}</small></span>` + (n.img ? `<img loading="lazy" decoding="async" class="th" src="/img/${n.img}.webp" alt="" />` : '');
       toasts.appendChild(el);
       const all = toasts.querySelectorAll('.toast:not(.out)');
       if (all.length > 2) { all[0].classList.add('out'); setTimeout(() => all[0].remove(), 450); }
@@ -972,7 +1130,7 @@
       setTimeout(() => { card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash'); document.getElementById('qr-btn').click(); }, 700);
     };
     document.getElementById('miniqr').addEventListener('click', goQR);
-    if (isDesktop) document.querySelector('.top .get').addEventListener('click', goQR);
+    if (isDesktop) { document.querySelector('.top .get').addEventListener('click', goQR); }
 
     /* Logo sürprizi */
     const mark = document.querySelector('.top .mark');
@@ -1009,7 +1167,7 @@
     const newNote = () => {
       if (noted || reduced) return; noted = true;
       setTimeout(() => {
-        document.getElementById('nlist').insertAdjacentHTML('afterbegin', '<div class="nrow new"><i class="dot"></i><span class="av" style="background:#ffd27a">Z</span><div class="tx"><b>Zeynep</b> “Attack on Titan” kaydını beğendi<small>şimdi</small></div><img class="th" src="img/aot.jpg" alt="" /></div>');
+        document.getElementById('nlist').insertAdjacentHTML('afterbegin', '<div class="nrow new"><i class="dot"></i><span class="av" style="background:#ffd27a">Z</span><div class="tx"><b>Zeynep</b> “Attack on Titan” kaydını beğendi<small>şimdi</small></div><img loading="lazy" decoding="async" class="th" src="/img/aot.webp" alt="" /></div>');
       }, 900);
     };
     const show = (key) => {
@@ -1058,7 +1216,7 @@
     /* Canlı sayaç: uygulama genelindeki toplam kayıt */
     const counter = document.getElementById('counter'), odo = document.getElementById('odo');
     const renderOdo = (n) => {
-      const str = n.toLocaleString('tr-TR');
+      const str = n.toLocaleString(TX.loc);
       if (odo.dataset.len !== String(str.length)) {
         odo.innerHTML = [...str].map((ch) => /\d/.test(ch)
           ? `<span class="d"><span>${'0123456789'.split('').map((x) => `<i>${x}</i>`).join('')}</span></span>`
@@ -1068,48 +1226,163 @@
       }
       const cols = [...odo.querySelectorAll('.d > span')];
       [...str].filter((c) => /\d/.test(c)).forEach((c, i) => { cols[i].style.translate = `0 ${-c}em`; });
-      odo.setAttribute('aria-label', `${str} kayıt`);
+      odo.setAttribute('aria-label', `${str} ${TX.rec}`);
     };
-    let shown = false, lastTotal = 0;
+    let shown = false, lastTotal = 0, lastData = null;
     const isLocal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    const rpc = (fn) => fetch(`https://szrmabioqkebukbtcfld.supabase.co/rest/v1/rpc/${fn}`, {
+      method: 'POST', headers: { apikey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN6cm1hYmlvcWtlYnVrYnRjZmxkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk4MDA5NjUsImV4cCI6MjEwNTM3Njk2NX0.JrQIVd3RzNh4epN6c53wkKU5YtiShur4OzUDaKAsjdA', Authorization: 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN6cm1hYmlvcWtlYnVrYnRjZmxkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk4MDA5NjUsImV4cCI6MjEwNTM3Njk2NX0.JrQIVd3RzNh4epN6c53wkKU5YtiShur4OzUDaKAsjdA', 'Content-Type': 'application/json' }, body: '{}',
+    });
+    let useAct = true;
     const load = async () => {
       try {
-        const r = await fetch('https://szrmabioqkebukbtcfld.supabase.co/rest/v1/rpc/public_entry_total', {
-          method: 'POST', headers: { apikey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN6cm1hYmlvcWtlYnVrYnRjZmxkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk4MDA5NjUsImV4cCI6MjEwNTM3Njk2NX0.JrQIVd3RzNh4epN6c53wkKU5YtiShur4OzUDaKAsjdA', Authorization: 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN6cm1hYmlvcWtlYnVrYnRjZmxkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk4MDA5NjUsImV4cCI6MjEwNTM3Njk2NX0.JrQIVd3RzNh4epN6c53wkKU5YtiShur4OzUDaKAsjdA', 'Content-Type': 'application/json' }, body: '{}',
-        });
+        if (useAct) {
+          const r = await rpc('public_activity');
+          if (r.ok) { const j = await r.json(); if (j && Number.isFinite(+j.total)) return j; }
+          if (r.status === 404) useAct = false; else throw new Error(String(r.status));
+        }
+        const r = await rpc('public_entry_total');
         if (!r.ok) throw new Error(String(r.status));
         const n = Number(await r.json());
         if (!Number.isFinite(n)) throw new Error('nan');
-        return n;
+        return { total: n };
       } catch {
         return isLocal ? null : -1;
       }
     };
+    const ICON = {
+      movie: '<path d="M3.5 5h17v14h-17zM7.5 5v14M16.5 5v14M3.5 9.5h4M3.5 14.5h4M16.5 9.5h4M16.5 14.5h4"/>',
+      series: '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 20h8"/>',
+      book: '<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5ZM12 6.5v13"/>',
+      manga: '<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5ZM12 6.5v13"/>',
+      anime: '<path d="M12 3.5 13.8 9l5.7 1.5-5.7 1.6L12 17.5l-1.8-5.4L4.5 10.5 10.2 9Z"/>',
+      game: '<path d="M7 7h10a4.5 4.5 0 0 1 4.4 5.4l-.7 3.6a2 2 0 0 1-3.5.9L15.5 15h-7l-1.7 1.9a2 2 0 0 1-3.5-.9l-.7-3.6A4.5 4.5 0 0 1 7 7ZM8 10v3M6.5 11.5h3"/>',
+      song: '<path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+      album: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.5"/>',
+      place: '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/>',
+    };
+    const ico = (c) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[c] || ICON.album}</svg>`;
+    const activity = document.getElementById('activity'), ticker = document.getElementById('ticker'), daychips = document.getElementById('daychips');
+    let events = [], evi = 0, tickTimer = 0;
+    const tickTo = (ev, fresh) => {
+      const old = ticker.querySelector('span:not(.leave)');
+      const el = document.createElement('span');
+      el.className = 'enter' + (fresh ? ' fresh' : '');
+      el.innerHTML = ico(ev.c) + `<span>${TX.did(TX.when(ev.m), ev.c)}</span>`;
+      ticker.appendChild(el); void el.offsetWidth; el.classList.remove('enter');
+      if (old) { old.classList.add('leave'); setTimeout(() => old.remove(), 600); }
+    };
+    const rotate = () => { if (!events.length || document.hidden) return; tickTo(events[evi++ % events.length], false); };
+    const renderActivity = (d, diff) => {
+      if (!d.day || !d.recent) { activity.hidden = true; return; }
+      activity.hidden = false;
+      const day = Object.entries(d.day).sort((a, b) => b[1] - a[1]).slice(0, 6);
+      daychips.innerHTML = day.length ? `<span class="lbl">${TX.day}</span>` + day.map(([c, n]) => `<span class="dchip">${ico(c)}<span>${TX.chip(n.toLocaleString(TX.loc), c)}</span></span>`).join('') : '';
+      events = d.recent;
+      if (!events.length) return;
+      if (diff > 0 || !tickTimer) { evi = 1; tickTo(events[0], diff > 0); clearInterval(tickTimer); tickTimer = setInterval(rotate, 3800); }
+    };
+    const demo = () => ({ total: lastTotal || 12480, day: { movie: 9, album: 3, series: 2, manga: 1 }, recent: [{ c: 'movie', m: 2 }, { c: 'album', m: 14 }, { c: 'series', m: 41 }, { c: 'manga', m: 95 }] });
     const plus = document.getElementById('odo-plus');
     let busy = false;
     const tickCounter = async () => {
       if (busy) return;
       busy = true;
-      let n = await load();
+      const got = await load();
       busy = false;
-      if (n === -1) return;
-      if (n === null) n = lastTotal || 12480;
+      if (got === -1) return;
+      const data = got || demo();
+      const n = +data.total;
       const diff = lastTotal ? n - lastTotal : 0;
-      lastTotal = n;
+      lastTotal = n; lastData = data;
       counter.classList.add('ready');
       if (!shown) return;
       renderOdo(n);
+      renderActivity(data, diff);
       if (diff > 0) {
-        plus.textContent = `+${diff.toLocaleString('tr-TR')}`;
+        plus.textContent = `+${diff.toLocaleString(TX.loc)}`;
         plus.classList.remove('go'); void plus.offsetWidth; plus.classList.add('go');
       }
     };
     const counterIO = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting || shown) return;
       shown = true; renderOdo(0); setTimeout(() => renderOdo(lastTotal), 80);
+      if (lastData) renderActivity(lastData, 0);
     }), { threshold: .5 });
     tickCounter().then(() => { counterIO.observe(counter); setInterval(() => { if (!document.hidden) tickCounter(); }, 5000); });
     document.addEventListener('visibilitychange', () => { if (!document.hidden) tickCounter(); });
+
+    /* Rafını dene: puan verdikçe profil dolar */
+    const PICKS = [
+      ['aot', 'Attack on Titan', 'anime'], ['the-boys', 'The Boys', 'series'], ['silksong', 'Hollow Knight: Silksong', 'game'], ['chainsaw', 'Chainsaw Man', 'manga'],
+      ['squid-game', 'Squid Game', 'series'], ['minecraft', 'Minecraft', 'game'], ['jungle-album', 'Jungle', 'album'], ['new-rules', 'The New Rules for Men', 'book'],
+    ];
+    const picksEl = document.getElementById('picks');
+    picksEl.innerHTML = PICKS.map(([img, title, c], i) => `<div class="pick" data-i="${i}"><div class="cover"><img src="/img/${img}.webp" alt="" loading="lazy" decoding="async" /><i class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#0d2316"/><path d="m7.5 12.2 3 3 6-6.2" fill="none" stroke="#63d48e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div><b>${title}</b><small>${TX.cat[c]}</small><div class="pstars" role="radiogroup" aria-label="${TX.rateOf(title)}">${[1, 2, 3, 4, 5].map((k) => `<button type="button" role="radio" aria-checked="false" aria-label="${TX.star(k)}" data-k="${k}">★</button>`).join('')}</div></div>`).join('');
+    const rated = new Map();
+    let seq = 0;
+    const paint = (card, k, cls) => card.querySelectorAll('.pstars button').forEach((b) => { b.classList.toggle(cls, +b.dataset.k <= k); if (cls === 'on') b.setAttribute('aria-checked', String(+b.dataset.k === k)); });
+    picksEl.addEventListener('pointerover', (e) => { const b = e.target.closest('.pstars button'); if (b) paint(b.closest('.pick'), +b.dataset.k, 'hov'); });
+    picksEl.addEventListener('pointerout', (e) => { const b = e.target.closest('.pstars button'); if (b) paint(b.closest('.pick'), 0, 'hov'); });
+    const msN = document.getElementById('ms-n'), msAvg = document.getElementById('ms-avg'), msCat = document.getElementById('ms-cat');
+    const msObs = document.getElementById('ms-obs'), msObsT = document.getElementById('ms-obs-t'), msObsS = document.getElementById('ms-obs-s');
+    const favSlots = [...document.querySelectorAll('#ms-favs .slot')], cta = document.getElementById('ms-cta');
+    const setNum = (el, v) => { if (el.textContent === v) return; el.textContent = v; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); };
+    const fill = (slot, i) => {
+      slot.classList.toggle('filled', i >= 0);
+      if (i < 0) { slot.innerHTML = ''; delete slot.dataset.i; return; }
+      if (slot.dataset.i === String(i)) return;
+      slot.dataset.i = String(i);
+      slot.innerHTML = `<img loading="lazy" decoding="async" src="/img/${PICKS[i][0]}.webp" alt="" decoding="async" />`;
+    };
+    const fly = (i) => {
+      const from = picksEl.querySelector(`.pick[data-i="${i}"] .cover img`);
+      const to = document.querySelector(`#myshelf .slot[data-i="${i}"] img`);
+      if (reduced || !from || !to) return;
+      const a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+      if (b.bottom < 0 || b.top > innerHeight || a.bottom < 0 || a.top > innerHeight) return;
+      const c = document.createElement('img');
+      c.src = from.src; c.className = 'flyer';
+      Object.assign(c.style, { left: `${a.left}px`, top: `${a.top}px`, width: `${a.width}px`, height: `${a.height}px` });
+      document.body.appendChild(c);
+      to.style.opacity = '0';
+      c.animate([{ transform: 'none' }, { transform: `translate(${b.left - a.left}px, ${b.top - a.top}px) scale(${b.width / a.width}, ${b.height / a.height})` }],
+        { duration: 700, easing: 'cubic-bezier(.6, 0, .25, 1)' }).finished.then(() => {
+        c.remove(); to.style.opacity = '';
+        to.animate([{ scale: .82 }, { scale: 1 }], { duration: 320, easing: 'cubic-bezier(.3, 1.6, .5, 1)' });
+      });
+    };
+    const renderShelf = (flyI) => {
+      const order = [...rated.entries()].sort((x, y) => y[1].s - x[1].s || y[1].t - x[1].t);
+      const n = order.length;
+      setNum(msN, String(n));
+      setNum(msAvg, n ? (order.reduce((t, [, v]) => t + v.s, 0) / n).toLocaleString(TX.loc, { maximumFractionDigits: 1 }) : '-');
+      setNum(msCat, String(new Set(order.map(([i]) => PICKS[i][2])).size));
+      const [top, ...rest] = order;
+      fill(msObs, top ? top[0] : -1);
+      msObsT.textContent = top ? PICKS[top[0]][1] : '';
+      msObsS.textContent = top ? '★'.repeat(top[1].s) : '';
+      favSlots.forEach((sl, k) => fill(sl, rest[k] ? rest[k][0] : -1));
+      cta.classList.toggle('ready', n >= 3);
+      if (flyI >= 0) fly(flyI);
+    };
+    picksEl.addEventListener('click', (e) => {
+      const b = e.target.closest('.pstars button'); if (!b) return;
+      const card = b.closest('.pick'), i = +card.dataset.i, k = +b.dataset.k, prev = rated.get(i);
+      if (prev && prev.s === k) rated.delete(i); else rated.set(i, { s: k, t: ++seq });
+      const now = rated.get(i);
+      paint(card, now ? now.s : 0, 'on');
+      card.classList.toggle('rated', !!now);
+      renderShelf(now ? i : -1);
+      if (now && k === 5) burstOn(b);
+    });
+    renderShelf(-1);
+
+    /* SSS */
+    document.querySelectorAll('.qa button').forEach((b) => b.addEventListener('click', () => {
+      const qa = b.closest('.qa'), open = !qa.classList.contains('open');
+      qa.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open));
+    }));
 
     /* Profil ekranı: sekmeler ve takip */
     const tabs = [...document.querySelectorAll('.tabs [role="tab"]')];
@@ -1219,10 +1492,10 @@
     const eyes = corners.map(([x, y], i) => el('rect', { x: x + 2, y: y + 2, width: 3, height: 3, rx: 1, fill: EYES[i] }, code));
     const center = el('g', { transform: `translate(${logoAt} ${logoAt})` });
     el('rect', { width: logo, height: logo, rx: logo * .26, fill: INK }, center);
-    el('image', { href: 'img/h.png', width: logo, height: logo }, center);
+    el('image', { href: '/img/h.png', width: logo, height: logo }, center);
     const regrow = PILLS.map(([c, [x0, y0, x1, y1]]) => {
       const g = el('g', { transform: '' }, center);
-      el('image', { href: `img/pill-${c}.png`, x: x0 * k, y: y0 * k, width: (x1 - x0) * k, height: (y1 - y0) * k }, g);
+      el('image', { href: `/img/pill-${c}.png`, x: x0 * k, y: y0 * k, width: (x1 - x0) * k, height: (y1 - y0) * k }, g);
       g.dataset.cx = (x0 + x1) / 2 * k; g.dataset.cy = (y0 + y1) / 2 * k;
       return g;
     });
@@ -1237,7 +1510,7 @@
       const g = el('g', { opacity: 0 });
       const sq = el('rect', { x: -target / 2, y: -target / 2, width: target, height: target, rx: target / 2, fill: PILL_C[i], opacity: 0 }, g);
       const w = (x1 - x0) * k, h = (y1 - y0) * k;
-      const img = el('image', { href: `img/pill-${c}.png`, x: -w / 2, y: -h / 2, width: w, height: h }, g);
+      const img = el('image', { href: `/img/pill-${c}.png`, x: -w / 2, y: -h / 2, width: w, height: h }, g);
       return { f, t, ctl, tails, ring, g, sq, img };
     });
     const ramp = (v, s, l) => Math.min(1, Math.max(0, (v - s) / l));
