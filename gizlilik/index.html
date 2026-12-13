@@ -4,65 +4,134 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Gizlilik Politikası · Hobby Shelf</title>
+<meta name="theme-color" content="#000000" />
+<link rel="canonical" href="https://hobbyshelf.online/gizlilik/" />
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg" />
+<link rel="apple-touch-icon" href="/img/icon-180.png" />
 <style>
-  :root { --bg:#0e0f14; --text:#f2f3f7; --muted:#a3a8ba; --border:#282c3a; --accent:#d4dcff; }
-  @media (prefers-color-scheme: light) { :root { --bg:#f5f6fb; --text:#14161f; --muted:#555a6c; --border:#dfe2ee; --accent:#3d4dc0; } }
-  body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.65; }
-  main { max-width:720px; margin:0 auto; padding:32px 20px 64px; }
-  h1 { font-size:28px; margin:0 0 4px; }
-  h2 { font-size:18px; margin:28px 0 4px; }
-  p { margin:8px 0; color:var(--muted); }
-  .meta { font-size:13px; }
-  nav { margin-top:40px; padding-top:16px; border-top:1px solid var(--border); font-size:14px; }
+  :root { --bg:#000; --border:#29292d; --text:#f2f3f7; --muted:#8f8f96; --accent:#d4dcff; --accent-ink:#14183a;
+    --ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+    --display:"Avenir Next",Avenir,"Nunito Sans",var(--ui); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { -webkit-text-size-adjust:100%; }
+  body { min-height:100vh; display:flex; flex-direction:column; background:var(--bg); color:var(--text); font-family:var(--display);
+    font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased; overflow-wrap:break-word; }
+  img { display:block; }
   a { color:var(--accent); }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:8px; }
+  .wrap { width:min(1160px, 100% - 48px); margin:0 auto; }
+  .top { display:flex; align-items:center; justify-content:space-between; padding:24px 0; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:21px; color:var(--text); text-decoration:none; letter-spacing:-.01em; }
+  .mark { position:relative; width:38px; aspect-ratio:1; flex:none; }
+  .mark img { position:absolute; }
+  .mark .h { inset:0; width:100%; height:100%; }
+  .p-green { left:50.39%; top:12.5%; width:18.36%; }
+  .p-orange { left:62.11%; top:23.24%; width:21.29%; }
+  .p-yellow { left:69.34%; top:40.23%; width:18.36%; }
+  .get { font-family:var(--ui); font-weight:700; font-size:15px; padding:9px 18px; border-radius:999px; background:var(--accent); color:var(--accent-ink); text-decoration:none; }
+  main { flex:1; padding:32px 0 72px; }
+  .doc { max-width:720px; }
+  h1 { font-size:clamp(34px, 5.4vw, 56px); font-weight:900; letter-spacing:-.03em; line-height:1.05; }
+  h2 { font-size:21px; font-weight:800; letter-spacing:-.01em; line-height:1.3; margin:44px 0 10px; }
+  p { margin:10px 0; color:var(--muted); }
+  .meta { margin:14px 0 28px; font-size:14px; }
+  .mail-button { display:inline-block; margin-top:22px; padding:14px 24px; border-radius:16px; background:var(--accent); color:var(--accent-ink); font-family:var(--ui); font-weight:700; text-decoration:none; }
+  footer { border-top:1px solid #17171a; padding:28px 0 44px; font-family:var(--ui); }
+  footer .wrap { display:flex; flex-wrap:wrap; align-items:baseline; gap:12px 28px; }
+  footer a { color:var(--muted); text-decoration:none; font-size:15px; }
+  footer a:hover, footer a[aria-current] { color:var(--text); }
+  footer .mail { margin-left:auto; color:var(--text); }
+  footer small { width:100%; color:var(--text); font-size:13px; }
+  .tri { display: inline-block; } .tri::after { content: ""; display: block; height: 3px; margin-top: 7px; background: linear-gradient(90deg, #7f936e 0 31%, transparent 31% 34.5%, #dd7a50 34.5% 65.5%, transparent 65.5% 69%, #f4bd6a 69% 100%); }
+  @media (max-width:760px) { footer .mail { margin-left:0; } }
 </style>
 </head>
 <body>
-<main>
+<header class="wrap top">
+  <a class="brand" href="/">
+    <span class="mark" aria-hidden="true">
+      <img class="h" src="/img/h.png" alt="" />
+      <img class="p-green" src="/img/pill-green.png" alt="" />
+      <img class="p-orange" src="/img/pill-orange.png" alt="" />
+      <img class="p-yellow" src="/img/pill-yellow.png" alt="" />
+    </span>
+    Hobby Shelf
+  </a>
+  <a class="get" href="/indir">İndir</a>
+</header>
+<main class="wrap">
+  <div class="doc">
 <h1>Gizlilik Politikası</h1>
-<p class="meta">Hobby Shelf · Son güncelleme: 6 Aralık 2026</p>
-<p>Bu politika, uygulamayı kullanırken hangi verilerin toplandığını, neden kullanıldığını ve haklarının neler olduğunu açıklar.</p>
+<p class="meta">Son güncelleme: 13 Aralık 2026</p>
+<p>Bu politika, uygulamayı kullanırken hangi verilerin toplandığını, neden kullanıldığını, kimlerle paylaşıldığını, ne kadar saklandığını ve haklarının neler olduğunu açıklar.</p>
 <h2>Hangi verileri topluyoruz?</h2>
-<p>Hesap bilgileri: e-posta adresi ve şifren (şifre yalnızca şifrelenmiş olarak saklanır). Apple veya Google ile giriş yaparsan bu sağlayıcıların paylaştığı e-posta ve isim bilgisi.</p>
-<p>Profil bilgileri: kullanıcı adı, görünen isim, hakkında yazısı ve seçtiğin avatar.</p>
-<p>Oluşturduğun içerik: puanların, yorumların, etiketlerin, durum ve favori işaretlerin.</p>
-<p>Sosyal bilgiler: takip ettiğin ve seni takip eden kullanıcılar, kaydettiğin içerikler.</p>
-<p>Arama metinleri: film, oyun, kitap, anime veya yer ararken yazdığın metin.</p>
-<p>Yüklediğin görseller: profil fotoğrafın, arka planın ve liste görselleri; yalnızca senin seçtiklerin yüklenir.</p>
-<p>Konum: “Konum ekle”yi kullanırsan cihazın konumu yalnızca bulunduğun şehir/ilçeyi bulmak için kullanılır. Tam konumun kaydedilmez; yer, ilçe/şehir düzeyinde yaklaşık bir noktaya oturtulur. İzni istediğin an iOS ayarlarından kapatabilirsin.</p>
+<p>Hesap bilgileri: e-posta adresi ve şifren (şifre yalnızca şifrelenmiş olarak saklanır). Apple veya Google ile giriş yaparsan bu sağlayıcıların paylaştığı e-posta ve isim bilgisi (Google ayrıca profil fotoğrafının adresini de paylaşır; kimlik kaydında saklanır).</p>
+<p>Profil bilgileri: kullanıcı adı, görünen isim, hakkında yazısı, profil fotoğrafın (ön ve arka yüzü), arka plan fotoğrafın ve eklediğin sosyal medya bağlantıları (Instagram, X, TikTok, Spotify, VSCO).</p>
+<p>Oluşturduğun içerik: kayıtların, puanların, yorumların, yanıtların, durum ve favori işaretlerin, listelerin ve liste görsellerin, yorumlarda seçtiğin GIF’ler, vitrin seçimlerin ve paylaştığın özetler.</p>
+<p>Sosyal bilgiler: takip ettiğin ve seni takip eden kullanıcılar, takip istekleri, beğeniler, kaydettiğin içerikler ve engellediğin kullanıcılar.</p>
+<p>Arama metinleri: film, dizi, oyun, kitap, anime, müzik veya yer ararken yazdığın metin.</p>
+<p>Yönetici ve denetçi hesapları: panele girişte kullanılan geçiş anahtarının açık anahtarı saklanır; yüz verisi cihazdan çıkmaz.</p>
+<p>Konum: “Konum ekle”yi kullanırsan cihazın konumu yalnızca bulunduğun yeri bulmak için kullanılır. Tam konumun kaydedilmez; yer, ilçe/şehir düzeyinde yaklaşık bir noktaya (mekân seçersen mekânın herkese açık adresine) oturtulur. Yakındaki mekânları bulmak ve yer adı aramak için konumun ve arama metnin Apple’ın harita servisine iletilir. İzni istediğin an iOS ayarlarından kapatabilirsin.</p>
 <p>Bildirim jetonu: anlık bildirim gönderebilmek için cihazına ait bir jeton saklanır (bildirim iznini verdiysen).</p>
-<p>Kullanım sayaçları: uygulamanın hangi özelliklerinin ne kadar kullanıldığını anlamak için “bugün uygulama açıldı”, “kayıt eklendi”, “paylaşım yapıldı” gibi olayların günlük TOPLAM sayısı tutulur. Bu sayaçlar kimliğinle, cihazınla, içeriklerinle ya da konumunla ilişkilendirilmez ve seni takip etmek için kullanılmaz.</p>
+<p>Bağlantı bilgisi: hesap açmadan göz atarken ve giriş yaparken, çok sayıda istekle kötüye kullanımı önlemek için IP adresinin özeti (hash) kısa süre tutulur; hesap açmadan göz atanların IP adresinin kendisi kaydedilmez.</p>
+<p>Oturum bilgisi: giriş yaptığında oturumunu açık tutmak ve hesabını korumak için her açık oturumun açılış ve son kullanım zamanı, bağlandığın IP adresi ve cihaz bilgisi (uygulama ve işletim sistemi sürümü gibi) kaydedilir.</p>
+<p>Kullanım sayaçları: uygulamanın hangi özelliklerinin ne kadar kullanıldığını anlamak için “bugün uygulama açıldı”, “kayıt eklendi”, “paylaşım yapıldı” gibi olayların günlük TOPLAM sayısı tutulur. Bu sayaçlar kimliğinle, cihazınla, içeriklerinle ya da konumunla ilişkilendirilmez. Ayrıca arama, yapay zekâ ve içe aktarma özelliklerinde kötüye kullanımı önlemek için hesabına bağlı istek sayıları kısa süre tutulur.</p>
 <p>Hata kayıtları: uygulama bir hata verirse hatanın teknik bilgisi (hata metni, uygulama sürümü, iOS sürümü, hangi ekranda olduğu) kimliğinle ilişkilendirilmeden kaydedilebilir; yalnızca uygulamayı düzeltmek için kullanılır.</p>
 <p>Abonelik bilgisi: Premium satın alırsan abonelik durumun (aktif olup olmadığı ve bitiş tarihi) saklanır. Kart/ödeme bilgilerin bize ulaşmaz; ödeme Apple tarafından alınır.</p>
 <p>Rehberini (kişiler) toplamıyoruz; reklam kimliğini kullanmıyoruz. Uygulamada reklam veya üçüncü taraf takip aracı yoktur.</p>
+<h2>Kim görebilir?</h2>
+<p>Açık hesap: kullanıcı adın, ismin, profil ve arka plan fotoğrafın, hakkında yazın, sosyal medya bağlantıların, kayıtların, puanların, yorumların, listelerin ve takip ilişkilerin uygulamadaki diğer kullanıcılara ve hesap açmadan göz atan herkese görünür; profil bağlantını açan herkes profilini görebilir. Herkese açık paylaşmak istemediğin bir şeyi yazma.</p>
+<p>Gizli hesap: kayıtların, puanların, listelerin, vitrinlerin ve takip ilişkilerin yalnızca onayladığın takipçilere görünür. Kullanıcı adın, ismin, profil fotoğrafın (ön ve arka yüzü), arka plan fotoğrafın, hakkında yazın, sosyal medya bağlantıların, rozetlerin ve toplam içerik sayın, uygulamaya giriş yapmış tüm kullanıcılara görünmeye devam eder. Başkasının kaydına yazdığın yorumu, hesabın gizli olsa bile o kaydı görebilen herkes görür. Yüklediğin görseller tahmin edilmesi güç bir bağlantıyla sunulur; gizli hesapta da bağlantıyı bilen biri görseli açabilir.</p>
+<p>Yöneticiler ve denetçiler: uygulamayı güvenli tutmak için yöneticiler ve denetçi yetkisi verilen sınırlı sayıda kişi, şikayetleri ve uyarıları incelerken gizli hesapların içeriğini de görebilir. Yöneticiler, hesapla ilgili bir sorunu çözmek için e-posta adresini görebilir; silinen bir hesabın içeriğinin kopyası saklanıyorsa yanındaki e-posta adresini denetçiler de görebilir. Denetçilerin gizli hesaplara erişimi ile yönetici ve denetçilerin saklanan içerik kopyalarına ve üye e-posta adreslerine uygulama üzerinden erişimi (kim, ne zaman, hangi kayıt) kayıt altına alınır. Yöneticilerin listelerde gizli hesap içeriği görmesi ve bir hesapta yaptığı işlemler (yasaklama, onay, Premium, yöneticilik) de kayıt altına alınır.</p>
 <h2>Verilerini ne için kullanıyoruz?</h2>
 <p>Hesabını oluşturmak ve oturumunu yönetmek, kayıtlarını ve profilini göstermek, kullanıcıların birbirini takip etmesini ve akışı sağlamak, aradığın içeriği bulmak, Premium aboneliğini yönetmek, bildirim göndermek ve uygulamayı güvenli tutmak (kötüye kullanımı önlemek, şikayetleri incelemek) için kullanırız.</p>
+<p>Yapay zekâ (izin verirsen): yorumların, kayıt notların, liste adların, açıklamaların ve görsellerin, kullanıcı adın, görünen ismin, hakkında yazın, profil fotoğrafın (ön ve arka yüzü) ve arka planın uygunsuz içerik (küfür, hakaret, cinsel içerik, spam vb.) açısından otomatik taranır ve arama metnin aradığın içeriği daha iyi anlamak için yorumlanır. Tarama yalnızca yöneticiye bir uyarı üretir; içeriğin kaldırılmasına bir yönetici karar verir. Konum adlarında küfür/hakaret içeren sözcükler kabul edilmez. İzni istediğin an Ayarlar &gt; Gizlilik’ten geri alabilirsin.</p>
 <p>İçerik önerileri: bir içeriği yüksek puanlayan kullanıcıların yüksek puanladığı diğer içerikler toplu sayılarla (hiçbir kullanıcı gösterilmeden) “Bunu beğenenler şunları da beğendi” olarak önerilir.</p>
 <p>Özet paylaşımı: Özetim ekranında bir özeti (Haftalık Özet, Yıllık Özet) “Hobby Shelf’te paylaş” dersen, o özetin içeriği (kayıt sayısı, ortalama puan, en çok eklenen tür, öne çıkan içerikler ve kartta yaptığın görünüm tercihleri) Keşfet’teki “Özetler” alanında diğer kullanıcılara gösterilir; haftada yalnızca bir özet paylaşılabilir. Açık hesapların özeti herkese, gizli hesapların özeti yalnızca onaylanmış takipçilere görünür. Paylaşmadığın özetler yalnızca sana görünür; istersen sonradan bakmak için “Geçmiş Özetlerim”e kaydedebilirsin (kayıtlı özetleri yalnızca sen görürsün). Özetinin başkalarına gösterilmemesi için Ayarlar &gt; Gizlilik’ten “Haftalık özetimi gizle”yi açabilirsin.</p>
 <p>İçe aktarma: Ayarlar &gt; İçe aktar ile Letterboxd veya Netflix’ten indirdiğin dosyayı seçersen dosya cihazında okunur ve saklanmaz; yalnızca içerik adları ve yılları eşleştirme için sunucumuza (TMDB’de aranmak üzere) gönderilir, puanların ve yorumların kayıt olarak hesabına yazılır. AniList’ten aktarırken yalnızca yazdığın kullanıcı adı AniList’in herkese açık listesini okumak için kullanılır; şifre istenmez. Aktarılan kayıtlar akışta görünmez, profilinde yer alır.</p>
 <p>Kişi önerileri: aynı içerikleri puanlayan kullanıcıların puan benzerliği hesaplanarak sana benzer zevkte kişiler önerilir. Gizli hesaplar önerilmez. Başkalarının önerilerinde görünmek istemezsen Ayarlar &gt; Gizlilik’ten “Kişi önerilerinde beni gizle”yi açabilirsin.</p>
 <h2>Kimlerle paylaşılır?</h2>
-<p>Diğer kullanıcılar: kullanıcı adın, ismin, avatarın, hakkında yazın, puanların, yorumların ve takip ilişkilerin uygulamadaki diğer kullanıcılara görünür. Herkese açık paylaşmak istemediğin bir şeyi yazma.</p>
-<p>Supabase: veritabanı, kimlik doğrulama ve barındırma hizmeti sağlar. Sunucular Japonya (Tokyo) bölgesindedir.</p>
-<p>Google (Gemini): arama yaparken yazdığın metin, aradığın içeriği anlamak için Google Gemini servisine gönderilir. Ayrıca yorumların, kayıt notların, liste adların, kullanıcı adın ve profil fotoğrafın/arka planın, uygunsuz içeriği (küfür, hakaret, cinsel içerik, spam vb.) otomatik taramak için Gemini’ye gönderilir; yalnızca içeriğin kendisi gönderilir, e-postan ve diğer hesap bilgilerin gönderilmez.</p>
-<p>İçerik bilgi sağlayıcıları (ör. TMDB, AniList, Open Library, Google Books, OpenStreetMap): kapak, yıl ve açıklama bilgisini getirmek için yalnızca arama metni kullanılır; kimliğin paylaşılmaz.</p>
-<p>Apple: Apple ile giriş, App Store üzerinden satın alma ve anlık bildirim (APNs) hizmetleri için. Harita ve yer arama için Apple Haritalar kullanılır.</p>
-<p>RevenueCat: Premium aboneliğin durumunu yönetir; hesabına ait rastgele bir kimlik ve satın alma bilgisini işler (e-posta veya kart bilgisi gönderilmez).</p>
+<p>Supabase: veritabanı, kimlik doğrulama, dosya depolama ve sunucu fonksiyonları hizmeti sağlar. Sunucular Japonya (Tokyo) bölgesindedir.</p>
+<p>Google (Gemini): yapay zekâ iznini verdiysen, yukarıda sayılan içeriğin ve arama metnin Google’ın Gemini servisine gönderilir; yalnızca içeriğin kendisi gönderilir, e-postan ve diğer hesap bilgilerin gönderilmez. Gemini’yi Google’ın ücretli hizmet koşullarıyla kullanıyoruz: Google gönderilen içeriği kendi ürünlerini geliştirmek için kullanmaz, yalnızca kötüye kullanımı tespit etmek ve yasal yükümlülükleri için sınırlı süre saklar.</p>
+<p>İçerik bilgi sağlayıcıları: kapak, yıl, açıklama ve benzeri bilgileri getirmek için arama metni ya da içeriğin adı şu servislere gönderilir; kimliğin paylaşılmaz: TMDB (film ve dizi; “Nerede izlenir?” bilgisi JustWatch kaynaklıdır ve TMDB üzerinden gelir), IGDB/Twitch (oyun), AniList (anime ve manga), Open Library ve Google Books (kitap), Apple iTunes Search API (müzik, kapaklar ve ön dinlemeler). Kapak görselleri ve ön dinlemeler doğrudan bu sağlayıcıların sunucularından yüklendiği için sağlayıcılar IP adresin gibi bağlantı bilgilerini görebilir.</p>
+<p>YouTube: müzik sayfasındaki YouTube Music bağlantısını bulmak için YouTube API Hizmetleri kullanılabilir; bu durumda yalnızca şarkı ve sanatçı adı gönderilir. Google’ın verileri nasıl işlediği için: https://policies.google.com/privacy</p>
+<p>Spotify: “Spotify’da dinle” bağlantısı yalnızca Spotify’ı şarkı adıyla aramak üzere açar; Spotify’a uygulamamız üzerinden veri gönderilmez.</p>
+<p>Apple: Apple ile giriş, App Store üzerinden satın alma, anlık bildirim (APNs), harita ve yer arama (Apple Haritalar; yakındaki mekân araması için konumun iletilir) hizmetleri için.</p>
+<p>Resend: hesap e-postalarını (ör. şifre sıfırlama, doğrulama) göndermek için e-posta adresin bu hizmete iletilir.</p>
+<p>GitHub Pages: hobbyshelf.online sitesini barındırır; siteyi ziyaret ettiğinde IP adresin gibi bağlantı bilgilerini güvenlik amacıyla kaydedebilir. Ana sayfadaki canlı sayaç Supabase’den veri çektiği için IP adresin Supabase’e de ulaşır. Şifre sıfırlama sayfası ayrıca gerekli yazılım kitaplığını jsDelivr’den yükler. Sitede çerez ve takip aracı yoktur.</p>
+<p>Google ile giriş: Google ile giriş yaparsan Google hesabının e-posta ve isim bilgisi girişi tamamlamak için kullanılır.</p>
+<p>RevenueCat: Premium aboneliğin durumunu yönetir. Giriş yaptığında, Premium satın almamış olsan da hesabına ait rastgele bir kimlik RevenueCat’e iletilir; satın alırsan satın alma bilgisi de işlenir. E-posta veya kart bilgisi gönderilmez.</p>
 <p>Expo: anlık bildirimlerin cihazına iletilmesi için bildirim jetonun ve bildirim içeriği kullanılır.</p>
 <p>KLIPY: yorumlardaki GIF’ler bu hizmetten gelir. GIF aradığında yazdığın metin, hesabınla ilişkili olmayan ve cihazında üretilen rastgele bir kimlik ile gönderdiğin GIF’in bilgisi KLIPY’ye iletilir. GIF’ler doğrudan KLIPY sunucularından yüklendiği için, GIF seçerken ya da GIF içeren bir yorumu görüntülerken KLIPY, IP adresin gibi bağlantı bilgilerini de görür. E-postan, kullanıcı adın ve diğer hesap bilgilerin gönderilmez.</p>
+<p>Yetkili kurumlar: yasal zorunluluk halinde (mahkeme veya yetkili makam talebi) gerekli bilgiler paylaşılabilir.</p>
 <p>Verilerini satmayız ve reklam amacıyla üçüncü taraflarla paylaşmayız.</p>
 <h2>Ne kadar süre saklanır?</h2>
-<p>Verilerin hesabın açık olduğu sürece saklanır. Ayarlar &gt; Hesabımı sil ile hesabını sildiğinde profilin, kayıtların, puanların, yorumların ve takip ilişkilerin kalıcı olarak silinir ve geri getirilemez.</p>
+<p>Hesap verilerin hesabın açık olduğu sürece saklanır. Ayarlar &gt; Hesabımı sil ile hesabını sildiğinde profilin, kayıtların, puanların, yorumların, listelerin, takip ilişkilerin ve yüklediğin tüm görseller kalıcı olarak silinir ve geri getirilemez; başka tablolardaki kopyalar (bildirim önizlemeleri, moderasyon uyarıları, şikayet ve denetçi kayıtları, duyuru alıcı listeleri) da silinir. Görsel dosyaları en geç bir gün içinde depodan silinir. Tek istisna, aşağıda anlatılan şikayet edilen ya da uyarı alan içeriklerin kopyasıdır.</p>
+<p>Bir yorumu, kaydı, listeyi ya da görseli sildiğinde sunucudan ve kopyalarından da silinir. Değiştirdiğin görselin eski dosyası da silinir. Şikayet edilen ya da uyarı alan içerikler için aşağıdaki istisna geçerlidir.</p>
+<p>Moderasyonla kaldırılan içerik silinir; yalnızca kaldırma kaydı (kaldırma kodu, tarih, içeriğin türü, sebep ve kaldıran yönetici) 2 yıl tutulur. Hesabın silinirse bu kayıtlardaki kullanıcı adın da silinir. İçerik daha önce şikayet edildiyse ya da uyarı aldıysa kopyası aşağıdaki gibi saklanır.</p>
+<p>Şikayet edilen ve uyarı alan içerikler: bir kullanıcının şikayet ettiği ya da otomatik taramada (yapay zekâ veya küfür/hakaret sözcük listesi) uyarı alan içeriğin (yorum, kayıt notu, liste adı ve açıklaması, kullanıcı adı, görünen isim, hakkında yazısı, profil ve arka plan fotoğrafı, liste görselleri, yorumdaki GIF) bir kopyası, içeriğin sahibinin kullanıcı adıyla ve şikayet ile uyarıların sebebi ve tarihiyle birlikte saklanır. Şikayet edenin kimliği bu kopyaya yazılmaz. İçerik silinse, değiştirilse ya da hesap silinse bile kopya, silindiği ya da değiştirildiği tarihten itibaren 1 yıl daha saklanır; hesap silindiyse hesabın e-posta adresi de aynı süre saklanır. Ancak ekibimiz içeriği inceleyip bir ihlal olmadığına karar verirse, kopyanın metni ve görseli 1 yılı beklemeden hemen silinir; yalnızca içeriğin hangi hesaba ait olduğu, şikayet ya da uyarının sebebi ve tarihi, kararı kimin, ne zaman verdiği ve sonucu 1 yıl tutulur. Aynı içerikle ilgili inceleme sürüyorsa, yöneticiler içeriği delil olarak sakladıysa ya da resmi bir talep varsa kopya silinmez. Amaç, olası bir suç ya da hak ihlalinde yetkili makamların taleplerine yanıt verebilmek ve hukuki hakları korumaktır. Şikayet ya da uyarı olmasa da yöneticiler, suç ya da ciddi ihlal şüphesi taşıyan bir içeriği aynı kurallarla delil olarak saklayabilir. Yetkili bir makam talep ederse ilgili kopya, talep sonuçlanana kadar saklanır. Saklanması hukuka aykırı olabilecek içerik (ör. çocukların yer aldığı cinsel içerik) yetkililere bildirildikten sonra kalıcı olarak silinir. Bu kopyaları yalnızca yöneticiler ve denetçiler görebilir; diğer kullanıcılara gösterilmez. Süresi dolunca otomatik silinir.</p>
+<p>Diğer kayıtların saklama süreleri: oturum bilgileri (IP adresi ve cihaz bilgisi dahil) o cihazda çıkış yapana ya da hesabını silene kadar, uygulamayı çıkış yapmadan kaldırırsan da bu süre boyunca; IP adresi özetleri 2 gün; giriş denemeleri ile arama, yapay zekâ ve içe aktarma istek sayıları 30 gün; hata kayıtları 90 gün; okunmuş bildirimler 6 ay, okunmamış bildirimler en fazla 1 yıl; duyuruların alıcı listeleri 90 gün; arama metnini içeren ve hesabınla ilişkilendirilmeyen arama önbelleği 30 gün; sana özel öneri listelerinin önbelleği 30 gün (hesabını silersen hemen silinir); sonuçlanmış moderasyon uyarıları, sonuçlanmış şikayetler ve denetçi bildirimleri ile denetçilerin gizli hesap erişim kayıtları 1 yıl; yönetici ve denetçilerin saklanan içeriklere, e-posta adreslerine ve gizli hesaplara erişim kayıtları ile yönetici işlem kayıtları 1 yıl; şikayet edilen ya da uyarı alan içeriklerin kopyası, içerik ya da hesap silindikten (veya içerik değiştirildikten) sonra 1 yıl. Süresi dolan kayıtlar her gece otomatik silinir. Günlük toplam kullanım sayaçları kimliğe bağlı olmadığı için süresiz tutulabilir.</p>
 <h2>Güvenlik</h2>
-<p>Veriler şifreli bağlantı (HTTPS) üzerinden iletilir, erişim kuralları veritabanı seviyesinde uygulanır. Yine de hiçbir sistemin mutlak güvenli olduğu garanti edilemez.</p>
-<h2>Çocuklar</h2>
-<p>Uygulama 13 yaşından küçük çocuklara yönelik değildir; 13 yaşından küçükler hesap oluşturmamalıdır.</p>
+<p>Veriler şifreli bağlantı (HTTPS) üzerinden iletilir, erişim kuralları veritabanı seviyesinde uygulanır. Yönetici ve denetçi yetkileri sınırlı sayıda kişiye verilir; gizli hesaplara, saklanan içeriklere ve e-posta adreslerine erişimleri kayıt altına alınır. Yine de hiçbir sistemin mutlak güvenli olduğu garanti edilemez.</p>
+<h2>Yaş sınırı</h2>
+<p>Uygulama 18 yaşından küçüklere yönelik değildir; hesap oluşturmak için 18 yaşından büyük olmalısın. Doğum tarihin yalnızca yaşını kontrol etmek için sorulur: e-postayla kayıt olurken ya da hesabının yaşı daha önce onaylanmadıysa (ör. Apple veya Google ile ilk girişte) uygulamaya girdiğinde. Kontrol cihazında yapılır; doğum tarihin sunucuya gönderilmez ve saklanmaz. Sunucuya yalnızca 18 yaşından büyük olup olmadığın bilgisi gider ve bunu onayladığın tarih kaydedilir.</p>
+<p>18 yaşından küçük olduğunu belirten kişiye seçtiği tarih ve hesabının kapatılacağı gösterilir; onaylarsa hesap hemen kapatılır: hesaba giriş yapılamaz ve profili diğer kullanıcılara görünmez. Şikayet ya da inceleme sonucunda 18 yaşından küçük olduğu anlaşılan hesapları da ekibimiz kapatır. Kapatılan hesabı ekibimiz inceler: yanlışlık varsa verileri silinmeden yeniden açılır, yoksa verileriyle birlikte silinir. Silme otomatik değildir. Bir yanlışlık olduğunu düşünüyorsan ya da verilerinin silinmesini beklemeden istiyorsan destek@hobbyshelf.online adresine yazabilirsin. Şikayet edilen, uyarı alan ya da delil olarak saklanan içeriklerin kopyası “Ne kadar süre saklanır?” bölümünde yazan süre boyunca saklanır.</p>
 <h2>Haklarını nasıl kullanırsın?</h2>
-<p>Profilini uygulama içinden düzenleyebilir, hesabını silebilirsin. Verilerine erişim, düzeltme veya silme talepleri için bize ulaşabilirsin: tinymatesupport@gmail.com. KVKK kapsamındaki haklarının ayrıntısı için KVKK Aydınlatma Metni’ne bak.</p>
+<p>Profilini uygulama içinden düzenleyebilir, yapay zekâ iznini Ayarlar &gt; Gizlilik’ten geri alabilir, hesabını Ayarlar &gt; Hesabımı sil ile silebilirsin. Verilerine erişim, düzeltme veya silme talepleri için bize ulaşabilirsin: destek@hobbyshelf.online. KVKK kapsamındaki haklarının ayrıntısı için KVKK Aydınlatma Metni’ne bak.</p>
+<p>İçeriğinle ilgili bir moderasyon kararına (otomatik taramanın ürettiği uyarı sonrası verilen kararlar dahil) itiraz etmek için kaldırma koduyla birlikte destek@hobbyshelf.online adresine yazabilirsin; itirazını bir kişi inceler.</p>
 <h2>Değişiklikler</h2>
 <p>Bu politikayı güncelleyebiliriz. Önemli değişiklikleri uygulama içinde duyururuz.</p>
-<nav><a href="/gizlilik/">Gizlilik Politikası</a> · <a href="/kvkk/">KVKK Aydınlatma Metni</a> · <a href="/kosullar/">Kullanım Koşulları</a><br />İletişim: <a href="mailto:tinymatesupport@gmail.com">tinymatesupport@gmail.com</a></nav>
-<p style="margin:24px 0 0;font-size:13px;color:var(--muted);text-align:center">© Baran Gedikli &amp; Faruk Özbek 2026</p>
+  </div>
 </main>
+<footer>
+  <div class="wrap">
+      <a href="/gizlilik/" aria-current="page">Gizlilik</a>
+      <a href="/kvkk/">KVKK</a>
+      <a href="/kosullar/">Koşullar</a>
+      <a href="/destek/">Destek</a>
+      <a class="mail tri" href="mailto:destek@hobbyshelf.online">destek@hobbyshelf.online</a>
+      <small><span class="tri">© Baran Gedikli &amp; Faruk Özbek 2026</span></small>
+  </div>
+</footer>
 </body>
 </html>

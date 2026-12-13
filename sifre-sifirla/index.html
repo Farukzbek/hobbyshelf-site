@@ -23,6 +23,7 @@
   .err { color:var(--danger); } .ok { color:var(--ok); }
   [hidden] { display:none !important; }
 </style>
+<style>.tri { display: inline-block; } .tri::after { content: ""; display: block; height: 3px; margin-top: 7px; background: linear-gradient(90deg, #7f936e 0 31%, transparent 31% 34.5%, #dd7a50 34.5% 65.5%, transparent 65.5% 69%, #f4bd6a 69% 100%); }</style>
 </head>
 <body>
 <main>
@@ -45,7 +46,7 @@
 
 <p id="done" hidden class="ok"><strong>Şifren değişti.</strong> Uygulamaya dönüp yeni şifrenle giriş yapabilirsin.</p>
 <p>Kod 5 dakika geçerlidir. Mail gelmediyse spam (gereksiz) klasörüne bak.</p>
-<p style="margin:24px 0 0;font-size:13px;color:var(--muted);text-align:center">© Baran Gedikli &amp; Faruk Özbek 2026</p>
+<p style="margin:24px 0 0;font-size:13px;color:var(--text);text-align:center"><span class="tri">© Baran Gedikli &amp; Faruk Özbek 2026</span></p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>

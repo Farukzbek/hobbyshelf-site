@@ -4,47 +4,106 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>KVKK Aydınlatma Metni · Hobby Shelf</title>
+<meta name="theme-color" content="#000000" />
+<link rel="canonical" href="https://hobbyshelf.online/kvkk/" />
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg" />
+<link rel="apple-touch-icon" href="/img/icon-180.png" />
 <style>
-  :root { --bg:#0e0f14; --text:#f2f3f7; --muted:#a3a8ba; --border:#282c3a; --accent:#d4dcff; }
-  @media (prefers-color-scheme: light) { :root { --bg:#f5f6fb; --text:#14161f; --muted:#555a6c; --border:#dfe2ee; --accent:#3d4dc0; } }
-  body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.65; }
-  main { max-width:720px; margin:0 auto; padding:32px 20px 64px; }
-  h1 { font-size:28px; margin:0 0 4px; }
-  h2 { font-size:18px; margin:28px 0 4px; }
-  p { margin:8px 0; color:var(--muted); }
-  .meta { font-size:13px; }
-  nav { margin-top:40px; padding-top:16px; border-top:1px solid var(--border); font-size:14px; }
+  :root { --bg:#000; --border:#29292d; --text:#f2f3f7; --muted:#8f8f96; --accent:#d4dcff; --accent-ink:#14183a;
+    --ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+    --display:"Avenir Next",Avenir,"Nunito Sans",var(--ui); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { -webkit-text-size-adjust:100%; }
+  body { min-height:100vh; display:flex; flex-direction:column; background:var(--bg); color:var(--text); font-family:var(--display);
+    font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased; overflow-wrap:break-word; }
+  img { display:block; }
   a { color:var(--accent); }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:8px; }
+  .wrap { width:min(1160px, 100% - 48px); margin:0 auto; }
+  .top { display:flex; align-items:center; justify-content:space-between; padding:24px 0; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:21px; color:var(--text); text-decoration:none; letter-spacing:-.01em; }
+  .mark { position:relative; width:38px; aspect-ratio:1; flex:none; }
+  .mark img { position:absolute; }
+  .mark .h { inset:0; width:100%; height:100%; }
+  .p-green { left:50.39%; top:12.5%; width:18.36%; }
+  .p-orange { left:62.11%; top:23.24%; width:21.29%; }
+  .p-yellow { left:69.34%; top:40.23%; width:18.36%; }
+  .get { font-family:var(--ui); font-weight:700; font-size:15px; padding:9px 18px; border-radius:999px; background:var(--accent); color:var(--accent-ink); text-decoration:none; }
+  main { flex:1; padding:32px 0 72px; }
+  .doc { max-width:720px; }
+  h1 { font-size:clamp(34px, 5.4vw, 56px); font-weight:900; letter-spacing:-.03em; line-height:1.05; }
+  h2 { font-size:21px; font-weight:800; letter-spacing:-.01em; line-height:1.3; margin:44px 0 10px; }
+  p { margin:10px 0; color:var(--muted); }
+  .meta { margin:14px 0 28px; font-size:14px; }
+  .mail-button { display:inline-block; margin-top:22px; padding:14px 24px; border-radius:16px; background:var(--accent); color:var(--accent-ink); font-family:var(--ui); font-weight:700; text-decoration:none; }
+  footer { border-top:1px solid #17171a; padding:28px 0 44px; font-family:var(--ui); }
+  footer .wrap { display:flex; flex-wrap:wrap; align-items:baseline; gap:12px 28px; }
+  footer a { color:var(--muted); text-decoration:none; font-size:15px; }
+  footer a:hover, footer a[aria-current] { color:var(--text); }
+  footer .mail { margin-left:auto; color:var(--text); }
+  footer small { width:100%; color:var(--text); font-size:13px; }
+  .tri { display: inline-block; } .tri::after { content: ""; display: block; height: 3px; margin-top: 7px; background: linear-gradient(90deg, #7f936e 0 31%, transparent 31% 34.5%, #dd7a50 34.5% 65.5%, transparent 65.5% 69%, #f4bd6a 69% 100%); }
+  @media (max-width:760px) { footer .mail { margin-left:0; } }
 </style>
 </head>
 <body>
-<main>
+<header class="wrap top">
+  <a class="brand" href="/">
+    <span class="mark" aria-hidden="true">
+      <img class="h" src="/img/h.png" alt="" />
+      <img class="p-green" src="/img/pill-green.png" alt="" />
+      <img class="p-orange" src="/img/pill-orange.png" alt="" />
+      <img class="p-yellow" src="/img/pill-yellow.png" alt="" />
+    </span>
+    Hobby Shelf
+  </a>
+  <a class="get" href="/indir">İndir</a>
+</header>
+<main class="wrap">
+  <div class="doc">
 <h1>KVKK Aydınlatma Metni</h1>
-<p class="meta">Hobby Shelf · Son güncelleme: 6 Aralık 2026</p>
+<p class="meta">Son güncelleme: 13 Aralık 2026</p>
 <p>6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) m.10 uyarınca aydınlatma metnidir.</p>
 <h2>Veri sorumlusu</h2>
-<p>Mate Studios — İletişim: tinymatesupport@gmail.com</p>
+<p>Baran Gedikli &amp; Faruk Özbek — İletişim: destek@hobbyshelf.online</p>
 <h2>İşlenen kişisel veriler</h2>
-<p>Kimlik ve iletişim: e-posta adresi, kullanıcı adı, görünen isim.</p>
-<p>Kullanıcı işlemi ve içerik: puanlar, yorumlar, etiketler, takip ve kaydetme bilgileri, arama metinleri.</p>
-<p>İşlem güvenliği: oturum ve kimlik doğrulama kayıtları; kimliğe bağlı olmayan uygulama hata kayıtları ve günlük toplam kullanım sayaçları.</p>
-<p>Görsel ve konum: yüklediğin profil görselleri; “Konum ekle” kullanılırsa şehir/ilçe düzeyinde yaklaşık konum.</p>
-<p>Abonelik ve bildirim: Premium abonelik durumu ve bitiş tarihi, bildirim jetonu.</p>
-<h2>İşleme amaçları</h2>
-<p>Üyelik hesabının oluşturulması ve yönetilmesi, uygulamanın sunulması, kullanıcıların birbirini takip etmesi ve içerik paylaşması, içerik aramalarının yapılması, hizmet güvenliğinin sağlanması ve şikayetlerin incelenmesi.</p>
-<h2>Hukuki sebepler</h2>
-<p>KVKK m.5/2-c (bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması), m.5/2-f (veri sorumlusunun meşru menfaati) ve gerekli hallerde m.5/2-ç (hukuki yükümlülük).</p>
+<p>Kimlik ve iletişim: e-posta adresi, kullanıcı adı, görünen isim (Apple veya Google ile girişte bu sağlayıcıların paylaştığı isim dahil); 18 yaşından büyük olduğunu onayladığın ve Kullanım Koşulları’nı kabul ettiğin tarih.</p>
+<p>Profil: hakkında yazısı, sosyal medya bağlantıları (Instagram, X, TikTok, Spotify, VSCO).</p>
+<p>Kullanıcı işlemi ve içerik: kayıtlar, puanlar, yorumlar, listeler, seçilen GIF’ler, paylaşılan özetler, takip, beğeni, kaydetme ve engelleme bilgileri, arama metinleri.</p>
+<p>Görsel: profil fotoğrafı (ön ve arka yüz), arka plan fotoğrafı ve liste görselleri.</p>
+<p>Konum: “Konum ekle” kullanılırsa ilçe/şehir düzeyinde yaklaşık konum ya da seçilen mekânın herkese açık adresi.</p>
+<p>İşlem güvenliği: oturum ve kimlik doğrulama kayıtları (açık oturumların IP adresi ve cihaz bilgisi dahil), IP adresi özeti, giriş denemeleri, istek sayıları, moderasyon kayıtları, yönetici ve denetçi erişim ve işlem kayıtları, yönetici ve denetçi geçiş anahtarı (açık anahtar), şikayet edilen ya da uyarı alan içeriklerin kopyası (hesap silinmişse e-posta adresiyle birlikte); kimliğe bağlı olmayan uygulama hata kayıtları ve günlük toplam kullanım sayaçları.</p>
+<p>Abonelik ve bildirim: RevenueCat’teki rastgele hesap kimliği, Premium abonelik durumu ve bitiş tarihi, bildirim jetonu.</p>
+<h2>İşleme amaçları ve hukuki sebepler</h2>
+<p>Üyelik hesabının oluşturulması ve yönetilmesi; profilin, kayıtların ve içeriklerin gösterilmesi; takip, akış, bildirim, arama, liste, özet ve içe aktarma özelliklerinin sunulması; Premium aboneliğin yönetilmesi: KVKK m.5/2-c (sözleşmenin kurulması ve ifası).</p>
+<p>Hizmet güvenliğinin sağlanması, kötüye kullanımın ve aşırı isteklerin önlenmesi (oturumların IP adresi ve cihaz bilgisi, IP özeti, istek sayıları, giriş denemeleri), yönetici ve denetçi erişimlerinin kaydedilmesi, hataların giderilmesi, şikayetlerin incelenmesi, moderasyon ve denetçi incelemeleri, içerik ve kişi önerileri: KVKK m.5/2-f (veri sorumlusunun meşru menfaati).</p>
+<p>Yetkili makamların talepleri ve mevzuattan doğan yükümlülükler: KVKK m.5/2-ç (hukuki yükümlülük).</p>
+<p>Şikayet edilen ve uyarı alan içeriklerin kopyasının, içerik ya da hesap silindikten sonra 1 yıl saklanması (olası suç ve hak ihlallerinde yetkili makamlara bilgi verilebilmesi): KVKK m.5/2-e (bir hakkın tesisi, kullanılması veya korunması) ve m.5/2-f (veri sorumlusunun meşru menfaati).</p>
+<p>Yorum, not, liste adı, açıklaması ve görselleri, kullanıcı adı, görünen isim, hakkında yazısı ve profil görsellerinin yapay zekâ (Google Gemini) ile otomatik taranması ve arama metinlerinin yapay zekâ ile yorumlanması: KVKK m.5/1 (açık rıza). Rızanı Ayarlar &gt; Gizlilik’ten istediğin an geri alabilirsin; geri alırsan bu işleme durur.</p>
 <h2>Verilerin aktarıldığı taraflar</h2>
-<p>Verilerin, hizmetin sunulması için barındırma ve kimlik doğrulama sağlayıcımız Supabase’e (sunucular Japonya’dadır), arama metinlerinin işlenmesi için Google’a (Gemini), abonelik yönetimi için RevenueCat’e, GIF arama ve gösterimi için KLIPY’ye, anlık bildirimlerin iletilmesi için Expo’ya ve Apple’a (giriş, satın alma, bildirim, harita) aktarılabilir. Bu aktarımlar KVKK m.9 kapsamında yurt dışına aktarım niteliğindedir ve Kanun’da öngörülen şartlara uygun olarak yapılır.</p>
-<p>Profil ve içeriklerin, uygulamanın doğası gereği diğer kullanıcılara görünür. Yasal zorunluluk halinde yetkili kurum ve kuruluşlarla paylaşım yapılabilir.</p>
+<p>Verilerin, hizmetin sunulması için barındırma, kimlik doğrulama ve dosya depolama sağlayıcımız Supabase’e (sunucular Japonya’dadır), açık rızan varsa yapay zekâ taraması ve arama için Google’a (Gemini), abonelik yönetimi için RevenueCat’e, GIF arama ve gösterimi için KLIPY’ye, anlık bildirimlerin iletilmesi için Expo’ya ve Apple’a (giriş, satın alma, bildirim, harita ve yer arama), hesap e-postaları için Resend’e ve Google ile giriş yaparsan Google’a aktarılır. Web sitesi ziyaretlerinde IP adresi gibi bağlantı bilgileri GitHub Pages’te ve ana sayfadaki canlı sayaç nedeniyle Supabase’de, şifre sıfırlama sayfasında ayrıca jsDelivr’de işlenebilir. Bu aktarımlar KVKK m.9 kapsamında yurt dışına aktarım niteliğindedir.</p>
+<p>İçerik bilgisi getirmek için TMDB, IGDB/Twitch, AniList, Open Library, Google Books, Apple iTunes Search API ve YouTube API Hizmetleri’ne yalnızca arama metni ya da içerik adı gönderilir; kimliğinle ilişkilendirilmez.</p>
+<p>Profil ve içeriklerin, uygulamanın doğası gereği diğer kullanıcılara ve (açık hesaplarda) hesap açmadan göz atanlara görünür. Yasal zorunluluk halinde yetkili kurum ve kuruluşlarla paylaşım yapılabilir.</p>
+<h2>Saklama süresi</h2>
+<p>Hesap verileri hesap açık olduğu sürece saklanır ve hesap silinince silinir; şikayet edilen ya da uyarı alan içeriklerin kopyası bunun istisnasıdır ve silinmeden sonra 1 yıl saklanır. Ekibimiz inceleyip bir ihlal olmadığına karar verirse kopyanın metni ve görseli 1 yılı beklemeden hemen silinir, yalnızca inceleme bilgisi 1 yıl tutulur; başka bir inceleme sürüyorsa, içerik delil olarak saklandıysa ya da resmi bir talep varsa kopya silinmez. Diğer kayıtların saklama süreleri Gizlilik Politikası’nın “Ne kadar süre saklanır?” bölümünde yazılıdır; süresi dolan kayıtlar otomatik silinir.</p>
 <h2>Toplama yöntemi</h2>
 <p>Veriler, uygulamayı kullanırken senin girdiğin bilgilerle ve otomatik yollarla, elektronik ortamda toplanır.</p>
 <h2>KVKK m.11 kapsamındaki haklarınız</h2>
 <p>Kişisel verinin işlenip işlenmediğini öğrenme; işlenmişse bilgi talep etme; işlenme amacını ve amaca uygun kullanılıp kullanılmadığını öğrenme; yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme; eksik veya yanlış işlenmişse düzeltilmesini isteme; KVKK m.7 çerçevesinde silinmesini veya yok edilmesini isteme; bu işlemlerin aktarıldığı üçüncü kişilere bildirilmesini isteme; işlenen verilerin otomatik sistemlerle analiz edilmesi sonucu aleyhine bir sonuç çıkmasına itiraz etme; kanuna aykırı işleme nedeniyle zarara uğraması halinde zararın giderilmesini talep etme.</p>
+<p>Otomatik tarama (yapay zekâ ve sözcük filtresi) yalnızca yöneticiye uyarı üretir; içeriğin kaldırılmasına bir kişi karar verir. Bir karara itiraz etmek için kaldırma koduyla birlikte destek@hobbyshelf.online adresine yazabilirsin.</p>
 <h2>Başvuru yöntemi</h2>
-<p>Haklarını kullanmak için tinymatesupport@gmail.com adresine yazabilirsin. Başvurun en geç 30 gün içinde sonuçlandırılır. Ayrıca hesabını Ayarlar &gt; Hesabımı sil ile dilediğin zaman kendin silebilirsin.</p>
-<nav><a href="/gizlilik/">Gizlilik Politikası</a> · <a href="/kvkk/">KVKK Aydınlatma Metni</a> · <a href="/kosullar/">Kullanım Koşulları</a><br />İletişim: <a href="mailto:tinymatesupport@gmail.com">tinymatesupport@gmail.com</a></nav>
-<p style="margin:24px 0 0;font-size:13px;color:var(--muted);text-align:center">© Baran Gedikli &amp; Faruk Özbek 2026</p>
+<p>Haklarını kullanmak için destek@hobbyshelf.online adresine yazabilirsin. Başvurun en geç 30 gün içinde sonuçlandırılır. Ayrıca hesabını Ayarlar &gt; Hesabımı sil ile dilediğin zaman kendin silebilirsin.</p>
+  </div>
 </main>
+<footer>
+  <div class="wrap">
+      <a href="/gizlilik/">Gizlilik</a>
+      <a href="/kvkk/" aria-current="page">KVKK</a>
+      <a href="/kosullar/">Koşullar</a>
+      <a href="/destek/">Destek</a>
+      <a class="mail tri" href="mailto:destek@hobbyshelf.online">destek@hobbyshelf.online</a>
+      <small><span class="tri">© Baran Gedikli &amp; Faruk Özbek 2026</span></small>
+  </div>
+</footer>
 </body>
 </html>

@@ -24,6 +24,7 @@
     a.link { display:inline-block; margin-top:18px; color:var(--muted); font-size:14px; }
     [hidden] { display:none !important; }
   </style>
+<style>.tri { display: inline-block; } .tri::after { content: ""; display: block; height: 3px; margin-top: 7px; background: linear-gradient(90deg, #7f936e 0 31%, transparent 31% 34.5%, #dd7a50 34.5% 65.5%, transparent 65.5% 69%, #f4bd6a 69% 100%); }</style>
 </head>
 <body>
   <main>
@@ -38,7 +39,7 @@
     <p id="countdown" hidden></p>
     <a class="link" id="open" href="#">Uygulamam zaten yüklü, uygulamada aç</a>
   </main>
-  <footer style="font-size:13px;color:var(--muted);text-align:center;padding-top:24px">© Baran Gedikli &amp; Faruk Özbek 2026</footer>
+  <footer style="font-size:13px;color:var(--text);text-align:center;padding-top:24px"><span class="tri">© Baran Gedikli &amp; Faruk Özbek 2026</span></footer>
   <script>
     // App Store adresi (uygulama yayında). Boşsa "yakında" mesajı gösterilir ve yönlendirme yapılmaz.
     const DOWNLOAD_URL = '/indir';

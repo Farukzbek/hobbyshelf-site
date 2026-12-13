@@ -4,51 +4,119 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Kullanım Koşulları · Hobby Shelf</title>
+<meta name="theme-color" content="#000000" />
+<link rel="canonical" href="https://hobbyshelf.online/kosullar/" />
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg" />
+<link rel="apple-touch-icon" href="/img/icon-180.png" />
 <style>
-  :root { --bg:#0e0f14; --text:#f2f3f7; --muted:#a3a8ba; --border:#282c3a; --accent:#d4dcff; }
-  @media (prefers-color-scheme: light) { :root { --bg:#f5f6fb; --text:#14161f; --muted:#555a6c; --border:#dfe2ee; --accent:#3d4dc0; } }
-  body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.65; }
-  main { max-width:720px; margin:0 auto; padding:32px 20px 64px; }
-  h1 { font-size:28px; margin:0 0 4px; }
-  h2 { font-size:18px; margin:28px 0 4px; }
-  p { margin:8px 0; color:var(--muted); }
-  .meta { font-size:13px; }
-  nav { margin-top:40px; padding-top:16px; border-top:1px solid var(--border); font-size:14px; }
+  :root { --bg:#000; --border:#29292d; --text:#f2f3f7; --muted:#8f8f96; --accent:#d4dcff; --accent-ink:#14183a;
+    --ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+    --display:"Avenir Next",Avenir,"Nunito Sans",var(--ui); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { -webkit-text-size-adjust:100%; }
+  body { min-height:100vh; display:flex; flex-direction:column; background:var(--bg); color:var(--text); font-family:var(--display);
+    font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased; overflow-wrap:break-word; }
+  img { display:block; }
   a { color:var(--accent); }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:8px; }
+  .wrap { width:min(1160px, 100% - 48px); margin:0 auto; }
+  .top { display:flex; align-items:center; justify-content:space-between; padding:24px 0; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:21px; color:var(--text); text-decoration:none; letter-spacing:-.01em; }
+  .mark { position:relative; width:38px; aspect-ratio:1; flex:none; }
+  .mark img { position:absolute; }
+  .mark .h { inset:0; width:100%; height:100%; }
+  .p-green { left:50.39%; top:12.5%; width:18.36%; }
+  .p-orange { left:62.11%; top:23.24%; width:21.29%; }
+  .p-yellow { left:69.34%; top:40.23%; width:18.36%; }
+  .get { font-family:var(--ui); font-weight:700; font-size:15px; padding:9px 18px; border-radius:999px; background:var(--accent); color:var(--accent-ink); text-decoration:none; }
+  main { flex:1; padding:32px 0 72px; }
+  .doc { max-width:720px; }
+  h1 { font-size:clamp(34px, 5.4vw, 56px); font-weight:900; letter-spacing:-.03em; line-height:1.05; }
+  h2 { font-size:21px; font-weight:800; letter-spacing:-.01em; line-height:1.3; margin:44px 0 10px; }
+  p { margin:10px 0; color:var(--muted); }
+  .meta { margin:14px 0 28px; font-size:14px; }
+  .mail-button { display:inline-block; margin-top:22px; padding:14px 24px; border-radius:16px; background:var(--accent); color:var(--accent-ink); font-family:var(--ui); font-weight:700; text-decoration:none; }
+  footer { border-top:1px solid #17171a; padding:28px 0 44px; font-family:var(--ui); }
+  footer .wrap { display:flex; flex-wrap:wrap; align-items:baseline; gap:12px 28px; }
+  footer a { color:var(--muted); text-decoration:none; font-size:15px; }
+  footer a:hover, footer a[aria-current] { color:var(--text); }
+  footer .mail { margin-left:auto; color:var(--text); }
+  footer small { width:100%; color:var(--text); font-size:13px; }
+  .tri { display: inline-block; } .tri::after { content: ""; display: block; height: 3px; margin-top: 7px; background: linear-gradient(90deg, #7f936e 0 31%, transparent 31% 34.5%, #dd7a50 34.5% 65.5%, transparent 65.5% 69%, #f4bd6a 69% 100%); }
+  @media (max-width:760px) { footer .mail { margin-left:0; } }
 </style>
 </head>
 <body>
-<main>
+<header class="wrap top">
+  <a class="brand" href="/">
+    <span class="mark" aria-hidden="true">
+      <img class="h" src="/img/h.png" alt="" />
+      <img class="p-green" src="/img/pill-green.png" alt="" />
+      <img class="p-orange" src="/img/pill-orange.png" alt="" />
+      <img class="p-yellow" src="/img/pill-yellow.png" alt="" />
+    </span>
+    Hobby Shelf
+  </a>
+  <a class="get" href="/indir">İndir</a>
+</header>
+<main class="wrap">
+  <div class="doc">
 <h1>Kullanım Koşulları</h1>
-<p class="meta">Hobby Shelf · Son güncelleme: 15 Ekim 2026</p>
-<p>Uygulamayı kullanarak aşağıdaki koşulları kabul etmiş olursun.</p>
+<p class="meta">Son güncelleme: 13 Aralık 2026</p>
+<p>Uygulamayı kullanarak aşağıdaki koşulları kabul etmiş olursun. Apple veya Google ile ilk kez giriş yaptığında da bu koşullar geçerlidir.</p>
 <h2>Hesap</h2>
-<p>Hesap oluşturmak için en az 13 yaşında olmalısın. Hesabının güvenliğinden ve hesabınla yapılan işlemlerden sen sorumlusun. Doğru bilgi vermeyi kabul edersin.</p>
+<p>Hesap oluşturmak için 18 yaşından büyük olmalısın. Hesabının güvenliğinden ve hesabınla yapılan işlemlerden sen sorumlusun. Doğru bilgi vermeyi kabul edersin.</p>
+<p>18 yaşından küçük olduğunu belirten ya da öyle olduğu anlaşılan hesaplar kapatılır; ekibimiz kapatılan hesabı inceler, yanlışlık yoksa verileriyle birlikte siler. Şikayet edilen, uyarı alan ya da delil olarak saklanan içeriklerin kopyası Gizlilik Politikası’nda yazan süre boyunca saklanır. Yaşın hakkında yanlış bilgi vermenin sonuçlarından sen ve yasal temsilcin sorumlusunuz. 18 yaşından küçük olduğunu düşündüğün bir hesabı şikayet edebilirsin.</p>
+<p>Hesap açmadan da açık profillere ve içeriklere göz atabilirsin; içerik eklemek, yorum yazmak ve takip etmek için hesap gerekir.</p>
 <h2>Paylaştığın içerik</h2>
 <p>Yazdığın yorumlar ve puanlar kişisel görüşündür ve diğer kullanıcılara görünür. İçeriğinden sen sorumlusun.</p>
-<p>Şunlar yasaktır: nefret söylemi, taciz, tehdit, cinsel veya şiddet içeren uygunsuz içerik, başkalarının kişisel bilgilerini paylaşmak, spam, yasa dışı içerik ve başkasını taklit etmek.</p>
+<p>Paylaştığın yorum, not, görsel, liste ve özetlerin sahibi sensin. Bunları uygulamada göstermemiz, barındırmamız ve uygulamanın özelliklerinde (profil, akış, Keşfet, paylaşım kartları, ana ekran widget’ları, Birlikte vitrini) kullanmamız için bize ücretsiz ve münhasır olmayan bir kullanım izni verirsin. İçeriği ya da hesabını sildiğinde bu izin sona erer.</p>
+<p>Şunlar yasaktır: nefret söylemi, taciz, tehdit, cinsel veya şiddet içeren uygunsuz içerik, başkalarının kişisel bilgilerini ya da izinsiz fotoğraflarını paylaşmak, spam, yasa dışı içerik ve başkasını taklit etmek.</p>
 <p>Uygunsuz gördüğün içerik veya kullanıcıyı şikayet edebilirsin. Bu koşulları ihlal eden içerikleri kaldırma ve kullanıcının hesabını kısıtlama veya silme hakkımız saklıdır.</p>
+<h2>Otomatik tarama ve moderasyon</h2>
+<p>Yapay zekâ iznini verdiysen yorumların, notların, liste adların, açıklamaların ve görsellerin, kullanıcı adın, görünen ismin, hakkında yazın ve profil görsellerin uygunsuz içerik açısından otomatik taranır; ayrıca küfür/hakaret içeren sözcükler bir sözcük listesiyle denetlenir. Otomatik tarama yalnızca yöneticiye uyarı üretir; içeriği kaldırma kararını bir kişi verir. Konum adlarında küfür/hakaret içeren sözcükler kabul edilmez.</p>
+<p>Yapay zekâ iznini vermezsen profil görseli yükleme, yorum/not yazma, liste oluşturma ve profil bilgilerini değiştirme gibi içerik paylaşan özellikler kapalı kalır; puan vermeye ve göz atmaya devam edebilirsin.</p>
+<p>Yöneticiler kuralları ihlal eden içerikleri ve görselleri kaldırabilir, uygunsuz kullanıcı adlarını sebep belirterek değiştirebilir, hesapları süreli ya da süresiz askıya alabilir ve gerektiğinde hesap silebilir. Denetçi yetkisi verilen kişiler şikayetleri incelerken gizli hesapların içeriğini görebilir; bu erişimler kayıt altına alınır.</p>
 <h2>Topluluk kuralları ve hesap askıya alma</h2>
 <p>Herkesin rahat ettiği bir ortam için şu kurallara uymanı bekleriz: başkalarına hakaret etmek, küfür veya aşağılayıcı ifadeler kullanmak yasaktır; nefret söylemi, taciz, tehdit ve spam yasaktır; başkasını taklit etmek veya yasa dışı içerik paylaşmak yasaktır.</p>
 <p>Bu kurallara uymayan içerikler kaldırılır ve kaldırılan içerik için sana bildirim ve bir kaldırma kodu gönderilir.</p>
 <p>Kurallar tekrar tekrar ya da ağır biçimde ihlal edilirse hesabın yasaklanır (askıya alınır). Yasaklanan hesap giriş yapamaz ve profili diğer kullanıcılara görünmez; giriş ekranında yasaklanma sebebi gösterilir.</p>
-<p>Bir yanlışlık olduğunu düşünüyorsan tinymatesupport@gmail.com adresine, varsa kaldırma koduyla birlikte yazarak itiraz edebilirsin.</p>
+<p>Bir yanlışlık olduğunu düşünüyorsan destek@hobbyshelf.online adresine, varsa kaldırma koduyla birlikte yazarak itiraz edebilirsin.</p>
+<h2>Özellikler</h2>
+<p>GIF’ler: yorumlardaki GIF’ler KLIPY hizmetinden gelir ve kendi sahiplerine aittir; GIF seçerken de bu koşullardaki içerik kuralları geçerlidir.</p>
+<p>Birlikte vitrini: bir kullanıcıyla ortak vitrin oluşturursan eklediğin içerikler o kullanıcıyla birlikte gösterilir.</p>
+<p>Özet paylaşımı: paylaştığın özetler Keşfet’te diğer kullanıcılara gösterilir; paylaşmadığın özetler yalnızca sana görünür.</p>
 <h2>Premium abonelik</h2>
 <p>Premium, otomatik yenilenen aylık veya yıllık bir aboneliktir; fiyatlar satın alma ekranında gösterilir. Ödeme, satın alma onaylandığında Apple Kimliğine (Apple ID) yansıtılır.</p>
 <p>Abonelik, mevcut dönemin bitmesinden en az 24 saat önce iptal edilmedikçe kendiliğinden yenilenir ve yenileme ücreti dönem bitiminden önceki 24 saat içinde Apple Kimliğine yansıtılır. Aboneliği iOS Ayarlar &gt; Apple Kimliğin &gt; Abonelikler bölümünden istediğin zaman yönetebilir veya iptal edebilirsin; iptal, mevcut dönemin sonunda geçerli olur.</p>
 <p>Daha önce satın aldıysan Premium ekranındaki “Satın alımları geri yükle” ile aboneliğini geri getirebilirsin. İadeler Apple’ın kuralları ve süreciyle yürütülür.</p>
-<p>Satın alma ve abonelikte Apple’ın standart Lisanslı Uygulama Son Kullanıcı Lisans Sözleşmesi (EULA) de geçerlidir: <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">https://www.apple.com/legal/internet-services/itunes/dev/stdeula/</a></p>
+<p>Satın alma ve abonelikte Apple’ın standart Lisanslı Uygulama Son Kullanıcı Lisans Sözleşmesi (EULA) de geçerlidir: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/</p>
 <h2>Üçüncü taraf içerikler</h2>
-<p>Film, dizi, oyun, kitap, anime ve yer bilgileri ile kapak görselleri üçüncü taraf sağlayıcılardan (ör. TMDB, AniList, Open Library, Google Books, OpenStreetMap) gelir ve kendi sahiplerine aittir. Bu ürün TMDB API’sini kullanır ancak TMDB tarafından onaylanmış veya sertifikalandırılmış değildir.</p>
+<p>Film, dizi, oyun, kitap, anime, manga ve müzik bilgileri ile kapak görselleri üçüncü taraf sağlayıcılardan (TMDB, IGDB/Twitch, AniList, Open Library, Google Books, Apple iTunes Search API) gelir ve kendi sahiplerine aittir; yer bilgileri ve haritalar Apple Haritalar’dan gelir. “Nerede izlenir?” bilgisi JustWatch tarafından sağlanır. Bu ürün TMDB API’sini kullanır ancak TMDB tarafından onaylanmış veya sertifikalandırılmış değildir.</p>
+<p>Müzik sayfasındaki YouTube Music bağlantıları YouTube API Hizmetleri ile bulunabilir; bu bağlantıları kullanarak YouTube Hizmet Şartları’nı (https://www.youtube.com/t/terms) kabul etmiş olursun.</p>
 <p>İçe aktarma: Letterboxd, Netflix ve AniList’ten kendi hesabına ait verini (puan, yorum, izleme geçmişi) kendi isteğinle aktarırsın; yalnızca kendi verini aktarmalısın. Letterboxd, Netflix ve AniList adları ilgili şirketlerin markalarıdır; Hobby Shelf bu şirketlerle bağlantılı değildir ve onlar tarafından onaylanmamıştır. Aktarılan yorumlar da bu koşullardaki içerik kurallarına tabidir.</p>
 <h2>Hizmetin sunumu</h2>
 <p>Uygulama “olduğu gibi” sunulur. Kesintisiz veya hatasız çalışacağı, içeriklerin her zaman doğru olacağı garanti edilmez. Hizmeti değiştirme veya sonlandırma hakkımız saklıdır.</p>
 <h2>Hesabı silme</h2>
 <p>Hesabını Ayarlar &gt; Hesabımı sil ile istediğin zaman kalıcı olarak silebilirsin.</p>
+<h2>Koşullardaki değişiklikler</h2>
+<p>Bu koşulları zaman zaman güncelleyebiliriz. Önemli bir değişiklik olduğunda bunu uygulama içinde duyurur, uygulamayı kullanmaya devam etmeden önce güncel koşulları kabul etmeni isteriz.</p>
+<p>Güncel koşulları kabul etmek istemezsen uygulamayı kullanmaya devam edemezsin. Bu durumda çıkış yapabilirsin (hesabın olduğu gibi kalır, bir sonraki girişinde koşullar yeniden sorulur) ya da hesabını kalıcı olarak silebilirsin. Hesabını silmek App Store üzerinden aldığın aboneliği iptal etmez; aboneliğini ayrıca iptal etmen gerekir.</p>
+<h2>Uygulanacak hukuk</h2>
+<p>Bu koşullara Türkiye Cumhuriyeti hukuku uygulanır. Tüketici uyuşmazlıklarında, mevzuatta belirlenen parasal sınırlar içinde Tüketici Hakem Heyetleri ve Tüketici Mahkemeleri yetkilidir.</p>
 <h2>İletişim</h2>
-<p>Sorular ve şikayetler için: tinymatesupport@gmail.com</p>
-<nav><a href="/gizlilik/">Gizlilik Politikası</a> · <a href="/kvkk/">KVKK Aydınlatma Metni</a> · <a href="/kosullar/">Kullanım Koşulları</a><br />İletişim: <a href="mailto:tinymatesupport@gmail.com">tinymatesupport@gmail.com</a></nav>
-<p style="margin:24px 0 0;font-size:13px;color:var(--muted);text-align:center">© Baran Gedikli &amp; Faruk Özbek 2026</p>
+<p>Sorular ve şikayetler için: destek@hobbyshelf.online</p>
+  </div>
 </main>
+<footer>
+  <div class="wrap">
+      <a href="/gizlilik/">Gizlilik</a>
+      <a href="/kvkk/">KVKK</a>
+      <a href="/kosullar/" aria-current="page">Koşullar</a>
+      <a href="/destek/">Destek</a>
+      <a class="mail tri" href="mailto:destek@hobbyshelf.online">destek@hobbyshelf.online</a>
+      <small><span class="tri">© Baran Gedikli &amp; Faruk Özbek 2026</span></small>
+  </div>
+</footer>
 </body>
 </html>
