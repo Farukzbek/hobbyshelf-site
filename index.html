@@ -355,14 +355,15 @@
 
     /* Uygulamada tur: telefon sabit kalır, kaydırdıkça ekran değişir */
     .tour { border-top: 1px solid #17171a; }
-    .tour-grid { display: grid; grid-template-columns: minmax(0, 1fr) 402px; gap: 64px; }
+    .tour-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 402px; gap: 64px; }
     .step { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; transition: opacity .5s; }
     .js .step:not(.on) { opacity: .22; }
     .step .tag { display: inline-flex; align-items: center; gap: 8px; width: fit-content; margin-bottom: 18px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
                  font-family: var(--ui); font-size: 14px; font-weight: 700; color: var(--muted); }
     .step .tag svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     .tour-phone { position: relative; }
-    .tphone { position: sticky; top: 90px; margin: 10vh 0; will-change: transform; }
+    .tphone { margin: 10vh 0; }
+    html:not(.js) .tphone { position: sticky; top: 90px; }
     .tphone .tscreen { transform-origin: 0 0; }
     .tscreen .views { position: relative; flex: 1; min-height: 0; }
     .tview { position: absolute; inset: 0; display: flex; flex-direction: column; opacity: 0; translate: 40px 0; visibility: hidden;
@@ -507,10 +508,10 @@
 
     @media (max-width: 900px) {
       .tour-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
-      .tour-phone { order: -1; position: sticky; top: 74px; z-index: 5; display: flex; justify-content: center; padding: 8px 0 14px;
+      .tour-phone { order: -1; z-index: 5; display: flex; justify-content: center; padding: 8px 0 14px;
                     background: linear-gradient(#000 88%, transparent); }
-      .tphone { position: static; margin: 0; will-change: auto; }
-      .tour-phone { will-change: transform; }
+      .tphone { margin: 0; }
+      html:not(.js) .tour-phone { position: sticky; top: 74px; }
       .step { min-height: 62vh; justify-content: flex-start; padding-top: 4vh; }
       .reviews { grid-template-columns: minmax(0, 1fr); }
       .hero { grid-template-columns: minmax(0, 1fr); gap: 56px; padding-bottom: 88px; }
@@ -1200,16 +1201,52 @@
     const tphone = document.getElementById('tphone');
     const tscreen = tphone.querySelector('.tscreen');
     let fitW = 0, fitH = 0;
+    const coarse = matchMedia('(pointer: coarse)').matches;
     const fitTour = () => {
       const h = innerHeight, w = document.documentElement.clientWidth;
       /* Telefonda adres çubuğu açılıp kapanınca boyut değişmesin */
-      if (w === fitW && Math.abs(h - fitH) < 160) return;
+      if (w === fitW && (h === fitH || (coarse && Math.abs(h - fitH) < 160))) return;
       fitW = w; fitH = h;
       const z = Math.max(.3, narrow.matches ? Math.min((h * 0.5) / 874, (w - 40) / 426) : Math.min(1, (h - 120) / 874));
-      tphone.style.width = `${402 * z}px`; tphone.style.height = `${874 * z}px`;
+      tphone.dataset.w = `${402 * z}px`; tphone.style.height = `${874 * z}px`;
       tscreen.style.transform = `scale(${z})`;
+      measurePin();
     };
+
+    /* Telefonu tur boyunca ekrana sabitle (Safari'de sticky kaydırmaya geç yetişip titriyordu) */
+    const tourGrid = document.querySelector('.tour-grid'), tourPhone = document.querySelector('.tour-phone');
+    const spacer = document.createElement('div');
+    spacer.setAttribute('aria-hidden', 'true');
+    let P = null, pin = null, pinState = '';
+    const unpin = (el) => Object.assign(el.style, { position: '', top: '', left: '', width: el.dataset.w || '', margin: '' });
+    const placePin = () => {
+      if (!pin) return;
+      const g = tourGrid.getBoundingClientRect(), T = pin.T;
+      const st = g.top + pin.top > T ? 'a' : g.bottom - pin.endPad < T + pin.h ? 'c' : 'b';
+      if (st === pinState) return;
+      pinState = st;
+      if (st === 'a') { unpin(P); spacer.remove(); return; }
+      if (!spacer.isConnected) P.before(spacer);
+      Object.assign(P.style, st === 'b'
+        ? { position: 'fixed', top: `${T}px`, left: `${pin.left}px`, width: `${pin.w}px`, margin: '0' }
+        : { position: 'absolute', top: `${g.height - pin.endPad - pin.h - pin.cbTop}px`, left: `${pin.cbLeft}px`, width: `${pin.w}px`, margin: '0' });
+    };
+    function measurePin() {
+      if (P) unpin(P);
+      unpin(tphone);
+      spacer.remove(); pinState = '';
+      P = narrow.matches ? tourPhone : tphone;
+      const cb = narrow.matches ? tourGrid : tourPhone;
+      const g = tourGrid.getBoundingClientRect(), r = P.getBoundingClientRect(), c = cb.getBoundingClientRect(), cs = getComputedStyle(P);
+      const mt = parseFloat(cs.marginTop) || 0, mb = parseFloat(cs.marginBottom) || 0;
+      pin = { T: narrow.matches ? 74 : 90, top: r.top - g.top, h: r.height, w: r.width, left: r.left, endPad: mb, cbTop: c.top - g.top, cbLeft: r.left - c.left };
+      spacer.style.height = `${r.height + mt + mb}px`;
+      spacer.style.order = cs.order;
+      placePin();
+    }
+    addEventListener('scroll', placePin, { passive: true });
     addEventListener('resize', fitTour); fitTour();
+    narrow.addEventListener('change', () => { fitW = 0; fitTour(); });
     document.querySelectorAll('.mlike').forEach((b) => b.addEventListener('click', () => {
       const on = b.getAttribute('aria-pressed') !== 'true';
       b.setAttribute('aria-pressed', String(on));
