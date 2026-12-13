@@ -1673,5 +1673,21 @@
 
   })();
   </script>
+<script>
+  // Mail uygulaması olmayan bilgisayarlarda (çoğu Windows) mailto hiçbir şey yapmaz; adresi de kopyala.
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+    var label = a.textContent, timer;
+    a.addEventListener('click', function () {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(a.getAttribute('href').slice(7)).then(function () {
+        clearTimeout(timer);
+        a.style.minWidth = a.getBoundingClientRect().width + 'px';
+        a.style.textAlign = 'center';
+        a.textContent = 'Address copied';
+        timer = setTimeout(function () { a.textContent = label; }, 2000);
+      });
+    });
+  });
+</script>
 </body>
 </html>
