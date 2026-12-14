@@ -9,34 +9,43 @@
 <link rel="icon" type="image/svg+xml" href="/img/favicon.svg" />
 <link rel="apple-touch-icon" href="/img/icon-180.png" />
 <style>
-  :root { --bg:#000; --border:#29292d; --text:#f2f3f7; --muted:#8f8f96; --accent:#d4dcff; --accent-ink:#14183a;
+  :root { --bg:#000; --border:#29292d; --line:#18181b; --text:#f2f3f7; --muted:#9a9aa2; --accent:#d4dcff; --accent-ink:#14183a;
+    --g:#7fa277; --o:#ea8452; --y:#f3c45e;
     --ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
-    --display:"Avenir Next",Avenir,"Nunito Sans",var(--ui); }
+    --display:ui-rounded,"SF Pro Rounded","Avenir Next",Avenir,"Nunito Sans",var(--ui); }
   * { box-sizing:border-box; margin:0; padding:0; }
-  html { -webkit-text-size-adjust:100%; }
-  body { min-height:100vh; display:flex; flex-direction:column; background:var(--bg); color:var(--text); font-family:var(--display);
-    font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased; overflow-wrap:break-word; }
+  html { -webkit-text-size-adjust:100%; overflow-x:clip; }
+  body { min-height:100vh; display:flex; flex-direction:column; background:var(--bg); color:var(--text); font-family:var(--ui);
+    font-size:17px; line-height:1.7; -webkit-font-smoothing:antialiased; overflow-wrap:break-word; overflow-x:clip; }
   img { display:block; }
   a { color:var(--accent); }
   :focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:8px; }
-  .wrap { width:min(1160px, 100% - 48px); margin:0 auto; }
-  .top { display:flex; align-items:center; justify-content:space-between; padding:24px 0; }
-  .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:21px; color:var(--text); text-decoration:none; letter-spacing:-.01em; }
-  .mark { position:relative; width:38px; aspect-ratio:1; flex:none; }
+  .wrap { width:min(1180px, 100% - 48px); margin:0 auto; }
+  .top { display:flex; align-items:center; justify-content:space-between; height:72px; }
+  .brand { display:flex; align-items:center; gap:10px; font-family:var(--display); font-weight:800; font-size:21px; color:var(--text); text-decoration:none; letter-spacing:-.01em; white-space:nowrap; }
+  .mark { position:relative; width:36px; aspect-ratio:1; flex:none; }
   .mark img { position:absolute; }
   .mark .h { inset:0; width:100%; height:100%; }
   .p-green { left:50.39%; top:12.5%; width:18.36%; }
   .p-orange { left:62.11%; top:23.24%; width:21.29%; }
   .p-yellow { left:69.34%; top:40.23%; width:18.36%; }
-  .get { font-family:var(--ui); font-weight:700; font-size:15px; padding:9px 18px; border-radius:999px; background:var(--accent); color:var(--accent-ink); text-decoration:none; }
-  main { flex:1; padding:32px 0 72px; }
+  .get { font-weight:700; font-size:15px; padding:9px 18px; border-radius:999px; background:var(--accent); color:var(--accent-ink); text-decoration:none; transition:background .25s, color .25s, box-shadow .25s; }
+  .get:hover, .get:focus-visible { background:var(--y); color:#2b1d06; box-shadow:0 6px 22px rgba(243,196,94,.35); }
+  main { flex:1; padding:clamp(40px, 7vw, 88px) 0 96px; }
   .doc { max-width:720px; }
-  h1 { font-size:clamp(34px, 5.4vw, 56px); font-weight:900; letter-spacing:-.03em; line-height:1.05; }
-  h2 { font-size:21px; font-weight:800; letter-spacing:-.01em; line-height:1.3; margin:44px 0 10px; }
-  p { margin:10px 0; color:var(--muted); }
-  .meta { margin:14px 0 28px; font-size:14px; }
-  .mail-button { display:inline-block; margin-top:22px; padding:14px 24px; border-radius:16px; background:var(--accent); color:var(--accent-ink); font-family:var(--ui); font-weight:700; text-decoration:none; }
-  footer { border-top:1px solid #17171a; padding:28px 0 44px; font-family:var(--ui); }
+  h1 { font-family:var(--display); font-size:clamp(44px, 7vw, 84px); font-weight:900; letter-spacing:-.035em; line-height:1; text-wrap:balance; }
+  .pills3 { display:flex; gap:8px; margin:26px 0 0; }
+  .pills3 i { width:40px; height:10px; border-radius:5px; }
+  h2 { display:flex; align-items:baseline; gap:12px; font-family:var(--display); font-size:24px; font-weight:900; letter-spacing:-.02em; line-height:1.25; margin:52px 0 12px; }
+  h2::before { content:""; flex:none; width:22px; height:8px; border-radius:4px; background:var(--g); translate:0 -4px; }
+  h2:nth-of-type(3n+2)::before { background:var(--o); }
+  h2:nth-of-type(3n)::before { background:var(--y); }
+  p { margin:12px 0; color:var(--muted); }
+  .meta { margin:18px 0 34px; font-size:14px; }
+  .lead { margin-top:28px; font-size:20px; color:var(--text); }
+  .mail-button { display:inline-flex; align-items:center; margin-top:26px; padding:15px 26px; border-radius:16px; background:var(--text); color:#000; font-weight:700; font-size:18px; text-decoration:none; transition:translate .25s, box-shadow .25s, background .2s; }
+  .mail-button:hover { background:#fff; translate:0 -3px; box-shadow:0 14px 34px rgba(242,243,247,.18); }
+  footer { border-top:1px solid var(--line); padding:28px 0 44px; line-height:1.65; }
   footer .wrap { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 28px; }
   footer .wrap::after { content:""; flex-basis:100%; }
   footer a { color:var(--muted); text-decoration:none; font-size:15px; }
@@ -44,7 +53,8 @@
   footer .mail { order:2; margin-left:auto; color:var(--text); }
   footer small { order:1; color:var(--text); font-size:15px; }
   .tri { display: inline-block; } .tri::after { content: ""; display: block; height: 3px; margin-top: 7px; background: linear-gradient(90deg, #7f936e 0 31%, transparent 31% 34.5%, #dd7a50 34.5% 65.5%, transparent 65.5% 69%, #f4bd6a 69% 100%); }
-  @media (max-width:760px) { footer .mail { margin-left:0; } }
+  @media (max-width:760px) { footer .mail { margin-left:0; } h2 { font-size:21px; margin-top:44px; } }
+  @media (max-width:380px) { .brand { font-size:18px; gap:8px; } }
 </style>
 </head>
 <body>
@@ -63,6 +73,7 @@
 <main class="wrap">
   <div class="doc">
 <h1>Gizlilik Politikası</h1>
+<div class="pills3" aria-hidden="true"><i style="background:var(--g)"></i><i style="background:var(--o)"></i><i style="background:var(--y)"></i></div>
 <p class="meta">Son güncelleme: 13 Aralık 2026</p>
 <p>Bu politika, uygulamayı kullanırken hangi verilerin toplandığını, neden kullanıldığını, kimlerle paylaşıldığını, ne kadar saklandığını ve haklarının neler olduğunu açıklar.</p>
 <h2>Hangi verileri topluyoruz?</h2>
