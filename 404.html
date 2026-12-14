@@ -14,7 +14,9 @@
       /* iPhone/iPad: uygulama yüklüyse bağlantı zaten uygulamayı açar; buraya düştüyse App Store'a */
       const ua = navigator.userAgent;
       const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-      if (ios && !local) location.replace('https://apps.apple.com/app/id6813861303');
+      /* Sitedeki profil aramasından gelindiyse yönlendirme yapma, profili göster */
+      const fromSite = document.referrer.indexOf(location.origin + '/') === 0;
+      if (ios && !local && !fromSite) location.replace('https://apps.apple.com/app/id6813861303');
     })();
   </script>
   <link rel="icon" type="image/svg+xml" href="/img/favicon.svg" />

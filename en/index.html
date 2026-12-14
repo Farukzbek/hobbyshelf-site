@@ -70,7 +70,8 @@
     .p-green  { left: 50.39%; top: 12.5%; width: 18.36%; }
     .p-orange { left: 62.11%; top: 23.24%; width: 21.29%; }
     .p-yellow { left: 69.34%; top: 40.23%; width: 18.36%; }
-    .top .get { font-family: var(--ui); font-weight: 700; font-size: 15px; padding: 9px 18px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); text-decoration: none; }
+    .top .get { font-family: var(--ui); font-weight: 700; font-size: 15px; padding: 9px 18px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); text-decoration: none; transition: background .25s, color .25s, box-shadow .25s; }
+    .top .get:hover, .top .get:focus-visible { background: var(--yellow); color: #2b1d06; box-shadow: 0 6px 22px rgba(244, 189, 106, .35); }
 
     /* Açılış */
     .tour-grid > .hero { grid-area: hero; }
@@ -564,7 +565,25 @@
     }
 
     /* Dil seçimi */
-    .top .right { display: flex; align-items: center; gap: 10px; }
+    .top .right { position: relative; display: flex; align-items: center; gap: 10px; }
+    .top .find { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--border); color: var(--muted); transition: color .2s, border-color .2s; }
+    .top .find svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+    .top .find:hover, .top .find[aria-expanded="true"] { color: var(--text); border-color: #3a3a40; }
+    .finder { position: absolute; right: 0; top: calc(100% + 12px); z-index: 30; width: min(340px, calc(100vw - 40px)); display: flex; flex-wrap: wrap; gap: 8px; padding: 10px;
+              border: 1px solid var(--border); border-radius: 20px; background: rgba(10, 10, 12, .92); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+              box-shadow: 0 24px 60px rgba(0, 0, 0, .6); font-family: var(--ui); transform-origin: top right; }
+    .finder[hidden] { display: none; }
+    .finder label { flex: 1; min-width: 0; display: flex; align-items: center; gap: 2px; padding: 0 12px; border-radius: 12px; background: var(--card-alt); }
+    .finder label span { color: var(--muted); font-weight: 700; }
+    .finder input { flex: 1; min-width: 0; height: 42px; border: 0; outline: 0; background: none; color: var(--text); font: 600 16px var(--ui); }
+    .finder input::placeholder { color: #5d5d63; }
+    .finder label:focus-within { box-shadow: 0 0 0 2px var(--accent); }
+    .finder button[type="submit"] { padding: 0 18px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 15px; }
+    .finder .find-msg { width: 100%; padding: 0 4px; color: var(--st-drop); font-size: 14px; }
+    .finder .find-msg:empty { display: none; }
+    .finder.busy button[type="submit"] { opacity: .6; }
+    @media (prefers-reduced-motion: no-preference) { .finder:not([hidden]) { animation: findIn .22s cubic-bezier(.2, .9, .3, 1); } }
+    @keyframes findIn { from { opacity: 0; scale: .94; translate: 0 -6px; } }
     .top .lang { font-family: var(--ui); font-weight: 700; font-size: 14px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); text-decoration: none; }
     .top .lang:hover { color: var(--text); border-color: #3a3a40; }
 
@@ -654,8 +673,15 @@
       .try { margin-top: 28px; gap: 18px; }
       .myshelf { position: static; }
     }
+    .brand { white-space: nowrap; }
     @media (max-width: 480px) {
       .top .lang { padding: 7px 10px; }
+      .top .right { gap: 6px; }
+      .top .find { width: 34px; height: 34px; }
+      .top .get { padding: 8px 14px; }
+    }
+    @media (max-width: 380px) {
+      .brand { font-size: 18px; gap: 8px; }
     }
   </style>
 </head>
@@ -672,7 +698,7 @@
       </span>
       Hobby Shelf
     </a>
-    <nav class="right"><a class="lang" href="/" hreflang="tr" lang="tr" aria-label="Türkçe">TR</a><a class="get" href="/indir">Get</a></nav>
+    <nav class="right"><button type="button" class="find" id="find-btn" aria-label="Find a profile" aria-expanded="false" aria-controls="finder"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button><form class="finder" id="finder" hidden><label><span aria-hidden="true">@</span><input id="find-in" name="u" type="text" inputmode="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="24" placeholder="username" aria-label="Username" /></label><button type="submit">Search</button><p class="find-msg" id="find-msg" role="status"></p></form><a class="lang" href="/" hreflang="tr" lang="tr" aria-label="Türkçe">TR</a><a class="get" href="/indir">Get</a></nav>
   </header>
   </div>
 
@@ -1067,6 +1093,8 @@
       rec: 'entries',
       star: (k) => `${k} star${k > 1 ? 's' : ''}`,
       rateOf: (t) => `Rate ${t}`,
+      findShort: 'Usernames are at least 3 characters.',
+      findNone: 'No profile with this username.',
     };
     /*/TX*/
 
@@ -1144,6 +1172,34 @@
       v.style.setProperty('--mx', (e.clientX - r.left) + 'px'); v.style.setProperty('--my', (e.clientY - r.top) + 'px');
     }));
 
+
+    /* Profil arama: kullanıcı adını yaz, profiline git */
+    (() => {
+      const btn = document.getElementById('find-btn'), form = document.getElementById('finder');
+      const input = document.getElementById('find-in'), msg = document.getElementById('find-msg');
+      const toggle = (open) => {
+        form.hidden = !open; btn.setAttribute('aria-expanded', String(open));
+        if (open) { msg.textContent = ''; setTimeout(() => input.focus(), 0); }
+      };
+      btn.addEventListener('click', () => toggle(form.hidden));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !form.hidden) { toggle(false); btn.focus(); } });
+      document.addEventListener('pointerdown', (e) => { if (!form.hidden && !form.contains(e.target) && !btn.contains(e.target)) toggle(false); });
+      input.addEventListener('input', () => { msg.textContent = ''; });
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = input.value.trim().replace(/^@+/, '').replace(/İ/g, 'i').toLowerCase().replace(/[^a-z0-9_]/g, '');
+        if (name.length < 3 || name.length > 20) { msg.textContent = TX.findShort; return; }
+        form.classList.add('busy');
+        try {
+          const r = await fetch('https://szrmabioqkebukbtcfld.supabase.co/rest/v1/rpc/public_web_profile', {
+            method: 'POST', headers: { apikey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN6cm1hYmlvcWtlYnVrYnRjZmxkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk4MDA5NjUsImV4cCI6MjEwNTM3Njk2NX0.JrQIVd3RzNh4epN6c53wkKU5YtiShur4OzUDaKAsjdA', Authorization: 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN6cm1hYmlvcWtlYnVrYnRjZmxkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk4MDA5NjUsImV4cCI6MjEwNTM3Njk2NX0.JrQIVd3RzNh4epN6c53wkKU5YtiShur4OzUDaKAsjdA', 'Content-Type': 'application/json' },
+            body: JSON.stringify({ p_username: name }),
+          });
+          if (r.ok && (await r.json()) === null) { msg.textContent = TX.findNone; return; }
+        } catch (err) { /* bağlantı sorunu: yine de profile git, sayfa kendi durumunu gösterir */ } finally { form.classList.remove('busy'); }
+        location.href = `/u/${name}`;
+      });
+    })();
 
     /* Cihaz: iPhone'da App Store, Android'de not, bilgisayarda QR */
     const ua = navigator.userAgent;
