@@ -2,76 +2,212 @@
 <html lang="tr">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Profil bağlantısı</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Hobby Shelf profili</title>
   <meta name="robots" content="noindex" />
-  <script>if (!/^\/u\//i.test(location.pathname)) location.replace('/');</script>
+  <meta name="theme-color" content="#000000" />
+  <script>
+    (() => {
+      const m = location.pathname.match(/^\/u\/([a-z0-9_]{3,20})\/?$/i);
+      const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+      if (!m && !local) { location.replace('/'); return; }
+      /* iPhone/iPad: uygulama yüklüyse bağlantı zaten uygulamayı açar; buraya düştüyse App Store'a */
+      const ua = navigator.userAgent;
+      const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+      if (ios && !local) location.replace('https://apps.apple.com/app/id6813861303');
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg" />
+  <link rel="apple-touch-icon" href="/img/icon-180.png" />
   <style>
-    :root { --bg:#0e0f14; --card:#181a22; --border:#282c3a; --text:#f2f3f7; --muted:#8e93a5; --button:#d4dcff; --button-text:#14183a; --warn:#f6c945; }
-    @media (prefers-color-scheme: light) {
-      :root { --bg:#f5f6fb; --card:#fff; --border:#dfe2ee; --text:#14161f; --muted:#666b7d; --warn:#b7791f; }
+    :root {
+      --bg: #000; --card: #121214; --card-alt: #1c1c1f; --border: #29292d; --text: #f2f3f7; --muted: #8f8f96;
+      --accent: #d4dcff; --accent-ink: #14183a;
+      --ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      --display: "Avenir Next", Avenir, "Nunito Sans", var(--ui);
     }
-    * { box-sizing: border-box; }
-    body { margin:0; min-height:100vh; display:grid; grid-template-rows:1fr auto; place-items:center; padding:24px; background:var(--bg); color:var(--text);
-           font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    main { width:100%; max-width:380px; background:var(--card); border:1px solid var(--border); border-radius:20px; padding:28px; text-align:center; }
-    h1 { margin:0 0 6px; font-size:22px; }
-    p  { margin:8px 0 0; color:var(--muted); line-height:1.5; }
-    .user { margin-top:18px; font-size:20px; font-weight:800; word-break:break-all; }
-    .warn { margin-top:20px; padding:12px 14px; border-radius:12px; border:1px solid var(--warn); color:var(--warn); font-size:14px; line-height:1.45; }
-    a.button { display:block; margin-top:14px; padding:14px; border-radius:14px; background:var(--button); color:var(--button-text);
-               font-weight:700; text-decoration:none; border:1px solid var(--border); }
-    a.link { display:inline-block; margin-top:18px; color:var(--muted); font-size:14px; }
-    [hidden] { display:none !important; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { background: var(--bg); color: var(--text); font-family: var(--ui); min-height: 100vh; display: flex; flex-direction: column; }
+    a { color: inherit; }
+    .wrap { width: min(760px, 100% - 40px); margin: 0 auto; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+    .mark { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--display); font-weight: 800; font-size: 20px; }
+    .mark img { width: 30px; height: 30px; }
+    .dl { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: var(--accent); color: var(--accent-ink);
+          font-weight: 700; font-size: 15px; text-decoration: none; }
+    main { flex: 1; padding-bottom: 56px; }
+
+    .card { border: 1px solid var(--border); border-radius: 28px; overflow: hidden; background: #070708; }
+    .banner { aspect-ratio: 3 / 1; background: linear-gradient(120deg, #1d2417, #2a1a12 55%, #2b2313); }
+    .banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .head { padding: 0 28px 26px; }
+    .who { display: flex; align-items: flex-end; gap: 16px; }
+    .who .pp { margin-top: -44px; }
+    .pp { width: 96px; height: 96px; border-radius: 50%; border: 4px solid #070708; background: var(--card-alt); overflow: hidden; flex: none;
+          display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 38px; color: var(--accent-ink); }
+    .pp img { width: 100%; height: 100%; object-fit: cover; }
+    .names { padding-bottom: 6px; min-width: 0; }
+    .names b { display: block; font-family: var(--display); font-size: 24px; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+    .names small { color: var(--muted); font-size: 15px; }
+    .bio { margin-top: 14px; font-size: 16px; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+    .counts { display: flex; gap: 28px; margin-top: 18px; }
+    .counts b { display: block; font-size: 19px; font-weight: 800; }
+    .counts small { color: var(--muted); font-size: 13px; }
+
+    section { margin-top: 34px; }
+    h2 { font-family: var(--display); font-size: 20px; font-weight: 800; margin-bottom: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+    .tile .cover { aspect-ratio: 2 / 3; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: var(--card-alt); }
+    .tile .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tile b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 8px; font-size: 13px; line-height: 1.3; }
+    .tile small { color: var(--muted); font-size: 12px; }
+
+    .more { margin-top: 38px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding: 24px 28px;
+            border: 1px solid var(--border); border-radius: 24px; }
+    .more p { font-family: var(--display); font-size: 19px; font-weight: 700; }
+    .store { display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 14px; background: #f2f3f7; color: #000; text-decoration: none; }
+    .store svg { width: 24px; height: 24px; fill: currentColor; }
+    .store span { display: flex; flex-direction: column; line-height: 1.1; }
+    .store small { font-size: 11px; } .store b { font-size: 18px; }
+    .more .note { width: 100%; font-family: var(--ui); font-weight: 400; color: var(--muted); font-size: 14px; }
+
+    .state { padding: 64px 28px; text-align: center; }
+    .state .lock { width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 50%; border: 1px solid var(--border); display: grid; place-items: center; }
+    .state .lock svg { width: 24px; height: 24px; fill: none; stroke: var(--text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .state b { display: block; font-family: var(--display); font-size: 24px; font-weight: 800; }
+    .state p { margin-top: 8px; color: var(--muted); font-size: 16px; }
+
+    .sk { background: linear-gradient(90deg, #121214, #1c1c1f, #121214); background-size: 200% 100%; animation: sk 1.2s linear infinite; border-radius: 10px; }
+    @keyframes sk { to { background-position: -200% 0; } }
+    @media (prefers-reduced-motion: reduce) { .sk { animation: none; } }
+
+    footer { padding: 24px 0 36px; color: #5d5d63; font-size: 13px; text-align: center; }
+    [hidden] { display: none !important; }
+
+    @media (max-width: 640px) {
+      .head { padding: 0 18px 22px; }
+      .pp { width: 80px; height: 80px; font-size: 32px; }
+      .who .pp { margin-top: -36px; }
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .more { padding: 20px; }
+    }
   </style>
-<style>.tri { display: inline-block; } .tri::after { content: ""; display: block; height: 3px; margin-top: 7px; background: linear-gradient(90deg, #7f936e 0 31%, transparent 31% 34.5%, #dd7a50 34.5% 65.5%, transparent 65.5% 69%, #f4bd6a 69% 100%); }</style>
 </head>
 <body>
-  <main>
-    <h1>Bir profil seni bekliyor</h1>
-    <p>Bir arkadaşın seni profiline davet etti.</p>
-    <div class="user" id="user"></div>
-
-    <!-- Bu sayfa yalnızca uygulaması yüklü olmayanlara görünür: uygulama yüklüyken evrensel bağlantı
-         doğrudan uygulamayı açar. Bu yüzden burada uyarı verip indirmeye yönlendiriyoruz. -->
-    <div class="warn" id="warn">Bu profili görmek için HobbyShelf uygulamasını yüklemen gerekiyor.</div>
-    <a class="button" id="download" href="#">Uygulamayı indir</a>
-    <p id="countdown" hidden></p>
-    <a class="link" id="open" href="#">Uygulamam zaten yüklü, uygulamada aç</a>
+  <header class="wrap">
+    <a class="mark" href="/"><img src="/img/icon-180.png" alt="" />Hobby Shelf</a>
+    <a class="dl" href="/" id="home-link">hobbyshelf.online</a>
+  </header>
+  <main class="wrap" id="root">
+    <div class="card" aria-busy="true">
+      <div class="banner sk" style="border-radius:0"></div>
+      <div class="head"><div class="who"><div class="pp sk"></div></div>
+        <div class="sk" style="height:22px;width:40%;margin-top:16px"></div><div class="sk" style="height:16px;width:60%;margin-top:12px"></div></div>
+    </div>
   </main>
-  <footer style="font-size:13px;color:var(--text);text-align:center;padding-top:24px"><span class="tri">© Baran Gedikli &amp; Faruk Özbek 2026</span></footer>
+  <footer class="wrap">© Hobby Shelf</footer>
   <script>
-    // App Store adresi (uygulama yayında). Boşsa "yakında" mesajı gösterilir ve yönlendirme yapılmaz.
-    const DOWNLOAD_URL = '/indir';
-    const REDIRECT_AFTER_SECONDS = 4;
-
-    // Yol: /u/<kullanici_adi>. Yalnızca kullanıcı adı gösterilir; profil verisi herkese açık sunulmaz.
+    const APP = 'https://apps.apple.com/app/id6813861303';
+    const tr = /^tr\b/i.test(navigator.language || 'tr');
+    const T = tr ? {
+      following: 'Takip', followers: 'Takipçi', entries: 'İçerik', favs: 'Favorilerim', recent: 'Son kayıtlar',
+      more: 'Profilin tamamı uygulamada.', get: 'İndir', store: 'App Store', ios: 'Hobby Shelf şimdilik yalnızca iPhone\'da.',
+      priv: 'Bu hesap gizli', privSub: 'Kayıtlarını görmek için uygulamadan takip isteği gönder.',
+      none: 'Kullanıcı bulunamadı', noneSub: 'Bu bağlantıdaki profil yok ya da kaldırılmış.',
+      err: 'Profil şu an yüklenemedi', errSub: 'Biraz sonra tekrar dene.',
+      cat: { movie: 'Film', series: 'Dizi', game: 'Oyun', book: 'Kitap', anime: 'Anime', manga: 'Manga', song: 'Şarkı', album: 'Albüm', place: 'Mekân' },
+    } : {
+      following: 'Following', followers: 'Followers', entries: 'Entries', favs: 'Favorites', recent: 'Recently added',
+      more: 'See the full profile in the app.', get: 'Download on the', store: 'App Store', ios: 'Hobby Shelf is iPhone-only for now.',
+      priv: 'This account is private', privSub: 'Send a follow request from the app to see their shelf.',
+      none: 'User not found', noneSub: 'This profile doesn\'t exist or was removed.',
+      err: 'Couldn\'t load this profile', errSub: 'Please try again in a moment.',
+      cat: { movie: 'Movie', series: 'TV Show', game: 'Game', book: 'Book', anime: 'Anime', manga: 'Manga', song: 'Song', album: 'Album', place: 'Place' },
+    };
+    if (!tr) document.documentElement.lang = 'en';
+    const APPLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.3 0 1.7-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.6-1-2.6-4ZM13.9 5c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4Z"/></svg>';
+    const root = document.getElementById('root');
+    const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
     const m = location.pathname.match(/^\/u\/([a-z0-9_]{3,20})\/?$/i);
-    const name = m ? m[1].toLowerCase() : '';
-    document.getElementById('user').textContent = name ? '@' + name : '';
+    const username = (m ? m[1] : (new URLSearchParams(location.search).get('u') || 'ornek')).toLowerCase();
 
-    const open = document.getElementById('open');
-    if (name) open.href = 'hobbyshelf://u/' + name; else open.hidden = true;
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+    const img = (src, eager) => { const i = document.createElement('img'); i.src = src; i.alt = ''; i.loading = eager ? 'eager' : 'lazy'; i.decoding = 'async'; i.referrerPolicy = 'no-referrer'; return i; };
+    const fmt = (n) => Number(n || 0).toLocaleString(tr ? 'tr-TR' : 'en-US');
+    const safeUrl = (u) => (typeof u === 'string' && /^https:\/\//.test(u) ? u : (local && typeof u === 'string' && u.startsWith('/img/') ? u : ''));
 
-    const download = document.getElementById('download');
-    const countdown = document.getElementById('countdown');
-    if (DOWNLOAD_URL) {
-      download.href = DOWNLOAD_URL;
-      // Kullanıcı vazgeçebilsin diye gerisayımlı yönlendirme (?noredirect ile kapatılabilir).
-      if (!location.search.includes('noredirect')) {
-        let left = REDIRECT_AFTER_SECONDS;
-        countdown.hidden = false;
-        const tick = () => {
-          countdown.textContent = left + ' saniye içinde indirme sayfasına yönlendiriliyorsun…';
-          if (left-- <= 0) location.href = DOWNLOAD_URL;
-          else setTimeout(tick, 1000);
-        };
-        tick();
+    const storeBlock = () => {
+      const box = el('div', 'more');
+      box.append(el('p', '', T.more));
+      const a = el('a', 'store'); a.href = APP;
+      a.innerHTML = APPLE; const sp = el('span'); sp.append(el('small', '', T.get), el('b', '', T.store)); a.append(sp);
+      box.append(a);
+      if (/Android/.test(navigator.userAgent)) box.append(el('p', 'note', T.ios));
+      return box;
+    };
+    const stateCard = (title, sub, lock) => {
+      const c = el('div', 'card state');
+      if (lock) { const l = el('div', 'lock'); l.innerHTML = '<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>'; c.append(l); }
+      c.append(el('b', '', title));
+      if (lock) c.append(el('p', '', '@' + username));
+      c.append(el('p', '', sub));
+      return c;
+    };
+    const tiles = (list, withMeta) => {
+      const g = el('div', 'grid');
+      list.forEach((it) => {
+        const t = el('div', 'tile'); const c = el('div', 'cover');
+        const u = safeUrl(it.image); if (u) c.append(img(u));
+        t.append(c);
+        if (withMeta) { t.append(el('b', '', it.title || '')); t.append(el('small', '', T.cat[it.category] || '')); }
+        else c.title = it.title || '';
+        g.append(t);
+      });
+      return g;
+    };
+    const render = (p) => {
+      root.textContent = '';
+      if (!p) { root.append(stateCard(T.none, T.noneSub)); document.title = T.none + ' · Hobby Shelf'; root.append(storeBlock()); return; }
+      if (p.private) { root.append(stateCard(T.priv, T.privSub, true)); document.title = '@' + p.username + ' · Hobby Shelf'; root.append(storeBlock()); return; }
+      const name = p.display_name || p.username;
+      document.title = `${name} (@${p.username}) · Hobby Shelf`;
+      const card = el('div', 'card');
+      const banner = el('div', 'banner'); const b = safeUrl(p.background_url); if (b) banner.append(img(b, true));
+      const head = el('div', 'head'); const who = el('div', 'who');
+      const pp = el('div', 'pp'); const ph = safeUrl(p.photo_url);
+      if (ph) pp.append(img(ph, true)); else { pp.textContent = name.trim().charAt(0).toLocaleUpperCase(tr ? 'tr' : 'en'); pp.style.background = 'var(--accent)'; }
+      const names = el('div', 'names'); names.append(el('b', '', name), el('small', '', '@' + p.username));
+      who.append(pp, names); head.append(who);
+      if (p.bio) head.append(el('p', 'bio', p.bio));
+      const counts = el('div', 'counts');
+      [[p.following, T.following], [p.followers, T.followers], [p.entries, T.entries]].forEach(([n, l]) => { const d = el('div'); d.append(el('b', '', fmt(n)), el('small', '', l)); counts.append(d); });
+      head.append(counts);
+      card.append(banner, head); root.append(card);
+      if (p.favorites && p.favorites.length) { const s = el('section'); s.append(el('h2', '', T.favs), tiles(p.favorites.slice(0, 12), false)); root.append(s); }
+      if (p.recent && p.recent.length) { const s = el('section'); s.append(el('h2', '', T.recent), tiles(p.recent, true)); root.append(s); }
+      root.append(storeBlock());
+    };
+    const SAMPLE = {
+      username, private: username === 'gizli', display_name: 'Ece', bio: 'Dizi, anime ve biraz da kitap.', photo_url: null, background_url: '/img/banner.webp',
+      following: 148, followers: 326, entries: 531,
+      favorites: ['interstellar', 'breaking-bad', 'one-piece', 'gta-v', 'harry-potter', 'back-to-black'].map((k) => ({ title: k, image: `/img/${k}.webp` })),
+      recent: [['stranger-things', 'Stranger Things', 'series'], ['joker', 'Joker', 'movie'], ['valorant', 'Valorant', 'game'], ['naruto', 'Naruto', 'anime'], ['seker-portakali', 'Şeker Portakalı', 'book'], ['matrix', 'Matrix', 'movie']]
+        .map(([k, t, c]) => ({ title: t, category: c, image: `/img/${k}.webp` })),
+    };
+    (async () => {
+      try {
+        const r = await fetch('https://szrmabioqkebukbtcfld.supabase.co/rest/v1/rpc/public_web_profile', {
+          method: 'POST', headers: { apikey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN6cm1hYmlvcWtlYnVrYnRjZmxkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk4MDA5NjUsImV4cCI6MjEwNTM3Njk2NX0.JrQIVd3RzNh4epN6c53wkKU5YtiShur4OzUDaKAsjdA', Authorization: 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN6cm1hYmlvcWtlYnVrYnRjZmxkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk4MDA5NjUsImV4cCI6MjEwNTM3Njk2NX0.JrQIVd3RzNh4epN6c53wkKU5YtiShur4OzUDaKAsjdA', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_username: username }),
+        });
+        if (!r.ok) throw new Error(String(r.status));
+        render(await r.json());
+      } catch (e) {
+        if (local) { render(username === 'yok' ? null : SAMPLE); return; }
+        root.textContent = ''; root.append(stateCard(T.err, T.errSub)); root.append(storeBlock());
       }
-    } else {
-      download.hidden = true;
-      document.getElementById('warn').textContent = 'Uygulama henüz yayında değil. Yayınlanınca bu bağlantı seni indirme sayfasına götürecek.';
-    }
+    })();
   </script>
 </body>
 </html>
