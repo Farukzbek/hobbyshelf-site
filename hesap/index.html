@@ -67,6 +67,13 @@
   main.wide { width:min(880px, 100% - 40px); }
   .forgot { justify-self:start; color:var(--accent); font-size:15px; font-weight:600; text-decoration:none; padding:4px; }
   .forgot:hover { text-decoration:underline; }
+  .or { display:flex; align-items:center; gap:12px; color:#5d5d63; font-size:14px; margin:18px 0 12px; }
+  .or::before, .or::after { content:""; flex:1; height:1px; background:var(--border); }
+  .social { display:grid; gap:10px; }
+  .social button { display:flex; align-items:center; justify-content:center; gap:10px; }
+  .social svg { width:20px; height:20px; flex:none; }
+  .apple { background:#fff; color:#000; }
+  .google { background:transparent; color:var(--text); border:1px solid var(--border) !important; }
   .who { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
   .pp { width:72px; height:72px; border-radius:50%; overflow:hidden; flex:none; display:grid; place-items:center; background:var(--accent); color:var(--accent-ink); font-family:var(--display); font-weight:900; font-size:32px; }
   .pp img { width:100%; height:100%; object-fit:cover; }
@@ -94,7 +101,8 @@
   .avg { display:flex; align-items:baseline; gap:10px; margin-bottom:18px; }
   .avg b { font-family:var(--display); font-size:56px; font-weight:900; letter-spacing:-.03em; line-height:1; }
   .avg span { color:var(--muted); font-size:15px; }
-  .stars { color:var(--y); letter-spacing:2px; font-size:18px; }
+  .avg .stars { position:relative; display:inline-block; color:#3a3a41; font-size:22px; line-height:1; letter-spacing:0; white-space:nowrap; }
+  .avg .stars i { position:absolute; left:0; top:0; overflow:hidden; color:var(--y); font-style:normal; }
   .hist { display:grid; grid-template-columns:repeat(10, 1fr); gap:6px; align-items:end; height:120px; }
   .hist div { position:relative; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; }
   .hist i { width:100%; min-height:3px; border-radius:6px 6px 3px 3px; background:var(--y); }
@@ -145,6 +153,11 @@
   <a class="forgot" href="/sifre-sifirla/">Şifreni mi unuttun?</a>
   <p class="msg" id="m"></p>
 </form>
+<div class="or">ya da</div>
+<div class="social">
+  <button class="apple" type="button" data-p="apple" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 12.7c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.39 0 1.78.74 2.99.72 1.23-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.95c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.09 1.76-.96 2.8 1.02.08 2.05-.52 2.68-1.28z"/></svg>Apple ile giriş yap</button>
+  <button class="google" type="button" data-p="google"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.45a5.52 5.52 0 0 1-2.39 3.62v3h3.87c2.26-2.08 3.57-5.15 3.57-8.81z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.9l-3.87-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.95H1.29v3.1A11.99 11.99 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.29 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.29a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.75c1.76 0 3.34.6 4.58 1.8l3.43-3.43A11.5 11.5 0 0 0 12 0 11.99 11.99 0 0 0 1.29 6.6l4 3.1C6.23 6.86 8.88 4.75 12 4.75z"/></svg>Google ile giriş yap</button>
+</div>
 </section>
 <p id="loading" hidden>Yükleniyor…</p>
 <div id="acct" hidden></div>
@@ -175,7 +188,6 @@
   const day = (s) => s ? new Date(s).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }) : '—';
   const CAT = { movie: 'Film', series: 'Dizi', anime: 'Anime', manga: 'Manga', book: 'Kitap', game: 'Oyun', song: 'Şarkı', album: 'Albüm', place: 'Mekân' };
   const COL = ['var(--g)', 'var(--o)', 'var(--y)'];
-  const stars = (v) => { const k = Math.min(5, Math.max(0, Math.round(v))); return '★'.repeat(k) + '☆'.repeat(5 - k); };
 
   document.querySelectorAll('.eye').forEach((b) => b.addEventListener('click', () => {
     const inp = b.parentNode.querySelector('input'), show = inp.type === 'password';
@@ -205,6 +217,30 @@
     say('Kullanıcı adı, e-posta ya da şifre hatalı.', 'err');
   });
 
+  const PNAME = { apple: 'Apple', google: 'Google' };
+  document.querySelectorAll('.social button').forEach((b) => b.addEventListener('click', async () => {
+    say('');
+    sessionStorage.setItem('hs_oauth', b.dataset.p);
+    const { error } = await sb.auth.signInWithOAuth({ provider: b.dataset.p, options: { redirectTo: location.origin + '/hesap/' } });
+    if (error) { sessionStorage.removeItem('hs_oauth'); say(PNAME[b.dataset.p] + ' ile giriş başlatılamadı.', 'err'); }
+  }));
+
+  // Apple/Google ile girişte hesap yoksa Supabase yeni hesap açar. Web'den hesap açılmasın: az önce açılmış, boş bir hesapsa silinir.
+  async function rejectNewSocial(provider) {
+    const { data: { user } } = await sb.auth.getUser();
+    if (!user) return false;
+    const fresh = Math.abs(Date.parse(user.last_sign_in_at || 0) - Date.parse(user.created_at || 0)) < 20000;
+    if (!fresh) return false;
+    const prof = await sb.from('profiles').select('username').eq('id', user.id).maybeSingle();
+    const auto = prof.data && /^user[0-9a-f]{8}$/.test(prof.data.username || '');
+    const { count } = await sb.from('entries').select('*', { count: 'exact', head: true }).eq('user_id', user.id);
+    if (!auto || count) return false;
+    await sb.rpc('delete_my_account');
+    await sb.auth.signOut({ scope: 'local' });
+    say('Bu ' + (PNAME[provider] || '') + ' hesabıyla açılmış bir Hobby Shelf hesabı yok. Önce uygulamayı indirip hesap oluştur.', 'err');
+    return true;
+  }
+
   async function countOf(table, col, uid) {
     const { count, error } = await sb.from(table).select('*', { count: 'exact', head: true }).eq(col, uid);
     return error ? null : count;
@@ -217,20 +253,21 @@
     const prof = await sb.from('profiles').select('username, display_name, photo_url, created_at, is_private').eq('id', uid).maybeSingle();
     const entries = [];
     for (let from = 0; ; from += 1000) {
-      const { data, error } = await sb.from('entries').select('rating, status, created_at, is_favorite, review, items(category)').eq('user_id', uid).order('created_at').range(from, from + 999);
+      const { data, error } = await sb.from('entries').select('rating, status, created_at, review, items(category)').eq('user_id', uid).order('created_at').range(from, from + 999);
       if (error) throw error;
       entries.push(...data);
       if (data.length < 1000) break;
     }
-    const [followers, following, comments, lists] = await Promise.all([
-      countOf('follows', 'followee_id', uid), countOf('follows', 'follower_id', uid), countOf('entry_comments', 'user_id', uid), countOf('lists', 'owner_id', uid)]);
-    return { email: user.email, created: user.created_at || (prof.data && prof.data.created_at), profile: prof.data || {}, entries, followers, following, comments, lists };
+    const favQ = sb.from('profile_showcase_items').select('*', { count: 'exact', head: true }).eq('profile_id', uid).eq('vitrin_key', 'personal_favorites').then((r) => (r.error ? null : r.count));
+    const [followers, following, comments, lists, favorites] = await Promise.all([
+      countOf('follows', 'followee_id', uid), countOf('follows', 'follower_id', uid), countOf('entry_comments', 'user_id', uid), countOf('lists', 'owner_id', uid), favQ]);
+    return { email: user.email, created: user.created_at || (prof.data && prof.data.created_at), profile: prof.data || {}, entries, followers, following, comments, lists, favorites };
   }
 
   function demo() {
     const cats = ['movie', 'movie', 'series', 'anime', 'game', 'book', 'album', 'movie', 'series', 'place'], st = ['done', 'done', 'done', 'in_progress', 'dropped', 'planned'];
     const entries = Array.from({ length: 214 }, (_, i) => ({ rating: i % 7 === 0 ? null : 3 + (i * 7) % 8, status: st[i % 6], created_at: new Date(Date.parse('2026-01-14') + i * 1.2e8).toISOString(), is_favorite: i % 19 === 0, review: i % 4 === 0 ? 'x' : null, items: { category: cats[i % 10] } }));
-    return { email: 'ornek@hobbyshelf.online', created: '2026-01-14T10:00:00Z', profile: { username: 'ornek', display_name: 'Ece', photo_url: null, is_private: false }, entries, followers: 48, following: 61, comments: 37, lists: 5 };
+    return { email: 'ornek@hobbyshelf.online', created: '2026-01-14T10:00:00Z', profile: { username: 'ornek', display_name: 'Ece', photo_url: null, is_private: false }, entries, followers: 48, following: 61, comments: 37, lists: 5, favorites: 12 };
   }
 
   function render(d) {
@@ -271,7 +308,8 @@
 
     const r = box('Puanların', 'var(--y)');
     if (rated.length) {
-      const av = el('div', 'avg'); av.append(el('b', '', d1(avg)), el('span', 'stars', stars(avg)), el('span', '', n0(rated.length) + ' puan')); r.append(av);
+      const av = el('div', 'avg'); const st5 = el('span', 'stars', '★★★★★'); const fill = el('i', '', '★★★★★'); fill.style.width = (Math.round(avg * 10) / 10 / 5 * 100) + '%'; st5.append(fill); st5.setAttribute('aria-label', d1(avg) + ' / 5');
+      av.append(el('b', '', d1(avg)), st5, el('span', '', n0(rated.length) + ' puan')); r.append(av);
       const buckets = Array(10).fill(0); rated.forEach((e) => { buckets[e.rating - 1]++; });
       const mx = Math.max(...buckets), h = el('div', 'hist'), lab = el('div', 'hlab');
       buckets.forEach((c, i) => { const col = el('div'); const bar = el('i'); bar.style.height = (mx ? (c / mx) * 82 : 0) + '%'; const em = el('em', '', c ? n0(c) : ''); col.title = ((i + 1) / 2).toLocaleString('tr-TR') + ' yıldız: ' + c; col.append(em, bar); h.append(col); lab.append(el('span', '', (i % 2) ? String((i + 1) / 2) : '')); });
@@ -299,7 +337,7 @@
     const o = box('Diğer', 'var(--o)');
     o.append(rows([
       ['Yorumlu kayıt', n0(E.filter((e) => e.review).length)],
-      ['Favoriler', n0(E.filter((e) => e.is_favorite).length)],
+      ['Favorilerim vitrini', d.favorites == null ? '—' : n0(d.favorites)],
       ['Kayıtlara yazdığın yorumlar', d.comments == null ? '—' : n0(d.comments)],
       ['Listeler', d.lists == null ? '—' : n0(d.lists)]]));
     root.append(o);
@@ -312,8 +350,18 @@
     $('loading').hidden = true;
   }
 
-  if (local && /[?&]demo\b/.test(location.search)) show(demo());
-  else sb.auth.getSession().then(({ data }) => { if (data.session) show(); });
+  (async () => {
+    if (local && /[?&]demo\b/.test(location.search)) return show(demo());
+    const hash = new URLSearchParams(location.hash.slice(1)), q = new URLSearchParams(location.search);
+    const oauthErr = hash.get('error_description') || q.get('error_description');
+    const provider = sessionStorage.getItem('hs_oauth'); sessionStorage.removeItem('hs_oauth');
+    const { data } = await sb.auth.getSession();
+    if (location.hash || location.search) history.replaceState(null, '', location.pathname);
+    if (oauthErr) return say((PNAME[provider] || '') + ' ile giriş yapılamadı.' + (/banned/i.test(oauthErr) ? ' Bu hesap askıya alınmış.' : ''), 'err');
+    if (!data.session) return;
+    if (provider && await rejectNewSocial(provider)) return;
+    show();
+  })();
 </script>
 </body>
 </html>
