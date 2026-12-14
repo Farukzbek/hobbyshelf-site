@@ -517,8 +517,9 @@
 
     @media (max-width: 900px) {
       .tour-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "hero" "phone" "steps"; gap: 0; }
-      .tour-phone { z-index: 5; display: flex; justify-content: center; padding: 8px 0 14px;
-                    background: linear-gradient(#000 88%, transparent); }
+      .tour-phone { z-index: 5; display: flex; justify-content: center; padding: 8px 0 14px; }
+      .tour-steps { -webkit-mask-image: linear-gradient(transparent var(--cut, 0px), #000 calc(var(--cut, 0px) + 40px));
+                    mask-image: linear-gradient(transparent var(--cut, 0px), #000 calc(var(--cut, 0px) + 40px)); }
       .tphone { margin: 0; }
       html:not(.js) .tour-phone { position: sticky; top: 74px; }
       .step { min-height: 62vh; justify-content: flex-start; padding-top: 4vh; }
@@ -1355,7 +1356,17 @@
       spacer.style.order = cs.order;
       placePin();
     }
-    addEventListener('scroll', placePin, { passive: true });
+    /* Telefonda yazılar sabit telefonun arkasına girince görünmesin (arka planı kapatmadan) */
+    const tourSteps = document.querySelector('.tour-steps');
+    let cutTick = false;
+    const cutSteps = () => {
+      cutTick = false;
+      if (!narrow.matches) { tourSteps.style.removeProperty('--cut'); return; }
+      const cut = Math.max(0, tphone.getBoundingClientRect().bottom - tourSteps.getBoundingClientRect().top);
+      tourSteps.style.setProperty('--cut', `${Math.round(cut)}px`);
+    };
+    addEventListener('scroll', () => { placePin(); if (!cutTick) { cutTick = true; requestAnimationFrame(cutSteps); } }, { passive: true });
+    addEventListener('resize', () => requestAnimationFrame(cutSteps));
     addEventListener('resize', fitTour); fitTour();
     narrow.addEventListener('change', () => { fitW = 0; fitTour(); });
     document.querySelectorAll('.mlike').forEach((b) => b.addEventListener('click', () => {
