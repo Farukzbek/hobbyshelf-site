@@ -1339,9 +1339,10 @@
       pinState = st;
       if (st === 'a') { unpin(P); spacer.remove(); return; }
       if (!spacer.isConnected) P.before(spacer);
-      Object.assign(P.style, st === 'b'
-        ? { position: 'fixed', top: `${T}px`, left: `${pin.left}px`, width: `${pin.w}px`, margin: '0' }
-        : { position: 'absolute', top: `${g.height - pin.endPad - pin.h - pin.cbTop}px`, left: `${pin.cbLeft}px`, width: `${pin.w}px`, margin: '0' });
+      if (st === 'b') { Object.assign(P.style, { position: 'fixed', top: `${T}px`, left: `${pin.left}px`, width: `${pin.w}px`, margin: '0' }); return; }
+      /* Sonda telefonu kendi alanına göre yerleştir (ızgarada alan, kapsayıcının tamamı değil) */
+      const a = spacer.getBoundingClientRect();
+      Object.assign(P.style, { position: 'absolute', top: `${g.bottom - pin.endPad - pin.h - a.top}px`, left: `${pin.left - a.left}px`, width: `${pin.w}px`, margin: '0' });
     };
     function measurePin() {
       if (P) unpin(P);
@@ -1354,6 +1355,7 @@
       pin = { T: narrow.matches ? 74 : 90, top: r.top - g.top, h: r.height, w: r.width, left: r.left, endPad: mb, cbTop: c.top - g.top, cbLeft: r.left - c.left };
       spacer.style.height = `${r.height + mt + mb}px`;
       spacer.style.order = cs.order;
+      spacer.style.gridArea = narrow.matches ? 'phone' : '';
       placePin();
     }
     /* Telefonda yazılar sabit telefonun arkasına girince görünmesin (arka planı kapatmadan) */
