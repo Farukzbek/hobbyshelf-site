@@ -489,13 +489,11 @@
     .rev::after { content: "”"; position: absolute; right: 22px; top: 6px; font-family: Georgia, serif; font-size: 90px; line-height: 1; color: #1d1d21; pointer-events: none; }
 
     footer { border-top: 1px solid #17171a; padding: 28px 0 44px; font-family: var(--ui); }
-    footer .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px; }
-    footer .wrap::after { content: ""; flex-basis: 100%; }
+    footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
     footer a { color: var(--muted); text-decoration: none; font-size: 15px; }
     footer a:hover { color: var(--text); }
-    footer .mail { order: 2; margin-left: auto; color: var(--text); }
-    footer small { order: 1; color: var(--text); font-size: 15px; }
-    .tri { display: inline-block; } .tri::after { content: ""; display: block; height: 3px; margin-top: 7px; background: linear-gradient(90deg, var(--green) 0 31%, transparent 31% 34.5%, var(--orange) 34.5% 65.5%, transparent 65.5% 69%, var(--yellow) 69% 100%); }
+    footer .mail { margin-left: auto; }
+    footer small { width: 100%; color: #5d5d63; font-size: 13px; }
 
     @media (prefers-reduced-motion: no-preference) {
       .top .mark img:not(.h) { animation: pop .6s .2s cubic-bezier(.34, 1.56, .64, 1) both; }
@@ -537,6 +535,9 @@
       .float { display: none; }
       .lane .cover { width: 96px; height: 138px; } .lane.sq .cover { height: 96px; }
     }
+
+    /* Arka plan çizgileri */
+    #bgfx { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none; }
 
     /* Hakkında */
     .manifesto { margin-top: 44px; max-width: 22em; font-size: clamp(28px, 3.6vw, 46px); font-weight: 800; line-height: 1.22; letter-spacing: -.02em; text-wrap: pretty; }
@@ -654,6 +655,7 @@
   </style>
 </head>
 <body>
+  <canvas id="bgfx" aria-hidden="true"></canvas>
   <div class="top-shell" id="top-shell">
   <header class="wrap top">
     <a class="brand" href="/">
@@ -1053,8 +1055,8 @@
       <a href="/kvkk/">KVKK</a>
       <a href="/kosullar/">Koşullar</a>
       <a href="/destek/">Destek</a>
-      <a class="mail tri" href="mailto:destek@hobbyshelf.online">destek@hobbyshelf.online</a>
-      <small><span class="tri">© Baran Gedikli &amp; Faruk Özbek 2026</span></small>
+      <a class="mail" href="mailto:destek@hobbyshelf.online">destek@hobbyshelf.online</a>
+      <small>© 2026 Mate Studios</small>
     </div>
   </footer>
 
@@ -1234,6 +1236,64 @@
       if (key === 'bildirim') newNote();
     };
     show('akis');
+    /* Arka plan: logo renklerinde yavaşça akan çizgiler */
+    (() => {
+      const cv = document.getElementById('bgfx');
+      const ctx = cv.getContext('2d');
+      if (!ctx) return;
+      const COLORS = ['138,190,112', '238,124,78', '248,196,98'];
+      const BANDS = [
+        { c: 0, y: .22, amp: .07, f: 1.3, sp: .07, ph: 0, tilt: .10 },
+        { c: 1, y: .55, amp: .09, f: 1.0, sp: .05, ph: 2.1, tilt: -.08 },
+        { c: 2, y: .84, amp: .06, f: 1.6, sp: .06, ph: 4.2, tilt: .06 },
+      ];
+      const LINES = 7;
+      let W = 0, H = 0, dpr = 1, lastW = -1, lastH = -1;
+      const size = () => {
+        const w = innerWidth, h = Math.max(innerHeight, document.documentElement.clientHeight);
+        if (w === lastW && Math.abs(h - lastH) < 160) return;
+        lastW = w; lastH = h;
+        dpr = Math.min(devicePixelRatio || 1, 1.5);
+        W = Math.round(cv.clientWidth * dpr); H = Math.round(cv.clientHeight * dpr);
+        cv.width = W; cv.height = H;
+      };
+      const draw = (t) => {
+        ctx.clearRect(0, 0, W, H);
+        const span = H * 1.3, sc = scrollY * dpr * .05;
+        const fw = Math.max(.45, Math.min(1, W / dpr / 1200)), A = Math.min(H, W * .9);
+        const step = Math.max(12, W / 48);
+        ctx.lineWidth = 1.3 * dpr;
+        for (const b of BANDS) {
+          for (let i = 0; i < LINES; i++) {
+            const k = i - (LINES - 1) / 2;
+            ctx.strokeStyle = `rgba(${COLORS[b.c]},${(.42 - Math.abs(k) * .09).toFixed(3)})`;
+            const base = ((b.y * H - sc * (b.c === 1 ? .7 : 1)) % span + span) % span - H * .15;
+            ctx.beginPath();
+            for (let x = -step; x <= W + step; x += step) {
+              const u = x / W;
+              const y = (base + (u - .5) * b.tilt * H)
+                + Math.sin(u * Math.PI * 2 * b.f * fw + t * b.sp + b.ph + k * .12) * b.amp * A
+                + Math.sin(u * Math.PI * 2 * b.f * fw * 2.3 - t * b.sp * 1.7 + b.ph) * b.amp * .35 * A
+                + k * 11 * dpr * (1 + .4 * Math.sin(t * .3 + u * 4 + b.ph));
+              x <= -step ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          }
+        }
+      };
+      size();
+      addEventListener('resize', size);
+      if (reduced) { draw(0); addEventListener('resize', () => draw(0)); return; }
+      let last = 0, t0 = performance.now();
+      const loop = (now) => {
+        requestAnimationFrame(loop);
+        if (document.hidden || now - last < 33) return;
+        last = now;
+        draw((now - t0) / 1000);
+      };
+      requestAnimationFrame(loop);
+    })();
+
     const manifesto = document.getElementById('manifesto');
     if (manifesto && !reduced) {
       const words = manifesto.textContent.trim().split(/\s+/);
@@ -1673,21 +1733,5 @@
 
   })();
   </script>
-<script>
-  // Mail uygulaması olmayan bilgisayarlarda (çoğu Windows) mailto hiçbir şey yapmaz; adresi de kopyala.
-  document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
-    var label = a.textContent, timer;
-    a.addEventListener('click', function () {
-      if (!navigator.clipboard) return;
-      navigator.clipboard.writeText(a.getAttribute('href').slice(7)).then(function () {
-        clearTimeout(timer);
-        a.style.minWidth = a.getBoundingClientRect().width + 'px';
-        a.style.textAlign = 'center';
-        a.textContent = 'Adres kopyalandı';
-        timer = setTimeout(function () { a.textContent = label; }, 2000);
-      });
-    });
-  });
-</script>
 </body>
 </html>
