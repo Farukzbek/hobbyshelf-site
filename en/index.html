@@ -490,14 +490,14 @@
       <div class="wrap">
         <h2 class="reveal">Eight hobbies, one profile.</h2>
         <ul class="catlist" id="catlist">
-          <li style="--c:var(--g)"><span class="word">Movies</span><span class="fan" aria-hidden="true"><img src="/img/interstellar.webp" alt="" loading="lazy" /><img src="/img/inception.webp" alt="" loading="lazy" /><img src="/img/joker.webp" alt="" loading="lazy" /></span></li>
-          <li style="--c:var(--o)"><span class="word">TV</span><span class="fan" aria-hidden="true"><img src="/img/game-of-thrones.webp" alt="" loading="lazy" /><img src="/img/breaking-bad.webp" alt="" loading="lazy" /><img src="/img/stranger-things.webp" alt="" loading="lazy" /></span></li>
-          <li style="--c:var(--y)"><span class="word">Anime</span><span class="fan" aria-hidden="true"><img src="/img/demon-slayer.webp" alt="" loading="lazy" /><img src="/img/aot.webp" alt="" loading="lazy" /><img src="/img/jjk.webp" alt="" loading="lazy" /></span></li>
-          <li style="--c:var(--g)"><span class="word">Manga</span><span class="fan" aria-hidden="true"><img src="/img/solo-leveling.webp" alt="" loading="lazy" /><img src="/img/chainsaw.webp" alt="" loading="lazy" /><img src="/img/jjk-manga.webp" alt="" loading="lazy" /></span></li>
-          <li style="--c:var(--o)"><span class="word">Books</span><span class="fan" aria-hidden="true"><img src="/img/kucuk-prens.webp" alt="" loading="lazy" /><img src="/img/seker-portakali.webp" alt="" loading="lazy" /><img src="/img/1984.webp" alt="" loading="lazy" /></span></li>
-          <li style="--c:var(--y)"><span class="word">Games</span><span class="fan" aria-hidden="true"><img src="/img/valorant.webp" alt="" loading="lazy" /><img src="/img/gta-v.webp" alt="" loading="lazy" /><img src="/img/spider-man-2.webp" alt="" loading="lazy" /></span></li>
-          <li style="--c:var(--g)"><span class="word">Music</span><span class="fan" aria-hidden="true"><img class="sq" src="/img/thriller.webp" alt="" loading="lazy" /><img class="sq" src="/img/back-to-black.webp" alt="" loading="lazy" /><img class="sq" src="/img/ram.webp" alt="" loading="lazy" /></span></li>
-          <li style="--c:var(--o)"><span class="word">Places</span><span class="fan" aria-hidden="true"><img class="sq" src="/img/map-2.webp" alt="" loading="lazy" /><img class="sq" src="/img/map-1.webp" alt="" loading="lazy" /><img class="sq" src="/img/map-3.webp" alt="" loading="lazy" /></span></li>
+          <li style="--c:var(--g)"><span class="word">Movies</span><span class="fan" aria-hidden="true"><img data-src="/img/m/interstellar.webp" alt="" /><img data-src="/img/m/inception.webp" alt="" /><img data-src="/img/m/joker.webp" alt="" /></span></li>
+          <li style="--c:var(--o)"><span class="word">TV</span><span class="fan" aria-hidden="true"><img data-src="/img/m/game-of-thrones.webp" alt="" /><img data-src="/img/m/breaking-bad.webp" alt="" /><img data-src="/img/m/stranger-things.webp" alt="" /></span></li>
+          <li style="--c:var(--y)"><span class="word">Anime</span><span class="fan" aria-hidden="true"><img data-src="/img/m/demon-slayer.webp" alt="" /><img data-src="/img/m/aot.webp" alt="" /><img data-src="/img/m/jjk.webp" alt="" /></span></li>
+          <li style="--c:var(--g)"><span class="word">Manga</span><span class="fan" aria-hidden="true"><img data-src="/img/m/solo-leveling.webp" alt="" /><img data-src="/img/m/chainsaw.webp" alt="" /><img data-src="/img/m/jjk-manga.webp" alt="" /></span></li>
+          <li style="--c:var(--o)"><span class="word">Books</span><span class="fan" aria-hidden="true"><img data-src="/img/m/kucuk-prens.webp" alt="" /><img data-src="/img/m/seker-portakali.webp" alt="" /><img data-src="/img/m/1984.webp" alt="" /></span></li>
+          <li style="--c:var(--y)"><span class="word">Games</span><span class="fan" aria-hidden="true"><img data-src="/img/m/valorant.webp" alt="" /><img data-src="/img/m/gta-v.webp" alt="" /><img data-src="/img/m/spider-man-2.webp" alt="" /></span></li>
+          <li style="--c:var(--g)"><span class="word">Music</span><span class="fan" aria-hidden="true"><img class="sq" data-src="/img/m/thriller.webp" alt="" /><img class="sq" data-src="/img/m/back-to-black.webp" alt="" /><img class="sq" data-src="/img/m/ram.webp" alt="" /></span></li>
+          <li style="--c:var(--o)"><span class="word">Places</span><span class="fan" aria-hidden="true"><img class="sq" data-src="/img/m/map-2.webp" alt="" /><img class="sq" data-src="/img/m/map-1.webp" alt="" /><img class="sq" data-src="/img/m/map-3.webp" alt="" /></span></li>
         </ul>
       </div>
     </section>
@@ -1035,6 +1035,11 @@
       }), { threshold: .6 });
       counters.forEach((el) => countIO.observe(el));
     }
+
+    /* Kategori yelpazelerinin kapakları bölüme yaklaşınca iner (açılışta ağı meşgul etmesin) */
+    const catlist = document.getElementById('catlist');
+    const loadFans = () => catlist.querySelectorAll('img[data-src]').forEach((i) => { i.src = i.dataset.src; i.removeAttribute('data-src'); });
+    if ('IntersectionObserver' in window) { const fanIO = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { fanIO.disconnect(); loadFans(); } }, { rootMargin: '150px 0px' }); fanIO.observe(catlist); } else loadFans();
 
     /* Kayıt kartı: yarım yıldızla puan, durum, spoiler, beğeni */
     const fg = document.getElementById('stars-fg'), score = document.getElementById('score'), hit = document.getElementById('stars-hit');
