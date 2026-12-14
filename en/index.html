@@ -197,6 +197,7 @@
     .feed .head .flag { margin-left: auto; align-self: flex-start; }
     .feed .body { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 16px; margin-top: 16px; }
     .feed .cover { width: 100px; height: 145px; }
+    @media (min-width: 901px) { .feed .body { min-height: 164px; } } /* durum değişince kart zıplamasın */
     .feed h3 { font-size: 20px; font-weight: 800; line-height: 1.2; }
     .feed .m { color: var(--muted); font-size: 14px; margin-top: 2px; }
     .rating { display: flex; align-items: center; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
@@ -214,6 +215,9 @@
     .review .tag { position: absolute; left: 50%; top: 50%; translate: -50% -50%; font-size: 11px; font-weight: 900; letter-spacing: .12em;
                    background: var(--text); color: #000; padding: 4px 10px; border-radius: 999px; transition: opacity .3s; }
     .review:not(.hidden) .tag { opacity: 0; }
+    .review:disabled { cursor: default; color: inherit; }
+    .review.snap .txt, .review.snap .tag { transition: none; }
+    .feed [hidden] { display: none; }
     .actions { display: flex; gap: 22px; margin-top: 16px; color: var(--muted); }
     .actions button { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 15px; }
     .actions svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; transition: fill .2s, stroke .2s, scale .2s; }
@@ -418,8 +422,20 @@
     .srow { display: flex; gap: 10px; overflow: hidden; }
     .srow .cover { width: 104px; height: 150px; flex: none; }
     .ktiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .ktile { position: relative; height: 62px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); display: flex; align-items: center; padding: 0 10px; }
-    .ktile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(10px) brightness(.85); scale: 1.4; }
+    /* Sana Özel: uygulamadaki Recommendations.tsx kartı (kapak, neden önerildiği, başlık, tür · yıl, puan) */
+    .recs { display: flex; gap: 10px; margin: 0 -20px; padding: 0 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; scrollbar-width: none; }
+    .recs::-webkit-scrollbar { display: none; }
+    .rec { position: relative; flex: none; width: 326px; display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 16px; border: 2px solid var(--card-alt); background: var(--card); overflow: hidden; scroll-snap-align: start; }
+    .rec .rbg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(16px) brightness(.5); scale: 1.3; }
+    .rec .rcov { position: relative; flex: none; width: 66px; height: 96px; border-radius: 9px; overflow: hidden; }
+    .rec .rcov img { width: 100%; height: 100%; object-fit: cover; }
+    .rec .rtx { position: relative; min-width: 0; display: grid; gap: 5px; color: rgba(255, 255, 255, .72); }
+    .rec small { font-size: 11px; font-weight: 700; line-height: 14px; }
+    .rec b { font-size: 16px; font-weight: 800; line-height: 20px; color: #fff; }
+    .rec span { font-size: 12px; font-weight: 600; line-height: 16px; }
+    .rec i { margin: 0 3px 0 8px; color: var(--star); font-style: normal; }
+    .ktile { position: relative; height: 58px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); display: flex; align-items: center; padding: 0 10px; }
+    .ktile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(3px) brightness(.9); scale: 1.12; }
     .ktile span { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 10px; background: rgba(20, 20, 22, .78); font-weight: 800; font-size: 14px; }
     .ktile svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
     .nrow { position: relative; display: flex; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid #17171a; }
@@ -463,7 +479,8 @@
 
     /* Canlı sayaç */
     .counter { display: none; margin: 84px auto 40px; text-align: center; }
-    .counter.ready { display: flex; flex-direction: column; align-items: center; }
+    .counter.ready, .counter.wait { display: flex; flex-direction: column; align-items: center; }
+    .counter.wait { visibility: hidden; }
     .odo { display: inline-flex; font-weight: 900; font-size: clamp(54px, 9vw, 120px); line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums;
            color: var(--text); }
     .odo .sep { color: var(--orange); }
@@ -494,12 +511,17 @@
     .rev small { display: block; margin-top: 14px; color: var(--muted); font-size: 14px; }
     .rev::after { content: "”"; position: absolute; right: 22px; top: 6px; font-family: Georgia, serif; font-size: 90px; line-height: 1; color: #1d1d21; pointer-events: none; }
 
-    footer { border-top: 1px solid #17171a; padding: 28px 0 44px; font-family: var(--ui); }
-    footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+    /* Alt bilgi: gizlilik, KVKK, koşullar ve destek sayfalarıyla aynı (HobbyShelf: scripts/build-legal-pages.mjs) */
+    footer { border-top: 1px solid #17171a; padding: 28px 0 44px; font-family: var(--ui); line-height: 1.65; }
+    footer .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px; }
+    footer .wrap::after { content: ""; flex-basis: 100%; }
     footer a { color: var(--muted); text-decoration: none; font-size: 15px; }
     footer a:hover { color: var(--text); }
-    footer .mail { margin-left: auto; }
-    footer small { width: 100%; color: #5d5d63; font-size: 13px; }
+    footer .mail { order: 2; margin-left: auto; color: var(--text); }
+    footer small { order: 1; color: var(--text); font-size: 15px; }
+    .tri { display: inline-block; }
+    .tri::after { content: ""; display: block; height: 3px; margin-top: 7px; background: linear-gradient(90deg, #7f936e 0 31%, transparent 31% 34.5%, #dd7a50 34.5% 65.5%, transparent 65.5% 69%, #f4bd6a 69% 100%); }
+    @media (max-width: 760px) { footer .mail { margin-left: 0; } }
 
     @media (prefers-reduced-motion: no-preference) {
       .top .mark img:not(.h) { animation: pop .6s .2s cubic-bezier(.34, 1.56, .64, 1) both; }
@@ -530,14 +552,30 @@
       .split { grid-template-columns: minmax(0, 1fr); }
       .feed { justify-self: stretch; max-width: none; }
       .vitrins { grid-template-columns: minmax(0, 1fr); }
-      footer .mail { margin-left: 0; }
     }
     @media (max-width: 480px) {
       .counts { gap: 12px; }
       .feed { padding: 16px; }
       .feed .body { grid-template-columns: 84px minmax(0, 1fr); gap: 14px; }
       .feed .cover { width: 84px; height: 122px; }
-      .vitrin { padding: 4px 16px 20px; }
+      /* Vitrin kartları telefonda daha ince: küçük kapaklar, dar boşluklar */
+      .vitrins { gap: 12px; margin-top: 32px; }
+      .vitrin { padding: 0 14px 14px; border-radius: 20px; border-color: #18181b; }
+      .vitrin .vt { margin: 12px 0 8px; } .vitrin .vt b { font-size: 16px; font-weight: 700; } .vitrin .vt small, .vitrin .vt .see { font-size: 13px; }
+      .vitrin .stats { gap: 8px; }
+      .vitrin .stat { flex: 1; width: auto; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; }
+      .vitrin .stat .tile { width: 100%; height: 72px; border-radius: 11px; }
+      .vitrin .stat .tile b { font-size: 18px; bottom: 5px; }
+      .vitrin .stat span { margin-top: 5px; font-size: 12px; } .vitrin .stat small { font-size: 11px; }
+      .vitrin .pair .avs > * { width: 32px; height: 32px; font-size: 13px; } .vitrin .pair .avs > * + * { margin-left: -9px; }
+      .vitrin .pair b { font-size: 14px; } .vitrin .pair .n b { font-size: 15px; } .vitrin .pair .n small { font-size: 11px; }
+      .vitrin .mini { margin: 10px 0 0; }
+      .vitrin .mini .cover { flex: 1; width: auto; height: 58px; border-radius: 10px; }
+      .vitrin .mapbox { border-radius: 12px; }
+      .vitrin .mapstats { padding: 6px 0; } .vitrin .mapstats b { font-size: 15px; } .vitrin .mapstats small { font-size: 11.5px; }
+      .vitrin .lrow { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .vitrin .lrow .cover { aspect-ratio: 3 / 2; border-radius: 10px; }
+      .vitrin .lrow b { margin-top: 5px; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .vitrin .lrow small { display: block; font-size: 11.5px; line-height: 1.3; }
       .float { display: none; }
       .lane .cover { width: 96px; height: 138px; } .lane.sq .cover { height: 96px; }
     }
@@ -618,6 +656,7 @@
     .slot.filled { border-color: transparent; }
     .slot img { width: 100%; height: 100%; object-fit: cover; }
     .ms-obs { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; align-items: center; }
+    .ms-lbl { display: none; }
     .ms-obs h4 { font-size: 15px; line-height: 1.3; }
     .ms-obs .st { margin-top: 4px; color: var(--star); font-size: 15px; letter-spacing: 2px; }
     .ms-favs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
@@ -665,13 +704,27 @@
 
     @media (max-width: 900px) {
       .try { grid-template-columns: minmax(0, 1fr); }
-      .picks { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -24px; padding: 4px 24px 8px; scrollbar-width: none; }
+      .picks { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -24px; padding: 4px 24px 8px; scroll-padding: 0 24px; scrollbar-width: none; }
       .picks::-webkit-scrollbar { display: none; }
       .pick { flex: none; width: 122px; padding: 8px 8px 10px; scroll-snap-align: start; }
       .pick > b { font-size: 13px; }
       .pstars button { height: 26px; font-size: 18px; }
-      .try { margin-top: 28px; gap: 18px; }
-      .myshelf { position: static; }
+      .try { margin-top: 24px; gap: 12px; }
+      /* Telefonda raf üstte ve tek sıra: içeriklere puan verirken dolduğu aynı ekranda görünür */
+      .myshelf { order: -1; position: static; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 8px; align-items: center; padding: 14px; border-radius: 20px; }
+      .ms-head, .ms-counts { grid-row: 1; grid-column: 1 / -1; }
+      .ms-head { gap: 9px; }
+      .ms-head .av { width: 34px; height: 34px; font-size: 14px; }
+      .ms-head b { font-size: 15px; } .ms-head small { display: block; font-size: 12px; line-height: 1.2; }
+      .ms-counts { display: flex; gap: 12px; margin: 0; justify-self: end; line-height: 1.2; }
+      .ms-counts b { font-size: 16px; } .ms-counts small { display: block; font-size: 10.5px; }
+      .myshelf .vt { display: none; }
+      .ms-obs, .ms-favs { display: contents; }
+      .myshelf .slot { grid-row: 3; margin-top: 8px; border-radius: 9px; max-height: 120px; }
+      .ms-obs > div:last-child { grid-row: 2; grid-column: 1 / -1; margin-top: 12px; }
+      .ms-lbl { display: block; font-size: 13px; font-weight: 700; line-height: 1.4; }
+      .ms-obs h4, .ms-obs .st { display: none; }
+      .ms-cta { grid-column: 1 / -1; margin-top: 10px; padding: 9px 14px; border-radius: 12px; font-size: 14px; }
     }
     .brand { white-space: nowrap; }
     @media (max-width: 480px) {
@@ -832,9 +885,11 @@
                   <div class="vt"><b>My Weekly Recap</b></div>
                   <div class="summary"><img loading="lazy" decoding="async" src="/img/icon-180.png" alt="" /></div>
                   <div class="vt"><b>For You</b><span class="see">See All</span></div>
-                  <div class="srow"><div class="cover"><img loading="lazy" decoding="async" src="/img/solo-leveling.webp" alt="" /></div><div class="cover"><img loading="lazy" decoding="async" src="/img/one-piece.webp" alt="" /></div><div class="cover"><img loading="lazy" decoding="async" src="/img/game-of-thrones.webp" alt="" /></div><div class="cover"><img loading="lazy" decoding="async" src="/img/jjk-manga.webp" alt="" /></div></div>
+                  <div class="recs"><div class="rec"><img class="rbg" loading="lazy" decoding="async" src="/img/solo-leveling.webp" alt="" /><div class="rcov"><img loading="lazy" decoding="async" src="/img/solo-leveling.webp" alt="" /></div><div class="rtx"><small>Because you like Manga</small><b>Solo Leveling</b><span>Manga · 2018<i>★</i>4.6</span></div></div><div class="rec"><img class="rbg" loading="lazy" decoding="async" src="/img/game-of-thrones.webp" alt="" /><div class="rcov"><img loading="lazy" decoding="async" src="/img/game-of-thrones.webp" alt="" /></div><div class="rtx"><small>Community favorite</small><b>Game of Thrones</b><span>TV Show · 2011<i>★</i>4.7</span></div></div><div class="rec"><img class="rbg" loading="lazy" decoding="async" src="/img/jjk.webp" alt="" /><div class="rcov"><img loading="lazy" decoding="async" src="/img/jjk.webp" alt="" /></div><div class="rtx"><small>Because you like Anime</small><b>Jujutsu Kaisen</b><span>Anime · 2020<i>★</i>4.5</span></div></div></div>
                   <div class="vt"><b>Explore by Category</b></div>
-                  <div class="ktiles"><div class="ktile"><img loading="lazy" decoding="async" src="/img/interstellar.webp" alt="" /><span><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M7.5 5v14M16.5 5v14M3.5 9.5h4M3.5 14.5h4M16.5 9.5h4M16.5 14.5h4"/></svg>Movies</span></div><div class="ktile"><img loading="lazy" decoding="async" src="/img/stranger-things.webp" alt="" /><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 20h8"/></svg>TV Shows</span></div><div class="ktile"><img loading="lazy" decoding="async" src="/img/seker-portakali.webp" alt="" /><span><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5ZM12 6.5v13"/></svg>Books</span></div><div class="ktile"><img loading="lazy" decoding="async" src="/img/demon-slayer.webp" alt="" /><span><svg viewBox="0 0 24 24"><path d="M12 3.5 13.8 9l5.7 1.5-5.7 1.6L12 17.5l-1.8-5.4L4.5 10.5 10.2 9ZM18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8Z"/></svg>Anime & Manga</span></div><div class="ktile"><img loading="lazy" decoding="async" src="/img/valorant.webp" alt="" /><span><svg viewBox="0 0 24 24"><path d="M7 7h10a4.5 4.5 0 0 1 4.4 5.4l-.7 3.6a2 2 0 0 1-3.5.9L15.5 15h-7l-1.7 1.9a2 2 0 0 1-3.5-.9l-.7-3.6A4.5 4.5 0 0 1 7 7ZM8 10v3M6.5 11.5h3"/></svg>Games</span></div><div class="ktile"><img loading="lazy" decoding="async" src="/img/back-to-black.webp" alt="" /><span><svg viewBox="0 0 24 24"><path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>Music</span></div></div>
+                  <div class="ktiles"><div class="ktile"><img loading="lazy" decoding="async" src="/img/interstellar.webp" alt="" /><span><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M7.5 5v14M16.5 5v14M3.5 9.5h4M3.5 14.5h4M16.5 9.5h4M16.5 14.5h4"/></svg>Movies</span></div><div class="ktile"><img loading="lazy" decoding="async" src="/img/stranger-things.webp" alt="" /><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 20h8"/></svg>TV Shows</span></div><div class="ktile"><img loading="lazy" decoding="async" src="/img/seker-portakali.webp" alt="" /><span><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5ZM12 6.5v13"/></svg>Books</span></div><div class="ktile"><img loading="lazy" decoding="async" src="/img/back-to-black.webp" alt="" /><span><svg viewBox="0 0 24 24"><path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>Music</span></div><div class="ktile"><img loading="lazy" decoding="async" src="/img/valorant.webp" alt="" /><span><svg viewBox="0 0 24 24"><path d="M7 7h10a4.5 4.5 0 0 1 4.4 5.4l-.7 3.6a2 2 0 0 1-3.5.9L15.5 15h-7l-1.7 1.9a2 2 0 0 1-3.5-.9l-.7-3.6A4.5 4.5 0 0 1 7 7ZM8 10v3M6.5 11.5h3"/></svg>Games</span></div><div class="ktile"><img loading="lazy" decoding="async" src="/img/demon-slayer.webp" alt="" /><span><svg viewBox="0 0 24 24"><path d="M12 3.5 13.8 9l5.7 1.5-5.7 1.6L12 17.5l-1.8-5.4L4.5 10.5 10.2 9ZM18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8Z"/></svg>Anime & Manga</span></div></div>
+                  <div class="vt"><b>Movies</b><span class="see">See All</span></div>
+                  <div class="srow"><div class="cover"><img loading="lazy" decoding="async" src="/img/interstellar.webp" alt="" /></div><div class="cover"><img loading="lazy" decoding="async" src="/img/inception.webp" alt="" /></div><div class="cover"><img loading="lazy" decoding="async" src="/img/joker.webp" alt="" /></div><div class="cover"><img loading="lazy" decoding="async" src="/img/matrix.webp" alt="" /></div></div>
                 </div></div>
                 <div class="tview" data-view="bildirim"><div class="scroller">
                   <div class="thead"><b>Notifications</b></div>
@@ -988,7 +1043,7 @@
               <div><b id="ms-cat">0</b><small>Categories</small></div>
             </div>
             <div class="vt"><b>Current Obsession</b></div>
-            <div class="ms-obs"><div class="slot" id="ms-obs"></div><div><h4 id="ms-obs-t"></h4><div class="st" id="ms-obs-s"></div></div></div>
+            <div class="ms-obs"><div class="slot" id="ms-obs"></div><div><small class="ms-lbl">Favorites</small><h4 id="ms-obs-t"></h4><div class="st" id="ms-obs-s"></div></div></div>
             <div class="vt"><b>Favorites</b></div>
             <div class="ms-favs" id="ms-favs"><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div></div>
             <a class="ms-cta" id="ms-cta" href="/indir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.3 0 1.7-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.6-1-2.6-4ZM13.9 5c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4Z"/></svg><span>Build the real one in the app</span></a>
@@ -1070,8 +1125,8 @@
       <a href="/kvkk/">KVKK</a>
       <a href="/kosullar/">Terms</a>
       <a href="/destek/">Support</a>
-      <a class="mail" href="mailto:destek@hobbyshelf.online">destek@hobbyshelf.online</a>
-      <small>© 2026 Mate Studios</small>
+      <a class="mail tri" href="mailto:destek@hobbyshelf.online">destek@hobbyshelf.online</a>
+      <small><span class="tri">© Baran Gedikli &amp; Faruk Özbek 2026</span></small>
     </div>
   </footer>
 
@@ -1093,6 +1148,8 @@
       rec: 'entries',
       star: (k) => `${k} star${k > 1 ? 's' : ''}`,
       rateOf: (t) => `Rate ${t}`,
+      noteDoing: 'About halfway through the story. I keep meaning to do the main mission and end up in side quests, swinging around the city is just too fun.',
+      noteDrop: 'Played for a few hours but it never pulled me in. The missions started to feel the same after a while, so I stopped.',
       findShort: 'Usernames are at least 3 characters.',
       findNone: 'No profile with this username.',
     };
@@ -1503,11 +1560,18 @@
       if (!d.day || !d.recent) { activity.hidden = true; return; }
       activity.hidden = false;
       const day = Object.entries(d.day).sort((a, b) => b[1] - a[1]).slice(0, 6);
-      daychips.innerHTML = day.length ? `<span class="lbl">${TX.day}</span>` + day.map(([c, n]) => `<span class="dchip">${ico(c)}<span>${TX.chip(n.toLocaleString(TX.loc), c)}</span></span>`).join('') : '';
+      daychips.innerHTML = chipsOf(day);
       events = d.recent;
       if (!events.length) return;
       if (diff > 0 || !tickTimer) { evi = 1; tickTo(events[0], diff > 0); clearInterval(tickTimer); tickTimer = setInterval(rotate, 3800); }
     };
+    /* Sayacın yeri sayfa açılırken ayrılır: veri gelince sayfa uzamasın, en alttaki kişi yukarı itilmesin */
+    const chipsOf = (day) => (day.length ? `<span class="lbl">${TX.day}</span>` + day.map(([c, n]) => `<span class="dchip">${ico(c)}<span>${TX.chip(n.toLocaleString(TX.loc), c)}</span></span>`).join('') : '');
+    const counterBelow = () => counter.getBoundingClientRect().top > innerHeight;
+    renderOdo(1000);
+    daychips.innerHTML = chipsOf([['movie', 1], ['book', 1], ['game', 1], ['album', 1], ['anime', 1], ['series', 1]]);
+    activity.hidden = false;
+    counter.classList.add('wait');
     const demo = () => ({ total: lastTotal || 12480, day: { movie: 9, album: 3, series: 2, manga: 1 }, recent: [{ c: 'movie', m: 2 }, { c: 'album', m: 14 }, { c: 'series', m: 41 }, { c: 'manga', m: 95 }] });
     const plus = document.getElementById('odo-plus');
     let busy = false;
@@ -1516,13 +1580,16 @@
       busy = true;
       const got = await load();
       busy = false;
-      if (got === -1) return;
+      if (got === -1) { if (counterBelow()) counter.classList.remove('wait'); return; }
+      if (!counter.matches('.wait, .ready') && !counterBelow()) return;
       const data = got || demo();
       const n = +data.total;
       const diff = lastTotal ? n - lastTotal : 0;
       lastTotal = n; lastData = data;
+      const first = !counter.classList.contains('ready');
+      counter.classList.remove('wait');
       counter.classList.add('ready');
-      if (!shown) return;
+      if (!shown) { if (first) renderOdo(0); renderActivity(data, 0); return; }
       renderOdo(n);
       renderActivity(data, diff);
       if (diff > 0) {
@@ -1604,6 +1671,20 @@
     });
     renderShelf(-1);
 
+    /* Mail uygulaması olmayan bilgisayarda mailto bir şey yapmaz; adresi de kopyala (yasal sayfalarla aynı) */
+    document.querySelectorAll('footer a[href^="mailto:"]').forEach((a) => {
+      const label = a.textContent; let timer;
+      a.addEventListener('click', () => {
+        if (!navigator.clipboard) return;
+        navigator.clipboard.writeText(a.getAttribute('href').slice(7)).then(() => {
+          clearTimeout(timer);
+          a.style.minWidth = a.getBoundingClientRect().width + 'px'; a.style.textAlign = 'center';
+          a.textContent = 'Address copied';
+          timer = setTimeout(() => { a.textContent = label; }, 2000);
+        }, () => {});
+      });
+    });
+
     /* SSS */
     document.querySelectorAll('.qa button').forEach((b) => b.addEventListener('click', () => {
       const qa = b.closest('.qa'), open = !qa.classList.contains('open');
@@ -1660,17 +1741,39 @@
     for (let k = 1; k <= 10; k++) {
       const b = document.createElement('button');
       b.type = 'button'; b.setAttribute('aria-label', `${k / 2} stars`);
-      b.addEventListener('click', () => setScore(k / 2));
+      b.addEventListener('click', () => { SCORE[entry] = k / 2; setScore(k / 2); });
       hit.appendChild(b);
     }
-    setScore(4.5);
+    /* Puan ve not duruma göre: oynarken puan yok, isterken puan da not da yok; spoiler yalnız bitirilende */
+    const SCORE = { done: 4.5, drop: 2 };
+    let entry = 'done';
+    setScore(SCORE.done);
     const chip = document.getElementById('entry-chip');
     document.querySelectorAll('.status button').forEach((b) => b.addEventListener('click', () => {
       document.querySelectorAll('.status button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       chip.textContent = b.textContent;
       chip.className = `chip ${b.dataset.s}`;
+      setEntry(b.dataset.s);
     }));
     const review = document.getElementById('review');
+    const reviewTxt = review.querySelector('.txt'), starsBox = document.querySelector('.feed .stars');
+    const NOTE = { done: reviewTxt.textContent, doing: TX.noteDoing, drop: TX.noteDrop }, spoilerLabel = review.getAttribute('aria-label');
+    function setEntry(s) {
+      if (s === entry) return;
+      entry = s;
+      const rateable = s in SCORE, spoiler = s === 'done';
+      starsBox.hidden = score.hidden = !rateable;
+      if (rateable) setScore(SCORE[s]);
+      review.hidden = !NOTE[s];
+      review.classList.add('snap');
+      review.classList.toggle('hidden', spoiler);
+      review.disabled = !spoiler;
+      if (spoiler) review.setAttribute('aria-label', spoilerLabel); else review.removeAttribute('aria-label');
+      reviewTxt.textContent = NOTE[s] || '';
+      void review.offsetWidth;
+      review.classList.remove('snap');
+      if (!reduced) review.animate([{ opacity: 0, translate: '0 6px' }, { opacity: 1, translate: '0 0' }], { duration: 280, easing: 'ease-out' });
+    }
     review.addEventListener('click', () => {
       const hidden = review.classList.toggle('hidden');
       review.setAttribute('aria-label', hidden ? 'Show review with spoilers' : 'Hide review again');
