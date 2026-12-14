@@ -1319,7 +1319,7 @@
       /* Telefonda adres çubuğu açılıp kapanınca boyut değişmesin */
       if (w === fitW && (h === fitH || (coarse && Math.abs(h - fitH) < 160))) return;
       fitW = w; fitH = h;
-      const z = Math.max(.3, narrow.matches ? Math.min((h * 0.5) / 874, (w - 40) / 426) : Math.min(1, (h - 120) / 874));
+      const z = Math.max(.26, narrow.matches ? Math.min((h * 0.36) / 874, (w - 40) / 426) : Math.min(1, (h - 120) / 874));
       tphone.dataset.w = `${402 * z}px`; tphone.style.height = `${874 * z}px`;
       tscreen.style.transform = `scale(${z})`;
       measurePin();
