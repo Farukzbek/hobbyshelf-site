@@ -250,7 +250,7 @@
       who.append(pp, names); head.append(who);
       if (p.bio) head.append(el('p', 'bio', p.bio));
       const counts = el('div', 'counts');
-      [[p.following, T.following], [p.followers, T.followers], [p.entries, T.entries]].forEach(([n, l]) => { const d = el('div'); d.append(el('b', '', fmt(n)), el('small', '', l)); counts.append(d); });
+      [[p.following, T.following], [p.followers, T.followers], [p.entries, T.entries]].filter(([n]) => n != null).forEach(([n, l]) => { const d = el('div'); d.append(el('b', '', fmt(n)), el('small', '', l)); counts.append(d); });
       head.append(counts);
       card.append(banner, head); root.append(card);
       if (p.favorites && p.favorites.length) { const s = el('section', 'favs'); s.append(el('h2', '', T.favs), shelf(p.favorites.slice(0, 12))); root.append(s); }

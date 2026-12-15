@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- İçerik güvenlik kuralı: yalnız bu siteden gelen betik çalışır, yalnız kendi sunucumuza bağlanılır. Sayfa içine <script> yazılırsa çalışmaz; betik sayfa.js'te. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://szrmabioqkebukbtcfld.supabase.co; form-action 'self'; base-uri 'none'" />
 <meta name="robots" content="noindex" />
 <title>Şifre Sıfırla · Hobby Shelf</title>
 <meta name="theme-color" content="#000000" />
@@ -90,8 +92,8 @@
 
 <form id="f2" hidden>
   <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="6 haneli kod" required />
-  <div class="pwbox"><input id="pw" type="password" autocomplete="new-password" minlength="6" placeholder="Yeni şifre (en az 6 karakter)" required /><button class="eye" type="button" aria-label="Şifreyi göster" aria-pressed="false"><svg class="on" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.6A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-3.1 3.9M6.6 6.6C4 8.3 2.5 12 2.5 12S6 18.5 12 18.5a9.3 9.3 0 0 0 4.9-1.4M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div>
-  <div class="pwbox"><input id="pw2" type="password" autocomplete="new-password" minlength="6" placeholder="Yeni şifre (tekrar)" required /><button class="eye" type="button" aria-label="Şifreyi göster" aria-pressed="false"><svg class="on" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.6A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-3.1 3.9M6.6 6.6C4 8.3 2.5 12 2.5 12S6 18.5 12 18.5a9.3 9.3 0 0 0 4.9-1.4M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div>
+  <div class="pwbox"><input id="pw" type="password" autocomplete="new-password" minlength="8" placeholder="Yeni şifre (en az 8 karakter)" required /><button class="eye" type="button" aria-label="Şifreyi göster" aria-pressed="false"><svg class="on" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.6A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-3.1 3.9M6.6 6.6C4 8.3 2.5 12 2.5 12S6 18.5 12 18.5a9.3 9.3 0 0 0 4.9-1.4M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div>
+  <div class="pwbox"><input id="pw2" type="password" autocomplete="new-password" minlength="8" placeholder="Yeni şifre (tekrar)" required /><button class="eye" type="button" aria-label="Şifreyi göster" aria-pressed="false"><svg class="on" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.6A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-3.1 3.9M6.6 6.6C4 8.3 2.5 12 2.5 12S6 18.5 12 18.5a9.3 9.3 0 0 0 4.9-1.4M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div>
   <button id="b2" type="submit">Şifreyi değiştir</button>
   <button class="link" type="button" id="back">Farklı e-posta kullan / yeni kod iste</button>
   <p class="msg" id="m2"></p>
@@ -112,51 +114,7 @@
     <small><span class="tri">© Baran Gedikli &amp; Faruk Özbek 2026</span></small>
   </div>
 </footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>
-  const sb = supabase.createClient('https://szrmabioqkebukbtcfld.supabase.co',
-    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN6cm1hYmlvcWtlYnVrYnRjZmxkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk4MDA5NjUsImV4cCI6MjEwNTM3Njk2NX0.JrQIVd3RzNh4epN6c53wkKU5YtiShur4OzUDaKAsjdA',
-    { auth: { persistSession: false, autoRefreshToken: false } });
-  const $ = (id) => document.getElementById(id);
-  const say = (el, text, kind) => { el.textContent = text; el.className = 'msg ' + (kind || ''); };
-  const tr = (m) => {
-    m = (m || '').toLowerCase();
-    if (m.includes('expired') || m.includes('invalid')) return 'Kod hatalı ya da süresi dolmuş. Yeni kod isteyebilirsin.';
-    if (m.includes('rate') || m.includes('seconds')) return 'Çok sık denedin, biraz bekleyip tekrar dene.';
-    if (m.includes('same') || m.includes('different')) return 'Yeni şifre eskisinden farklı olmalı.';
-    if (m.includes('weak') || m.includes('least')) return 'Şifre çok zayıf; en az 6 karakter kullan.';
-    return 'Bir sorun oluştu, tekrar dene.';
-  };
-  let email = '';
-  $('f1').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    email = $('email').value.trim();
-    $('b1').disabled = true; say($('m1'), '');
-    const { error } = await sb.auth.resetPasswordForEmail(email);
-    $('b1').disabled = false;
-    if (error) return say($('m1'), tr(error.message), 'err');
-    $('f1').hidden = true; $('f2').hidden = false; $('code').focus();
-    say($('m2'), 'Bu adrese kayıtlı bir hesap varsa kodu e-postana gönderdik.', '');
-  });
-  $('back').addEventListener('click', () => { $('f2').hidden = true; $('f1').hidden = false; $('code').value = ''; $('pw').value = ''; $('pw2').value = ''; say($('m2'), ''); });
-  document.querySelectorAll('.eye').forEach((b) => b.addEventListener('click', () => {
-    const inp = b.parentNode.querySelector('input'), show = inp.type === 'password';
-    inp.type = show ? 'text' : 'password';
-    b.setAttribute('aria-pressed', String(show)); b.setAttribute('aria-label', show ? 'Şifreyi gizle' : 'Şifreyi göster');
-  }));
-  $('pw2').addEventListener('input', () => { if ($('m2').classList.contains('err')) say($('m2'), ''); });
-  $('f2').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if ($('pw').value !== $('pw2').value) { say($('m2'), 'Şifreler aynı değil. İkisine de aynı şifreyi yaz.', 'err'); $('pw2').focus(); return; }
-    $('b2').disabled = true; say($('m2'), '');
-    const v = await sb.auth.verifyOtp({ email, token: $('code').value.trim(), type: 'recovery' });
-    if (v.error) { $('b2').disabled = false; return say($('m2'), tr(v.error.message), 'err'); }
-    const u = await sb.auth.updateUser({ password: $('pw').value });
-    await sb.auth.signOut({ scope: 'local' });
-    $('b2').disabled = false;
-    if (u.error) return say($('m2'), tr(u.error.message) + ' (Kod kullanıldı; yeni kod iste.)', 'err');
-    $('f2').hidden = true; $('done').hidden = false;
-  });
-</script>
+<script src="/js/supabase-2.45.4.js"></script>
+<script src="/sifre-sifirla/sayfa.js?v=1"></script>
 </body>
 </html>
