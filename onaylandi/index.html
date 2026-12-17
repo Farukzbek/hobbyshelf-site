@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- İçerik güvenlik kuralı: yalnız bu siteden gelen betik çalışır, hiçbir yere bağlanılmaz. Sayfa içine <script> yazılırsa çalışmaz; betik sayfa.js'te. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'" />
+<meta name="robots" content="noindex" />
+<title>Hesap onayı · Hobby Shelf</title>
+<meta name="theme-color" content="#000000" />
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg" />
+<link rel="apple-touch-icon" href="/img/icon-180.png" />
+<style>
+  :root { --bg:#000; --border:#29292d; --line:#18181b; --text:#f2f3f7; --muted:#9a9aa2; --accent:#d4dcff; --accent-ink:#14183a;
+    --g:#7fa277; --o:#ea8452; --y:#f3c45e; --danger:#f28b82; --ok:#63d48e;
+    --ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+    --display:ui-rounded,"SF Pro Rounded","Avenir Next",Avenir,"Nunito Sans",var(--ui); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { -webkit-text-size-adjust:100%; overflow-x:clip; }
+  body { min-height:100vh; display:flex; flex-direction:column; background:var(--bg); color:var(--text); font-family:var(--ui); font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:clip; }
+  img { display:block; }
+  a { color:var(--accent); }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:8px; }
+  .wrap { width:min(1180px, 100% - 48px); margin:0 auto; }
+  .top { display:flex; align-items:center; justify-content:space-between; height:72px; }
+  .brand { display:flex; align-items:center; gap:10px; font-family:var(--display); font-weight:800; font-size:21px; color:var(--text); text-decoration:none; letter-spacing:-.01em; white-space:nowrap; }
+  .mark { position:relative; width:36px; aspect-ratio:1; flex:none; }
+  .mark img { position:absolute; }
+  .mark .h { inset:0; width:100%; height:100%; }
+  .p-green { left:50.39%; top:12.5%; width:18.36%; }
+  .p-orange { left:62.11%; top:23.24%; width:21.29%; }
+  .p-yellow { left:69.34%; top:40.23%; width:18.36%; }
+  main { flex:1; width:min(480px, 100% - 40px); margin:0 auto; padding:clamp(36px, 7vw, 80px) 0 80px; }
+  h1 { font-family:var(--display); font-size:clamp(40px, 7vw, 60px); font-weight:900; letter-spacing:-.035em; line-height:1.02; }
+  .pills3 { display:flex; gap:8px; margin:22px 0 18px; }
+  .pills3 i { width:40px; height:10px; border-radius:5px; }
+  p { margin:10px 0; color:var(--muted); font-size:16px; }
+  button { font:inherit; font-weight:700; font-size:17px; border:0; border-radius:14px; padding:15px; background:var(--accent); color:var(--accent-ink); cursor:pointer; transition:background .25s, color .25s, box-shadow .25s; }
+  button:not(.link):not(.eye):not(:disabled):hover { background:var(--y); color:#2b1d06; box-shadow:0 6px 22px rgba(243,196,94,.3); }
+  button:disabled { opacity:.5; cursor:default; }
+  .note { margin-top:22px; font-size:14px; }
+  footer { border-top:1px solid var(--line); padding:28px 0 44px; line-height:1.65; }
+  footer .wrap { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 28px; }
+  footer .wrap::after { content:""; flex-basis:100%; }
+  footer a { color:var(--muted); text-decoration:none; font-size:15px; }
+  footer a:hover { color:var(--text); }
+  footer .mail { order:2; margin-left:auto; color:var(--text); }
+  footer small { order:1; color:var(--text); font-size:15px; }
+  .tri { display:inline-block; } .tri::after { content:""; display:block; height:3px; margin-top:7px; background:linear-gradient(90deg, #7f936e 0 31%, transparent 31% 34.5%, #dd7a50 34.5% 65.5%, transparent 65.5% 69%, #f4bd6a 69% 100%); }
+  [hidden] { display:none !important; }
+  @media (max-width:760px) { footer .mail { margin-left:0; } }
+  @media (max-width:380px) { .brand { font-size:18px; gap:8px; } }
+
+  .btn { display:inline-block; margin-top:26px; font-weight:700; font-size:17px; border-radius:14px; padding:15px 30px; background:var(--accent); color:var(--accent-ink); text-decoration:none; transition:background .25s, color .25s, box-shadow .25s; }
+  .btn:hover { background:var(--y); color:#2b1d06; box-shadow:0 6px 22px rgba(243,196,94,.3); }
+  .card { margin-top:26px; padding:18px 20px; border:1px solid var(--border); border-radius:20px; font-size:15px; color:var(--muted); }
+  .card b { color:var(--text); }
+  .check { width:64px; height:64px; border-radius:20px; display:grid; place-items:center; margin-bottom:26px; border:1px solid rgba(99,212,142,.45); color:var(--ok); }
+  .check.bad { border-color:rgba(243,196,94,.45); color:var(--y); }
+  .check svg { width:32px; height:32px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="/">
+    <span class="mark" aria-hidden="true">
+      <img class="h" src="/img/h.png" alt="" />
+      <img class="p-green" src="/img/pill-green.png" alt="" />
+      <img class="p-orange" src="/img/pill-orange.png" alt="" />
+      <img class="p-yellow" src="/img/pill-yellow.png" alt="" />
+    </span>
+    Hobby Shelf
+  </a>
+</header>
+<main>
+<!-- Onay mailindeki bağlantı Supabase'de doğrulandıktan sonra buraya döner. Onay o anda sunucuda yapılmış olur; bu sayfa
+     yalnızca sonucu gösterir. Adresteki oturum bilgileri (#access_token…) hiçbir yere gönderilmez, sayfa açılır açılmaz silinir. -->
+<section id="ok" hidden>
+  <div class="check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h1>Hesabın onaylandı</h1>
+  <div class="pills3" aria-hidden="true"><i style="background:var(--g)"></i><i style="background:var(--o)"></i><i style="background:var(--y)"></i></div>
+  <p>Teşekkürler! Hobby Shelf profilinde artık <b style="color:var(--text)">onaylı hesap tiki</b> görünür.</p>
+  <a class="btn" id="open" href="hobbyshelf://verified" hidden>Uygulamaya dön</a>
+  <p class="card" id="desk" hidden>Bu pencereyi kapatabilirsin. Telefonundaki Hobby Shelf uygulamasını açtığında tik profilinde olacak.</p>
+</section>
+<section id="bad" hidden>
+  <div class="check bad" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V13M12 16.5v.01"/></svg></div>
+  <h1>Bağlantının süresi dolmuş</h1>
+  <div class="pills3" aria-hidden="true"><i style="background:var(--g)"></i><i style="background:var(--o)"></i><i style="background:var(--y)"></i></div>
+  <p>Onay bağlantıları 5 dakika geçerlidir ve yalnızca bir kez kullanılabilir. Hesabın daha önce onaylandıysa bir şey yapmana gerek yok.</p>
+  <p class="card">Yeni bağlantı için uygulamada <b>Ayarlar › Hesabımı onayla</b>’ya dokun ve gelen maildeki düğmeye bir kez bas.</p>
+</section>
+<section id="none" hidden>
+  <h1>Hesap onayı</h1>
+  <div class="pills3" aria-hidden="true"><i style="background:var(--g)"></i><i style="background:var(--o)"></i><i style="background:var(--y)"></i></div>
+  <p>Bu sayfa onay mailindeki düğmeyle açılır. Hesabını onaylamak için uygulamada <b style="color:var(--text)">Ayarlar › Hesabımı onayla</b>’ya dokun.</p>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="/gizlilik/">Gizlilik</a>
+    <a href="/kvkk/">KVKK</a>
+    <a href="/kosullar/">Koşullar</a>
+    <a href="/destek/">Destek</a>
+    <a href="/sifre-sifirla/">Şifre sıfırla</a>
+    <a href="/hesap/">Hesabım</a>
+    <a class="mail tri" href="mailto:destek@hobbyshelf.online">destek@hobbyshelf.online</a>
+    <small><span class="tri">© Baran Gedikli &amp; Faruk Özbek 2026</span></small>
+  </div>
+</footer>
+<script src="/onaylandi/sayfa.js?v=1"></script>
+</body>
+</html>
